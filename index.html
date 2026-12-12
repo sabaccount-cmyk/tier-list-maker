@@ -368,10 +368,13 @@ body.mobile .tg-x{min-height:0;padding:0 4px}
 .tg-pop.tg-right{left:auto;right:0}
 .tg-title{position:relative}
 .tg-title>.doc-open{position:absolute;right:0;top:0}
+.dt-solo{margin:0 0 8px!important}
 .dlg-title{font-size:18px;font-weight:700;margin:0;text-align:center;color:var(--ink)}
 .dlg-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:8px}
 .doc-open{justify-self:end;background:#2e9e5b;border-color:#2e9e5b;color:#fff}
-body.mobile #viewdlg .dlg-head{padding-right:52px}
+body.mobile #viewdlg .dlg-head,body.mobile #detaildlg .dlg-head{padding-right:52px}
+#detail-box{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.dc-t,.hp-d{white-space:pre-line}
 body.mobile .tg-bulk>button{margin-left:auto}
 .mn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .mn-grid button{padding:14px 10px}
@@ -383,6 +386,42 @@ body.mobile .tg-bulk>button{margin-left:auto}
 .tg-bf{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}.tg-bf select{padding:6px 8px}
 .tg-pop .size{justify-content:space-between}
 .t-label{position:relative}
+.t-pos{display:flex;flex-direction:column;align-items:center;width:100%;gap:2px}
+body.mobile .t-pos{display:contents}
+body.mobile .t-label{flex-wrap:wrap;row-gap:2px}
+body.mobile .t-fold{position:static;flex:none;order:0}
+body.mobile .t-label textarea{order:1;flex:1 1 40px}
+body.mobile .t-count{order:2;flex:none}
+body.mobile .t-tabnav{position:static;flex:1 0 100%;order:3;justify-content:flex-end}
+body.mobile .tier.collapsed .t-label{padding-left:10px}
+body:not(.mobile) .t-pos:not([data-p="c"]){position:absolute;left:4px;right:4px;width:auto}
+body:not(.mobile) .t-pos[data-p^="t"]{top:28px}
+body:not(.mobile) .t-pos[data-p^="b"]{bottom:4px}
+body:not(.mobile) .t-pos[data-p$="l"]{align-items:flex-start}
+body:not(.mobile) .t-pos[data-p$="r"]{align-items:flex-end}
+body:not(.mobile) .t-pos[data-p$="l"] textarea{text-align:left}
+body:not(.mobile) .t-pos[data-p$="r"] textarea{text-align:right}
+.t-label.hasbg{background-repeat:no-repeat;background-position:center;background-size:contain;color:#fff!important;text-shadow:0 0 3px #000,0 0 6px #000}
+body.lblcrop .t-label.hasbg{background-size:cover}
+.t-label.hasbg.noname textarea{visibility:hidden}
+.t-label.hasbg.nocount .t-count{display:none}
+body.mobile .t-label.hasbg{background-image:none!important}
+.sub-h{font-size:12px;color:var(--sub);margin:4px 0 2px}
+.gray-line{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+body.lbcols:not(.mobile) #lb{width:min(96vw,1280px)}
+body.lbcols:not(.mobile) .lb-body{grid-template-columns:minmax(0,1fr) minmax(280px,560px)}
+body.lbcols:not(.mobile) .lb-side{column-width:250px;column-gap:18px;column-fill:auto;max-height:78vh;overflow-y:auto}
+body.lbcols:not(.mobile) .lb-side>*{break-inside:avoid}
+body.lbcols:not(.mobile) .lb-side h3{break-after:avoid}
+.tabbar{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end}
+body.tablock .tab-add,body.tablock .tab-del{display:none}
+.tab-mv,.tab-del{border-radius:8px 8px 0 0}
+.tab-b,.tab-add{border-radius:8px 8px 0 0;touch-action:none}
+.tab-b.on{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.tab-in{padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:6px;font:inherit;width:9em}
+.t-tabnav{position:absolute;right:2px;top:2px;display:flex;gap:2px}
+.t-tabnav button{min-width:22px;height:22px;min-height:0;padding:0;font-size:12px;line-height:1;opacity:.85}
+body.notabs .t-tabnav,body.notabs .tabsrow{display:none}
 .t-fold{position:absolute;left:2px;top:2px;min-width:22px;height:22px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:13px;opacity:.85}
 .tier.collapsed .zone,.tier.collapsed .t-ctl,.tier.collapsed .t-count{display:none}
 body.mobile .tier.collapsed{grid-template-columns:minmax(0,1fr)}
@@ -404,7 +443,12 @@ body.mobile .t-label textarea{width:auto;flex:1;min-width:0;text-align:left;font
 .to-cb{box-shadow:-3px 0 0 var(--accent)}.to-ca{box-shadow:3px 0 0 var(--accent)}
 .dn-g{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}.dn-gh{font-weight:700;margin-bottom:6px;color:var(--ink)}
 .dn-it{display:flex;align-items:center;gap:8px;padding:4px 0;color:var(--ink);font-size:13px}.dn-it img{width:48px;height:48px;object-fit:cover;border-radius:4px;flex:none}.dn-nm{flex:1;min-width:0;word-break:break-all}.dn-pl{color:var(--sub);font-size:12px}
-.to-drag{opacity:.5}.to-ob{box-shadow:0 -3px 0 var(--accent)}.to-oa{box-shadow:0 3px 0 var(--accent)}
+.lk-row{display:flex;align-items:center;gap:6px;margin:6px 0}.lk-row input{flex:1;min-width:0;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+.lk-row button{min-width:32px}.lk-url.set{border-color:var(--accent)}.lk-grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:2px 4px;color:var(--sub);font-size:18px}
+.lk-ed input{width:100%;box-sizing:border-box;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:6px;font:inherit}
+#lb-linkadd{margin-top:4px}
+.to-drag{opacity:.5}
+.tab-b.to-cb{box-shadow:-3px 0 0 var(--accent)}.tab-b.to-ca{box-shadow:3px 0 0 var(--accent)}.to-ob{box-shadow:0 -3px 0 var(--accent)}.to-oa{box-shadow:0 3px 0 var(--accent)}
 .ddline{border:0;border-top:2px solid var(--accent);margin:4px 2px;width:auto}
 body.mobile .lnsw{border-top-color:var(--line)}
 .mob-b{display:none}body.mobile .pc-b{display:none}body.mobile .mob-b{display:block}
@@ -510,11 +554,12 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
       <div class="dd-menu panel wide" id="menuSet" hidden>
         <div class="set-cols">
           <div class="set-col">
+            <button class="detailBtn mobrow primary" style="width:100%">細かな設定</button>
             <button class="viewBtn mobrow primary" style="width:100%">メニューの表示設定</button>
             <div class="set-h sh1">表の形<button type="button" class="set-tgl" aria-label="開く・閉じる">－</button></div>
             <label class="size">端末 <select id="device"><option value="pc">PC</option><option value="mobile">スマホ</option></select></label>
             <label class="size">テーマ <select id="theme"><option value="dark">ダークモード</option><option value="light">ライトモード</option></select></label>
-            <label class="size">ランクの数 <span><input id="tcount" type="number" min="1" max="99" step="1" value="5"> 個</span></label>
+            <label class="size">ランクの数 <span><input id="tcount" type="number" min="0" max="99" step="1" value="5"> 個</span></label>
             <label class="size" title="1つのランクの1行に並べるカードの上限です。何も指定しなければいまの横幅に入るだけ並びます">カードの枚数(1行の上限) <span><input id="perrow" type="number" min="1" max="60" step="1" value="8"> 枚</span></label>
             <div class="fitmode"><span>いまの横幅に入りきらない枚数のとき:</span>
               <label><input type="radio" name="fitmode" value="width" checked> 表全体の幅を調整</label>
@@ -525,6 +570,9 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <label class="size pwrow"><span><input type="checkbox" id="tableLock"> 表全体の幅を固定する</span></label>
             <label class="size">ランクの枠線 <span><input id="bw" type="number" min="0" max="12" step="1" value="3"> px</span></label>
             <p class="cmp-hint pc-b" style="text-align:left;margin:0">数字を入力してEnterを押すか欄の外をクリックすると表にすぐ反映されます</p><p class="cmp-hint mob-b" style="text-align:left;margin:0">数字を入力してキーボードの完了を押すか欄の外をタップすると表にすぐ反映されます</p>
+            <label class="size">タブ機能 <select id="tabsOn"><option value="on">ON</option><option value="off">OFF</option></select></label>
+            <label class="size tabsrow">タブの数 <span><input id="tabCount" type="number" min="1" max="20" step="1"> 個</span></label>
+            <label class="size tabsrow"><span><input type="checkbox" id="tabLock"> タブの数を固定する</span></label>
           </div>
           <div class="set-col">
             <div class="set-h sh1">画像と保存<button type="button" class="set-tgl" aria-label="開く・閉じる">－</button></div>
@@ -536,6 +584,14 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <div class="set-h">自動保存の設定</div>
             <label class="size"><span><input type="checkbox" id="autoOn" checked> 自動保存をONにする</span></label>
             <label class="size" title="最後に操作してからこの秒数がたつと自動で保存します">保存の間隔 <span><input id="autoSec" type="number" min="0.5" max="600" step="0.5" value="5"> 秒</span></label>
+            <label class="size">選択モードの操作後の動作 <select id="selAfter"><option value="clear">1操作で選択解除</option><option value="exit">1操作で選択モード終了</option><option value="keep">選択を継続する</option></select></label>
+            <div class="selaft sub-h">1操作の範囲</div>
+            <label class="size selaft"><span>・ <input type="checkbox" id="saMove" checked> 選択モードの選んだ画像を移動</span></label>
+            <label class="size selaft"><span>・ <input type="checkbox" id="saBulk"> 選択モードのまとめて編集</span></label>
+            <label class="size selaft"><span>・ <input type="checkbox" id="saDrag"> ドラッグ＆ドロップでのランク移動</span></label>
+            <hr class="selaft gray-line">
+            <label class="size pcrow"><span><input type="checkbox" id="lblCrop" checked> ランクに挿入した画像をトリミングする</span></label>
+            <label class="size"><span><input type="checkbox" id="lbCols" checked> 画像詳細で情報部分の列を増やす</span></label>
             <label class="size"><span><input type="checkbox" id="delConfirm" checked> 画像を削除するときに確認を出す</span></label>
             <label class="size"><span><input type="checkbox" id="carryAdd" checked> 重複した画像を削除するとき残す画像に情報があってもタグ・メモを追加する</span></label>
           </div>
@@ -545,6 +601,10 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <label class="size">表タイトルの文字サイズ <span><input id="fsTitle" type="number" min="8" max="80" step="1"> px</span></label>
             <label class="size">検索結果の文字サイズ <span><input id="fsHit" type="number" min="8" max="80" step="1"> px</span></label>
             <label class="size">画像の名前の文字サイズ <span><input id="fsName" type="number" min="6" max="40" step="1"> px</span></label>
+            <label class="size">ランク名の文字サイズ <span><input id="fsRank" type="number" min="8" max="80" step="1"> px</span></label>
+            <label class="size">ランク名の位置 <select id="posRank"><option value="c">中央</option><option value="tl">左上</option><option value="bl">左下</option><option value="tr">右上</option><option value="br">右下</option></select></label>
+            <label class="size">画像枚数の文字サイズ <span><input id="fsCnt" type="number" min="6" max="60" step="1"> px</span></label>
+            <label class="size">枚数表示の位置 <select id="posCnt"><option value="c">中央</option><option value="tl">左上</option><option value="bl">左下</option><option value="tr">右上</option><option value="br">右下</option></select></label>
             <label class="size"><span><input type="checkbox" id="showName" checked> 画像の名前の表示</span></label>
             <label class="size"><span><input type="checkbox" id="showLbName" checked> 画像詳細での名前の表示</span></label>
             <label class="size"><span><input type="checkbox" id="replName"> 動作の説明・表示で画像の名前を「画像」に置き換える</span></label>
@@ -558,6 +618,7 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <label class="size"><span><input type="checkbox" id="tagFilterOn" checked> 画像詳細のタグを押して絞り込む</span></label>
             <label class="size mobrow"><span><input type="checkbox" id="swipeOn" checked> 画像詳細でスワイプして前後の画像へ移る</span></label>
             <label class="size mobrow"><span><input type="checkbox" id="sbarOn" checked> スクロールバーの表示</span></label>
+            <button class="detailBtn pcrow primary" style="width:100%">細かな設定</button>
             <button class="viewBtn pcrow primary" style="width:100%">メニューの表示設定</button>
           </div>
           <div class="set-col">
@@ -565,6 +626,7 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <label class="size">ジャンル <select id="genre"><option value="none">未設定</option><option value="anime">アニメ</option><option value="game">ゲーム</option></select></label>
             <input id="genretext" type="text" maxlength="16" placeholder="ジャンルを入力(8文字)" aria-label="ジャンル(自由に入力)" autocomplete="off">
             <button id="tagBtn" style="background:#2e9e5b;border-color:#2e9e5b;color:#fff;width:100%">タグの辞書</button>
+            <button id="linkBtn" class="primary" style="width:100%">リンクの設定・一覧</button>
             <button id="scoreBtn" class="primary" style="width:100%">点数項目の設定</button>
             <p class="cmp-hint" style="text-align:left;margin:0"><span class="pc-i">画像の右クリック(拡大表示)の中でタグと評価点数を入力できます</span><span class="mob-i">画像をタップでタグと評価点数を入力できます</span></p>
           </div>
@@ -630,7 +692,7 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
       <input id="load" type="file" accept=".json,application/json" hidden>
     </div>
   </header>
-  <div id="vrows"></div><div id="vhold" hidden></div>
+  <div id="vrows"></div><div id="vhold" hidden><div id="tabbar" class="tabbar"></div></div>
   <div class="bar tools vold" style="margin-bottom:10px">
     <div class="strip">
     <button id="undoBtn" disabled title="元に戻す (Ctrl+Z)"><span class="uw">元に戻す</span><span class="ua"><svg class="ar" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M1 8L9 1V5H15V11H9V15Z"/></svg></span></button>
@@ -672,6 +734,14 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
 <dialog id="docdlg"></dialog>
 <dialog id="scdlg"></dialog>
 <dialog id="tierdlg"></dialog>
+<input type="file" id="rank-img-file" accept="image/*" hidden>
+<dialog id="detaildlg"><button class="vd-x" data-vx aria-label="閉じる">✕</button>
+  <div class="dlg-head"><span></span><h3 class="dlg-title">細かな設定</h3><button class="doc-open" data-docopen="detail" aria-label="細かな設定の説明">説明</button></div>
+  <div id="detail-box"></div>
+  <div class="cmp-foot" style="justify-content:flex-end"><button id="detail-close">閉じる</button></div></dialog>
+<dialog id="resettabsdlg"></dialog>
+<dialog id="linkdlg"></dialog>
+<dialog id="tabsoffdlg"></dialog>
 <dialog id="dupnamedlg"></dialog>
 <dialog id="addmodedlg"></dialog>
 <input type="file" id="html-file" accept=".html,.htm,text/html" hidden>
@@ -753,8 +823,8 @@ function moveMsg(ids, from, to) {   // 「名前」をSからAに移動しまし
 }
 function FSDEF() {   // 文字サイズの、初めの大きさ
   const keep = fsSheet2.textContent; fsSheet2.textContent = "";
-  const ta = document.querySelector(".card textarea");
-  const r = { fs_title: Math.round(parseFloat(getComputedStyle($("#title")).fontSize)), fs_hit: Math.round(parseFloat(getComputedStyle($("#hitpos")).fontSize)), fs_name: ta ? Math.round(parseFloat(getComputedStyle(ta).fontSize)) : 12 };
+  const ta = document.querySelector(".card textarea"), tl = document.querySelector(".t-label textarea"), tc = document.querySelector(".t-count");
+  const r = { fs_rank: tl ? Math.round(parseFloat(getComputedStyle(tl).fontSize)) : 22, fs_cnt: tc ? Math.round(parseFloat(getComputedStyle(tc).fontSize)) : 12, fs_title: Math.round(parseFloat(getComputedStyle($("#title")).fontSize)), fs_hit: Math.round(parseFloat(getComputedStyle($("#hitpos")).fontSize)), fs_name: ta ? Math.round(parseFloat(getComputedStyle(ta).fontSize)) : 12 };
   fsSheet2.textContent = keep; return r;
 }
 const rateKeyOpts = sel => `<option value="total" ${!sel || sel === "total" ? "selected" : ""}>総合評価</option>` + GENRES[state.genre.type].items.map(([k, l]) => `<option value="${k}" ${sel === k ? "selected" : ""}>${esc(l)}</option>`).join("");
@@ -779,12 +849,16 @@ function cardHtml(id) {
     <div class="cname"><textarea rows="1" data-act="cname" aria-label="画像の名前" spellcheck="false" title="${esc(c.name)}">${esc(c.name)}</textarea></div>
   </div>`;
 }
+function labelInner(t) {   // ランク名と枚数(位置は設定で変えられる。同じ位置なら、名前の下に枚数)
+  const nm = `<textarea data-act="tname" rows="1" spellcheck="false" aria-label="ティア名">${esc(t.name)}</textarea>`, ct = `<div class="t-count">${t.items.length} 枚</div>`;
+  return rankPos === cntPos ? `<div class="t-pos" data-p="${rankPos}">${nm}${ct}</div>` : `<div class="t-pos" data-p="${rankPos}">${nm}</div><div class="t-pos" data-p="${cntPos}">${ct}</div>`;
+}
 function render() {
   closePop();
   $("#tiers").innerHTML = state.tiers.map((t, i) => `
     <div class="tier${t.collapsed ? " collapsed" : ""}" data-t="${t.id}" style="--tc:${t.border || t.color}">
-      <div class="t-label" style="background:${t.color};color:${ink(t.color)}"><button class="t-fold" data-act="tfold" aria-label="折りたたむ・開く" title="折りたたむ・開く">${t.collapsed ? "＋" : "－"}</button>
-        <textarea data-act="tname" rows="1" spellcheck="false" aria-label="ティア名">${esc(t.name)}</textarea><div class="t-count">${t.items.length} 枚</div>
+      <div class="t-label${t.bg ? " hasbg" : ""}${t.bg && t.lname === false ? " noname" : ""}${t.bg && t.lcount === false ? " nocount" : ""}" style="background-color:${t.color};color:${ink(t.color)};${t.bg ? `background-image:url('${t.bg}')` : ""}"><button class="t-fold" data-act="tfold" aria-label="折りたたむ・開く" title="折りたたむ・開く">${t.collapsed ? "＋" : "－"}</button><span class="t-tabnav"><button data-act="tabprev" title="前のタブへ移動" aria-label="前のタブへ移動" ${state.tabIdx === 0 ? "disabled" : ""}>←</button><button data-act="tabnext" title="次のタブへ移動(最後のタブなら、新しいタブを作る)" aria-label="次のタブへ移動">→</button></span>
+        ${labelInner(t)}
       </div>
       <div class="zone" data-zone="${t.id}">${t.collapsed ? "" : t.items.map(cardHtml).join("")}</div>
       <div class="t-ctl">
@@ -796,7 +870,7 @@ function render() {
       </div>
     </div>`).join("");
   $("#pool").innerHTML = state.pool.map(cardHtml).join("");
-  renderPoolTools(); fitNames(); fitTierNames(); applySearch(); updateTally(); syncLimitUI();
+  renderPoolTools(); fitNames(); fitTierNames(); applySearch(); updateTally(); syncLimitUI(); renderTabs();
 }
 
 /* ---------- 画像の追加 ---------- */
@@ -1004,7 +1078,7 @@ document.addEventListener("pointerup", () => {
     state.tiers.splice(d.target.index, 0, t);
   }
   touch(); render();
-  if (d.type === "card") say(moveMsg(d.ids, fromNames, d.target.zone === "pool" ? "未配置" : state.tiers.find(t => t.id === d.target.zone).name));
+  if (d.type === "card") { say(moveMsg(d.ids, fromNames, d.target.zone === "pool" ? "未配置" : state.tiers.find(t => t.id === d.target.zone).name)); if (selMode && selected.size) afterSelOp("drag"); }
 });
 document.addEventListener("pointercancel", () => { if (drag) endDrag(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && drag) endDrag(); });
@@ -1072,7 +1146,7 @@ $("#load").onchange = async e => {
     const keepW = tableLock ? state.tableW : null;   // 幅を固定しているときは、そのまま
     state = {
       title: String(d.title || ""),
-      tiers: d.tiers.map(t => ({ id: t.id || uid(), name: String(t.name || ""), color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : "#c9c9d6", items: Array.isArray(t.items) ? t.items : [], border: /^#[0-9a-f]{6}$/i.test(t.border) ? t.border : "", collapsed: !!t.collapsed })),
+      tiers: d.tiers.map(t => ({ id: t.id || uid(), name: String(t.name || ""), color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : "#c9c9d6", items: Array.isArray(t.items) ? t.items : [], border: /^#[0-9a-f]{6}$/i.test(t.border) ? t.border : "", collapsed: !!t.collapsed, ...rankBgIn(t) })),
       pool: d.pool, cards: cleanCards(d.cards),
       labelW: clampN(d.labelW, 60, 400, 120), tableW: clampN(d.tableW, 600, 4800, 1180), cardSize: clampN(d.cardSize, 40, 300, 104),
       borderW: clampN(d.borderW, 0, 12, 3),
@@ -1081,6 +1155,12 @@ $("#load").onchange = async e => {
       png: validPng(d.png) || state.png,
       genre: validGenre(d.genre) || { type: "none", text: "" }, tagDict: validTagDict(d.tagDict), rate: validRate(d.rate) || { show: false, size: 12, color: "#ffd54a", useRules: false, rules: [], lbTotal: true, lbItems: true, lbBtn: true, showKey: "total" }
     };
+    if (Array.isArray(d.tabs) && d.tabs.length) {   // すべてのタブを復元する
+      const hex = c => /^#[0-9a-f]{6}$/i.test(c);
+      state.tabs = d.tabs.slice(0, 30).map((tb, i) => ({ id: uid(), name: String(tb && tb.name || "").slice(0, 20) || ("タブ" + (i + 1)), tiers: (Array.isArray(tb && tb.tiers) ? tb.tiers : []).map(t => ({ id: uid(), name: String(t.name || "").slice(0, 40), color: hex(t.color) ? t.color : "#888888", border: hex(t.border) ? t.border : "", collapsed: !!t.collapsed, ...rankBgIn(t), items: Array.isArray(t.items) ? t.items.filter(x => typeof x === "string") : [] })) }));
+      state.tabIdx = Math.max(0, Math.min(state.tabs.length - 1, +d.tabIdx || 0));
+    }
+    state.tabsOn = d.tabsOn !== false; ensureTabs(state);
     if (keepW !== null) state.tableW = keepW;
     if (devChanged) Object.assign(state, { labelW: 120, tableW: 1180, cardSize: 104, borderW: 3, perRow: null, fitMode: "width" });   // 表の形の設定は、初期の状態に(画像・名前・タグ・点数はそのまま)
     $("#title").value = state.title; dirty = false; applyLayout(); render();
@@ -1138,7 +1218,7 @@ function pngLayout(o) {
   let CELL = o.cell === "auto" ? Math.round(clampN(state.cardSize, 40, 300, 104) * 1.15) : +o.cell;
   const gl = o.genre ? genreLabel() : "";
   const CAP = o.names ? 38 : 0, PAD = 8, TITLE = o.title ? 70 : (gl ? 44 : 14);
-  const rows = state.tiers.map(t => ({ name: t.name, color: t.color, border: t.border || t.color, items: t.items.filter(id => state.cards[id]) }));
+  const rows = (o._tiers || state.tiers).map(t => ({ name: t.name, color: t.color, border: t.border || t.color, items: t.items.filter(id => state.cards[id]) }));
   if (o.pool && state.pool.length) rows.push({ name: "未配置", color: th.poolLabel, border: th.poolLabel, items: state.pool.filter(id => state.cards[id]) });
   let perRow, heights, H, shrunk = false;
   const calc = () => {
@@ -1234,10 +1314,11 @@ $("#export").onclick = () => {
       <label><input type="checkbox" id="pg-title" ${o.title ? "checked" : ""}> タイトルを入れる</label>
       <label><input type="checkbox" id="pg-names" ${o.names ? "checked" : ""}> 画像の名前を入れる</label>
       <label><input type="checkbox" id="pg-counts" ${o.counts ? "checked" : ""}> ランク名の下に枚数を入れる</label>
-      <label><input type="checkbox" id="pg-pool" ${o.pool ? "checked" : ""}> 未配置の画像も入れる(${state.pool.length} 枚)</label>
-      <label><input type="checkbox" id="pg-genre" ${o.genre ? "checked" : ""}> ジャンルを入れる(${esc(genreLabel() || "未設定")})</label>
-      <label class="size"><span><input type="checkbox" id="pg-rate" ${o.rate ? "checked" : ""}> 評価をカードの右下に表示する</span><select id="pg-rkey">${rateKeyOpts(o.rateKey)}</select></label>
+${state.pool.length > 0 ? `<label><input type="checkbox" id="pg-pool" ${o.pool ? "checked" : ""}> 未配置の画像も入れる(${state.pool.length} 枚)</label>` : ""}
+${genreLabel() ? `<label><input type="checkbox" id="pg-genre" ${o.genre ? "checked" : ""}> ジャンルを入れる(${esc(genreLabel() || "未設定")})</label>` : ""}
+${anyScores() ? `<label class="size"><span><input type="checkbox" id="pg-rate" ${o.rate ? "checked" : ""}> 評価をカードの右下に表示する</span><select id="pg-rkey">${rateKeyOpts(o.rateKey)}</select></label>` : ""}
       <label class="size">カードの大きさ <select id="pg-cell">${opt("auto", "画面に合わせる")}${opt(80, "小(80px)")}${opt(100, "やや小(100px)")}${opt(120, "標準(120px)")}${opt(160, "大(160px)")}${opt(200, "特大(200px)")}</select></label>
+      <div id="pg-tabbox"></div>
       <label class="size">カードの枚数(1行) <input id="pg-per" type="number" min="1" max="60" step="1" value="${o.perRow || ""}"></label>
       <label class="size">解像度 <select id="pg-scale"><option value="1" ${o.scale === 1 ? "selected" : ""}>1×(軽い)</option><option value="2" ${o.scale === 2 ? "selected" : ""}>2×(標準)</option><option value="3" ${o.scale === 3 ? "selected" : ""}>3×(高精細)</option></select></label>
       <label class="size">背景 <select id="pg-bg"><option value="dark" ${o.bg === "dark" ? "selected" : ""}>ダークモード</option><option value="light" ${o.bg === "light" ? "selected" : ""}>ライトモード</option><option value="custom" ${o.bg === "custom" ? "selected" : ""}>好きな色</option></select></label>
@@ -1249,7 +1330,7 @@ $("#export").onclick = () => {
       ${canShareFiles ? '<button data-pg="share">共有する</button>' : ""}
       <button data-pg="close">閉じる</button>
     </div>`;
-  pgdlg.showModal(); pgInfo();
+  renderPgTabBox(); pgdlg.showModal(); pgInfo();
 };
 pgdlg.addEventListener("change", e => {
   const o = state.png, id = e.target.id;
@@ -1273,12 +1354,13 @@ pgdlg.addEventListener("click", async e => {
   const a = e.target.closest("[data-pg]")?.dataset.pg;
   if (a === "close") pgdlg.close();
   else if (a === "save") {
+    if (state.tabsOn && state.tabs.length > 1 && pgTabs.mode === "each") { await saveEachTabsPng(); return; }
     const name = fileBase() + ".png";
     const h = await pickSave(name, "PNG画像", "image/png", ".png", "tl-png");
     if (!h) return;
     pgdlg.close(); say("画像を作っています…");
     try {
-      const { blob, reduced, S, shrunk, CELL } = await renderPng(state.png);
+      const { blob, reduced, S, shrunk, CELL } = await renderPng(pgOpts());
       const r = await writeOut(h, blob, name);
       say(`PNG画像を保存しました${r === "download" ? "" : `(${r.name})`}。${reduced ? `大きすぎたため解像度は ${S}× にしました` : ""}${shrunk ? `表が縦に長いためカードを ${CELL}px に小さくしました` : ""}`);
     } catch (err) { say("PNGの作成または保存に失敗しました"); }
@@ -1363,12 +1445,13 @@ function paintTier(t) {
   const el = document.querySelector(`.tier[data-t="${t.id}"]`);
   if (!el) return;
   const l = el.querySelector(".t-label");
-  l.style.background = t.color; l.style.color = ink(t.color);
+  l.style.backgroundColor = t.color; l.style.color = ink(t.color); l.style.backgroundImage = t.bg ? `url('${t.bg}')` : "";
+  l.classList.toggle("hasbg", !!t.bg); l.classList.toggle("noname", !!t.bg && t.lname === false); l.classList.toggle("nocount", !!t.bg && t.lcount === false);
   el.querySelector(".t-color").style.background = t.color;
   el.style.setProperty("--tc", t.border || t.color);
 }
 // ctx: { id, key(プリセットの系統), get(), set(色), border(ランクのときだけ) }
-function tierCtx(t) { return { id: "tier:" + t.id, key: "presets", border: t, get: () => t.color, set: c => { t.color = c; touch(); paintTier(t); say(`ランク「${t.name}」の色を「${colorLabel(c)}」に変更しました`); } }; }
+function tierCtx(t) { let declined = false; return { id: "tier:" + t.id, key: "presets", border: t, get: () => t.color, set: c => { if (t.bg) { if (declined) return false; if (!confirm("ランクに入れた画像を解除して、選んだ色にします。よろしいですか?")) { declined = true; return false; } delete t.bg; delete tierBgCache[t.id]; } t.color = c; touch(); paintTier(t); say(`ランク「${t.name}」の色を「${colorLabel(c)}」に変更しました`); } }; }
 function rateCtx() { return { id: "rate", key: "presets", border: null, get: () => state.rate.color, set: c => { state.rate.color = c; touch(); syncGenreUI(); refreshBadges(); say($("#ratedlg").open ? "点数による文字の設定を変更しました" : "点数項目の設定を変更しました"); } }; }
 function ruleCtx(i, btn) {
   const rule = state.rate.rules[i];
@@ -1391,12 +1474,13 @@ function fillPop() {
   const c = popCtx, list = state[c.key], cur = curColor();
   pop.innerHTML = `<button class="cp-x" data-cp="close" title="閉じる" aria-label="閉じる">✕</button>
     <div class="cp-head">色を選ぶ</div>
-    ${c.border ? `<div class="cp-row"><button data-cp="mmain" ${popMode === "main" ? 'class="primary"' : ""}>ランクの色</button><button data-cp="mborder" ${popMode === "border" ? 'class="primary"' : ""}>枠線の色</button></div>` : ""}
+    ${c.border ? `<div class="cp-row"><button data-cp="mmain" ${popMode === "main" ? 'class="primary"' : ""}>ランクの色</button><button data-cp="mborder" ${popMode === "border" ? 'class="primary"' : ""}>枠線の色</button>${isMobile() ? "" : '<button data-cp="img" style="background:#2e9e5b;border-color:#2e9e5b;color:#fff" title="ランク名の背景に、画像を入れます">画像挿入</button>'}</div>` : ""}
     <div class="cp-grid">${list.map((p, i) => p.locked
       ? `<div class="cp-item"><button class="cp-sw locked${p.color === cur ? " on" : ""}" data-c="${p.color}" style="background:${p.color};color:${ink(p.color)}" title="${esc(p.name)}(初期の色:名前の変更・削除はできません)">${esc(p.name)}</button></div>`
       : `<div class="cp-item"><button class="cp-sw${p.color === cur ? " on" : ""}" data-c="${p.color}" style="background:${p.color};color:${ink(p.color)}" title="${esc(p.name || p.color)}">${esc(p.name)}</button><button class="cp-ren" data-ren="${i}" title="色の名前を付ける・変える" aria-label="色の名前を付ける・変える">✎</button><button class="cp-del" data-del="${i}" title="このプリセットを削除" aria-label="このプリセットを削除">×</button></div>`).join("")}</div>
     <div class="cp-row"><label class="cp-custom">好きな色 <input type="color" id="cpc" value="${cur}"></label>${c.border ? `<button data-cp="unify">${popMode === "border" ? "色を統一(枠線色)" : "色を統一(ランク色)"}</button>` : ""}</div>
     <div class="cp-row"><label class="cp-custom">色の名前 <input type="text" id="cpn" maxlength="2" placeholder="例:桃色" autocomplete="off"></label><button data-cp="add" title="今の色をプリセットに追加します(名前は空でもかまいません)">プリセットに追加</button></div>
+    ${c.border && !isMobile() ? `<div class="cp-row"><label class="cp-custom">ランク名表示 <input type="checkbox" data-cp="lname" ${c.border.lname === false ? "" : "checked"}></label></div>${showCount ? `<div class="cp-row"><label class="cp-custom">枚数表示 <input type="checkbox" data-cp="lcount" ${c.border.lcount === false ? "" : "checked"}></label></div>` : ""}` : ""}
     <div class="cp-row"><button data-cp="reset" title="追加した色をすべて消して初期の色だけに戻します">プリセットを初期化</button></div>`;
 }
 function placePop() {
@@ -1419,7 +1503,8 @@ pop.addEventListener("click", e => {
   const list = state[popCtx.key];
   if (cp === "close") closePop();
   else if (cp === "mmain" || cp === "mborder") { popMode = cp === "mborder" ? "border" : "main"; fillPop(); placePop(); }
-  else if (sw) { if (popMode === "border" && popCtx.border) { setTierBorder(popCtx.border, sw.dataset.c); fillPop(); } else { popCtx.set(sw.dataset.c); markPop(); } }
+  else if (sw) { if (popMode === "border" && popCtx.border) { setTierBorder(popCtx.border, sw.dataset.c); fillPop(); } else { if (popCtx.set(sw.dataset.c) !== false) markPop(); } }
+  else if (cp === "img") { rankImgTarget = popCtx.border; $("#rank-img-file").click(); }
   else if (ren) {
     const p = list[+ren.dataset.ren];
     if (!p || p.locked) return;
@@ -1449,7 +1534,7 @@ pop.addEventListener("click", e => {
 });
 pop.addEventListener("input", e => {
   if (!popCtx) return;
-  if (e.target.id === "cpc") { if (popMode === "border" && popCtx.border) setTierBorder(popCtx.border, e.target.value); else popCtx.set(e.target.value); markPop(); }
+  if (e.target.id === "cpc") { if (popMode === "border" && popCtx.border) setTierBorder(popCtx.border, e.target.value); else if (popCtx.set(e.target.value) === false) return; markPop(); }
   else if (e.target.id === "cpb") {
     setTierBorder(popCtx.border, e.target.value);
     const b = pop.querySelector('[data-cp="bsame"]'); if (b) b.disabled = false;
@@ -1939,7 +2024,7 @@ function renderSetup() {
   if (view.mode === "ins") {
     const est = insEstimate(N, U);
     dlg.innerHTML = `
-      <p class="cmp-q">総当りでランク付け</p>
+      <h3 class="dlg-title dt-solo">総当りでランク付け</h3>
       ${modeHtml}
       <p style="text-align:center;margin:12px 0 4px">未配置の ${U} 枚を表に並んでいる ${N} 枚と比べて入る位置を決めます</p>
       <p style="text-align:center;margin:0 0 12px">比較は約 ${est.min}〜${est.max} 回です(全員で総当りなら ${full} 回)</p>
@@ -1962,7 +2047,7 @@ function renderSetup() {
     </div>`;
   if (view.mode === "reduce") {
     dlg.innerHTML = `
-      <p class="cmp-q">総当りでランク付け</p>
+      <h3 class="dlg-title dt-solo">総当りでランク付け</h3>
       ${modeHtml}
       ${methodHtml()}
       <p id="cnt" style="text-align:center;margin:12px 0">${reduceText()}</p>
@@ -1970,7 +2055,7 @@ function renderSetup() {
     return;
   }
   dlg.innerHTML = `
-    <p class="cmp-q">総当りでランク付け</p>
+    <h3 class="dlg-title dt-solo">総当りでランク付け</h3>
     ${modeHtml}
     <p id="cnt" style="text-align:center;margin:12px 0">${cntText()}</p>
     ${N >= 3 ? `<div class="cmp-opt">
@@ -2173,7 +2258,9 @@ let allCards = {}, hist = [], hpos = -1, snapTimer = 0;
 function snapJSON() {
   return JSON.stringify({
     title: state.title,
-    tiers: state.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", items: t.items })),
+    tiers: state.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", collapsed: !!t.collapsed, hasBg: !!t.bg, lname: t.lname, lcount: t.lcount, items: t.items })),
+    tabs: state.tabs.map(tb => ({ id: tb.id, name: tb.name, tiers: tb.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", collapsed: !!t.collapsed, hasBg: !!t.bg, lname: t.lname, lcount: t.lcount, items: t.items })) })),
+    tabIdx: state.tabIdx, tabsOn: state.tabsOn,
     pool: state.pool,
     names: Object.fromEntries(Object.entries(state.cards).map(([id, c]) => [id, c.name])),
     meta: Object.fromEntries(Object.entries(state.cards).filter(([, c]) => (c.tags && c.tags.length) || c.sc).map(([id, c]) => [id, { t: c.tags || [], s: c.sc || null }])),
@@ -2198,7 +2285,8 @@ function takeSnap() {
 }
 function flushSnap() { if (snapTimer) { clearTimeout(snapTimer); takeSnap(); } }
 function resetHistory() { clearTimeout(snapTimer); snapTimer = 0; allCards = {}; hist = []; hpos = -1; takeSnap(); pruneUrls(); }
-function touch() {
+var touchN = 0;
+function touch() { touchN++;
   dirty = true;
   clearTimeout(snapTimer); snapTimer = setTimeout(takeSnap, 350); updateUndoBtns();
   if (autoOn) scheduleAuto();
@@ -2206,7 +2294,8 @@ function touch() {
 function applySnap(j) {
   const d = JSON.parse(j);
   state.title = d.title;
-  state.tiers = d.tiers.map(t => ({ ...t, items: t.items.slice() }));
+  if (d.tabs) { state.tabs = d.tabs.map(tb => ({ id: tb.id, name: tb.name, tiers: tb.tiers.map(t => snapTier(t)) })); state.tabIdx = Math.max(0, Math.min(state.tabs.length - 1, d.tabIdx || 0)); state.tabsOn = d.tabsOn !== false; }
+  else state.tiers = d.tiers.map(t => snapTier(t));
   state.pool = d.pool.slice();
   state.cards = {};
   for (const id in d.names) { const c = allCards[id]; if (c) { c.name = d.names[id]; const m = d.meta && d.meta[id]; c.tags = m ? m.t.slice() : []; if (m && m.s) c.sc = JSON.parse(JSON.stringify(m.s)); else delete c.sc; state.cards[id] = c; } }
@@ -2451,6 +2540,7 @@ document.addEventListener("change", e => {
   (to === "pool" ? state.pool : state.tiers.find(t => t.id === to).items).push(...ids);
   touch(); render();
   say(moveMsg(ids, fromNames, to === "pool" ? "未配置" : state.tiers.find(t => t.id === to).name));
+  afterSelOp("move");
 });
 
 /* ---------- 比較を減らして並べ替える(整列・整列+近所の確認・スイス式) ---------- */
@@ -2704,6 +2794,7 @@ function cleanCards(cs) {
     if (!c || typeof c.src !== "string") continue;
     const o = { src: c.src, name: String(c.name ?? "") };
     if (typeof c.memo === "string" && c.memo.trim()) o.memo = c.memo.slice(0, 1000);
+    if (Array.isArray(c.links)) { const L = c.links.slice(0, 20).map(l => ({ n: String(l && l.n || "").slice(0, 40), u: String(l && l.u || "").slice(0, 500) })).filter(l => l.n || l.u); if (L.length) o.links = L; }
     if (Array.isArray(c.tags)) { const t = [...new Set(c.tags.map(x => String(x).trim().slice(0, 30)).filter(Boolean))]; if (t.length) o.tags = t; }
     if (c.sc && typeof c.sc === "object") {
       const sc = {};
@@ -2783,7 +2874,7 @@ function renderRateDlg() {
   closePop();
   const r = state.rate;
   ratedlg.innerHTML = `
-    <p class="cmp-q">点数による文字の変更</p>
+    <h3 class="dlg-title dt-solo">点数による文字の変更</h3>
     <div class="cmp-opt"><label><input type="checkbox" id="rl-use" ${r.useRules ? "checked" : ""}> 総合評価の点数に合わせて文字の大きさと色を変える</label></div>
     <p class="rl-stat" id="rl-stat"></p>
     <div>${r.rules.map((x, i) => `<div class="rl-row" data-i="${i}">総合評価が <input type="number" class="rl-min" value="${x.min}"> 以上のとき
@@ -3067,7 +3158,7 @@ function syncLimitUI() {
   document.querySelectorAll('input[name="fitmode"]').forEach(r => { r.checked = r.value === state.fitMode; });
 }
 function setTierCount(n) {
-  n = Math.max(1, Math.min(99, Math.round(n)));
+  n = Math.max(0, Math.min(99, Math.round(n)));
   const cur = state.tiers.length;
   if (n === cur) { syncLimitUI(); return; }
   if (n > cur) {
@@ -3113,8 +3204,9 @@ addEventListener("resize", () => syncLimitUI());
 const resetdlg = $("#resetdlg");
 const RESET_ITEMS = [["tcount", "ランクの数(5個)"], ["perrow", "カードの枚数(1行の上限をなくして自動に戻す)"], ["size", "カードの大きさ(104px)"], ["lw", "ランク名の幅(120px)"],
   ["pw", "表全体の幅(1180px)"], ["bw", "ランクの枠線(3px)"], ["img", "画像設定(標準(720px)・全体を表示(余白あり))"], ["auto", "自動保存の設定(ON・5秒)"], ["hold", "画像を押してドラッグを始める時間(0.4秒)"],
-  ["FONTGROUP", "全文字サイズの項目", [["fs", "文字サイズ(16px)"], ["fs_title", "表タイトルの文字サイズ"], ["fs_hit", "検索結果の文字サイズ"], ["fs_name", "画像の名前の文字サイズ"]]],
-  ["names", "名前表示のチェックボックス(2項目ON・1項目OFF)"], ["view", "メニューの表示設定"], ["score", "点数項目の設定"], ["ratetext", "点数による文字の設定"]];
+  ["FONTGROUP", "全文字サイズの項目", [["fs", "文字サイズ(16px)"], ["fs_title", "表タイトルの文字サイズ"], ["fs_hit", "検索結果の文字サイズ"], ["fs_name", "画像の名前の文字サイズ"], ["fs_rank", "ランク名の文字サイズ"], ["fs_cnt", "画像枚数の文字サイズ"]]],
+  ["rankpos", "ランク名・枚数表示の位置(中央)"],
+  ["detail", "細かな設定"], ["view", "メニューの表示設定"], ["score", "点数項目の設定"], ["ratetext", "点数による文字の設定"]];
 $("#resetSettings").onclick = () => {
   resetdlg.innerHTML = `
     <p class="cmp-q">設定の初期化</p>
@@ -3125,7 +3217,7 @@ $("#resetSettings").onclick = () => {
 };
 resetdlg.addEventListener("change", e => {   // 「全選択」と1つずつのチェックをつなぐ
   const all = resetdlg.querySelector("#rs-all"), cs = [...resetdlg.querySelectorAll(".rs-chk")];
-  const grp = resetdlg.querySelector(".rs-grp"), kids = ["fs", "fs_title", "fs_hit", "fs_name"].map(k => resetdlg.querySelector(`.rs-chk[value="${k}"]`));
+  const grp = resetdlg.querySelector(".rs-grp"), kids = ["fs", "fs_title", "fs_hit", "fs_name", "fs_rank", "fs_cnt"].map(k => resetdlg.querySelector(`.rs-chk[value="${k}"]`));
   if (e.target === all) cs.forEach(c => { c.checked = all.checked; });
   if (e.target === grp) kids.forEach(c => { c.checked = grp.checked; });
   { const m = kids.filter(c => c.checked).length; grp.checked = m === kids.length; grp.indeterminate = m > 0 && m < kids.length; }
@@ -3145,14 +3237,19 @@ resetdlg.addEventListener("click", e => {
     if (has("pw")) state.tableW = 1180;
     if (has("bw")) state.borderW = 3;
     if (has("img")) { state.imgMax = 720; imgFit = "contain"; fitLb = false; lset("imgfit", imgFit); lset("fitlb", fitLb); }
-    if (has("names")) { showName = true; showLbName = true; replName = false; lset("shname", true); lset("shlbname", true); lset("replname", false); }
-    if (has("img") || has("names")) applyDevice();
+    if (has("detail")) {   // 細かな設定のチェックを、すべて初めの値(ON・OFF)に戻す
+      const D = { lbcols: true, delconfirm: true, carryadd: true, shname: true, shlbname: true, replname: false, topfix: true, undoswap: false, showcount: true, arrow: true, lbhit: true, enternav: true, tagfilter: true, lblcrop: true };
+      Object.entries(D).forEach(([k, v]) => lset(k, v)); loadLocal();
+    }
+    if (has("img") || has("detail")) applyDevice();
+    if (has("detail")) render();
     if (has("ratetext")) Object.assign(state.rate, { size: 12, color: "#ffd54a", useRules: false, rules: [] });
     if (has("genretext")) state.genre.text = "";
     if (has("score")) { delete state.genre.items; Object.assign(state.rate, { lbItems: true, lbTotal: true, lbBtn: true, show: false, showKey: "total" }); }
     if (has("fs")) { lset("fs", null); applyFontSize(); }
-    for (const k of ["fs_title", "fs_hit", "fs_name"]) if (has(k)) lset(k, null);
-    if (has("fs_title") || has("fs_hit") || has("fs_name")) applyFontSize2();
+    for (const k of ["fs_title", "fs_hit", "fs_name", "fs_rank", "fs_cnt"]) if (has(k)) lset(k, null);
+    if (has("fs_title") || has("fs_hit") || has("fs_name") || has("fs_rank") || has("fs_cnt")) applyFontSize2();
+    if (has("rankpos")) { rankPos = "c"; cntPos = "c"; lset("rankpos", "c"); lset("cntpos", "c"); applyDevice(); render(); }
     if (has("view")) { viewHide = defaultView(); hitTitle = true; lset("hittitle", true); rowsCfg = defaultRows(); saveView(); saveRows(); applyRows(); applyView(); }
     if (has("score") || has("genretext") || has("ratetext")) { syncGenreUI(); refreshBadges(); }
     if (has("hold")) { holdCfg.sec = 0.4; saveHold(); $("#holdSec").value = 0.4; }
@@ -3370,9 +3467,9 @@ function bkPreview() {
 }
 var bkNeg = false;   // 「引く」で0より小さくするか(初期値はOFF)
 function renderBulk(msg = "") {
-  const ids = bulkIds(), g = GENRES[state.genre.type], tp = bulkTagsPresent(ids);
+  const ids = bulkIds(), g = GENRES[state.genre.type], tp = bulkTagsPresent(ids), lp = bulkLinksPresent(ids);
   bulkdlg.innerHTML = `
-    <button class="vd-x" data-vx aria-label="閉じる">✕</button><p class="cmp-q">まとめて編集</p>
+    <button class="vd-x" data-vx aria-label="閉じる">✕</button><h3 class="dlg-title dt-solo">まとめて編集</h3>
     <p class="cmp-hint" style="text-align:center;margin:0">選んだ ${ids.length} 枚の画像にまとめて反映します。「元に戻す」で戻せます</p>
     <p class="bk-msg" id="bk-msg">${esc(msg)}</p>
     <h3>タグ</h3>
@@ -3381,6 +3478,10 @@ function renderBulk(msg = "") {
     <div class="bk-row"><select id="bk-tagdel" ${tp.length ? "" : "disabled"}>${tp.map(([t, n]) => `<option value="${esc(t)}">${esc(t)}(${n} 枚)</option>`).join("") || "<option>(タグは付いていません)</option>"}</select>
       <button data-bk="tagdel" ${tp.length ? "" : "disabled"}>このタグを外す</button><button data-bk="tagclear" ${tp.length ? "" : "disabled"}>すべてのタグを外す</button><button data-bk="tagdict" style="background:#2e9e5b;border-color:#2e9e5b;color:#fff">タグの辞書</button></div>
     <hr class="bk-line">
+    ${linkShow ? `<h3>リンク</h3>
+    <div class="bk-row"><input id="bk-lkname" type="text" maxlength="40" placeholder="リンク名" autocomplete="off"><input id="bk-lkurl" type="text" placeholder="リンクURL" autocomplete="off"><button data-bk="lkadd">追加</button></div>
+    <div class="bk-row"><select id="bk-lkdel">${lp.length ? lp.map(([n, k], i) => `<option value="${i}">${esc(n || "(名前なし)")}(${k}枚)</option>`).join("") : '<option value="">(リンクなし)</option>'}</select><button data-bk="lkdel" ${lp.length ? "" : "disabled"}>リンクを外す</button><button data-bk="lkclear" ${lp.length ? "" : "disabled"}>すべてのリンクを外す</button></div>
+    <hr class="bk-line">` : ""}
     <h3>評価点数${g ? `(${g.label})` : ""}</h3>
     ${g ? `<div class="bk-sc">${g.items.map(([k, l]) => `<span>${l}</span><input type="number" data-bkv="${k}" min="-999" max="999" step="1" placeholder="点数"><select data-bkm="${k}"><option value="set">にする</option><option value="add">足す</option><option value="sub">引く</option><option value="clear">消す</option></select>`).join("")}</div>
       <div class="bk-row"><button class="primary" data-bk="score">評価点数を反映する</button><small>点数が空欄の項目は変えません(「消す」を除く)。「足す」「引く」は点数が空欄の画像では0点から計算します</small></div>
@@ -3406,7 +3507,17 @@ bulkdlg.addEventListener("click", e => {
   if (!a) return;
   const ids = bulkIds(), g = GENRES[state.genre.type], msg = t => { $("#bk-msg").textContent = t; };
   if (a === "close" || !ids.length) { bulkdlg.close(); return; }
-  if (a === "tagadd") {
+  if (a === "lkadd") {
+    const nm = $("#bk-lkname").value.trim().slice(0, 40), u = normUrl($("#bk-lkurl").value);
+    if (!u) { renderBulk("リンクURLを入力してください(http:// か https:// のアドレスです)"); return; }
+    let n = 0; ids.forEach(id => { const c = state.cards[id], L = c.links || []; if (L.length < 20 && !L.some(l => l.n === (nm || u) && l.u === u)) { L.push({ n: nm || u, u }); c.links = L; n++; } });
+    touch(); render(); renderBulk(`${n} 枚にリンクを追加しました`); say(`${n}枚にリンク「${nm || u}」を追加しました`);
+  } else if (a === "lkdel" || a === "lkclear") {
+    const names = bulkLinksPresent(ids), pick = a === "lkdel" ? (names[+$("#bk-lkdel").value] || [])[0] : null;
+    if (a === "lkdel" && pick === undefined) return;
+    let n = 0; ids.forEach(id => { const c = state.cards[id], L = c.links || [], K = a === "lkclear" ? [] : L.filter(l => l.n !== pick); if (K.length !== L.length) { n++; if (K.length) c.links = K; else delete c.links; } });
+    touch(); render(); renderBulk(`${n} 枚からリンクを外しました`); say(a === "lkclear" ? `${n}枚のすべてのリンクを外しました` : `${n}枚のリンク「${pick}」を外しました`);
+  } else if (a === "tagadd") {
     const tags = $("#bk-tagadd").value.split(/[,、]/).map(t => t.trim().slice(0, 30)).filter(Boolean);
     if (!tags.length) { msg("追加するタグを入力してください"); return; }
     let n = 0;
@@ -3469,7 +3580,7 @@ bulkdlg.addEventListener("click", e => {
 const statdlg = $("#statdlg");
 function statData() {
   const g = GENRES[state.genre.type];
-  const groups = [...state.tiers.map(t => ({ name: t.name, ids: t.items.filter(id => state.cards[id]) })), { name: "未配置", ids: state.pool.filter(id => state.cards[id]) }];
+  const groups = [...(statScope === "all" && state.tabsOn ? state.tabs.flatMap(tb => tb.tiers.map(t => ({ name: tb.name + " / " + t.name, ids: t.items.filter(id => state.cards[id]) }))) : state.tiers.map(t => ({ name: t.name, ids: t.items.filter(id => state.cards[id]) }))), { name: "未配置", ids: state.pool.filter(id => state.cards[id]) }];
   const total = groups.reduce((t, x) => t + x.ids.length, 0);
   const avg = a => a.length ? a.reduce((t, v) => t + v, 0) / a.length : null;
   const f1 = v => v === null ? "—" : String(Math.round(v * 10) / 10);
@@ -3507,10 +3618,11 @@ $("#statBtn").onclick = () => {
   if (!Object.keys(state.cards).length) { say("画像がまだないので集計できません"); return; }
   const secs = statData(), gl = genreLabel();
   statdlg.innerHTML = `
-    <button class="vd-x" data-vx aria-label="閉じる">✕</button><p class="cmp-q">集計${gl ? `(ジャンル:${esc(gl)})` : ""}</p>
+    <button class="vd-x" data-vx aria-label="閉じる">✕</button><h3 class="dlg-title dt-solo">集計${gl ? `(ジャンル:${esc(gl)})` : ""}</h3>
+    ${state.tabsOn && state.tabs.length > 1 ? `<label class="size">集計の対象 <select id="st-scope"><option value="cur" ${statScope === "cur" ? "selected" : ""}>現在のタブのみ</option><option value="all" ${statScope === "all" ? "selected" : ""}>全タブ</option></select></label>` : ""}
     ${secs.map(secTable).join("")}
     <div class="cmp-foot"><button class="primary" data-st="copy">コピー(Excelなどに貼れる形)</button><button data-st="csv">CSVで保存</button><button data-st="close">閉じる</button></div>`;
-  statdlg.showModal();
+  if (!statdlg.open) statdlg.showModal();
 };
 statdlg.addEventListener("click", async e => {
   if (e.target.closest(".vd-x")) { statdlg.close(); return; }
@@ -3602,7 +3714,7 @@ function renderQcSetup() {
   const np = state.pool.length, na = Object.keys(state.cards).length;
   if (qcOpt.scope === "pool" && !np) qcOpt.scope = "all";
   qcdlg.innerHTML = `
-    <p class="cmp-q">クイック分類</p>
+    <h3 class="dlg-title dt-solo">クイック分類</h3>
     <p class="cmp-hint" style="text-align:center">画像を1枚ずつ大きく出して入れるランクを選んでいきます。選んだ画像はすぐ表に入ります</p>
     <div class="cmp-opt">
       <label><input type="radio" name="qcscope" value="pool" ${qcOpt.scope === "pool" ? "checked" : ""} ${np ? "" : "disabled"}> 未配置の画像(${np} 枚)</label>
@@ -3680,7 +3792,7 @@ function renderQcPause() {
 function renderQcDone() {
   qcdlg.dataset.screen = "done";
   qcdlg.innerHTML = `
-    <p class="cmp-q">クイック分類が終わりました</p>
+    <h3 class="dlg-title dt-solo">クイック分類が終わりました</h3>
     <ul class="plan">${state.tiers.map(t => `<li>${chip(t)} ${t.items.length} 枚</li>`).join("")}<li><b>未配置</b> ${state.pool.length} 枚</li></ul>
     <div class="cmp-foot"><button class="primary" data-qc="finish">閉じる</button><button data-qc="undo" ${qc && qc.log.length ? "" : "disabled"}>一つ戻る</button></div>`;
 }
@@ -3890,7 +4002,7 @@ verdlg.addEventListener("click", async e => {
 
 /* ---------- 共有用のHTMLの書き出し(このツールがなくても見られる1つのファイル) ---------- */
 const sharedlg = $("#sharedlg");
-const shareOpt = { small: true, tags: true, scores: true, badge: true, pool: true, theme: "dark", bgColor: "#ffffff", names: true, lbNames: true, count: true, memo: true };
+const shareOpt = { small: true, tags: true, scores: true, badge: true, pool: true, theme: "dark", bgColor: "#ffffff", names: true, lbNames: true, count: true, memo: true, links: true, tabsAll: true };
 const SHARE_CSS = `
 *{box-sizing:border-box}body{margin:0;padding:18px 14px 50px;background:var(--page);color:var(--text);font:14px/1.5 "Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif}
 #root{max-width:1180px;margin:0 auto}h1{margin:0 0 4px;font-size:var(--tfs,26px)}.g{margin:0 0 10px;color:var(--sub)}
@@ -3905,7 +4017,8 @@ dialog{width:min(94vw,560px);max-height:92vh;overflow:auto;padding:16px;border:1
 .tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.tg,dialog button{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:inherit;cursor:pointer}
 .sc{width:100%;margin-top:8px;border-collapse:collapse}.sc td,.sc th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}.sc td+td,.sc th+th{text-align:right}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hd button{padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:20px;cursor:pointer}
-.mm{margin:8px 0;word-break:break-all;font-size:13px;opacity:.85}.sp-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:12px 0}.sp-row input{grid-column:1/-1;width:100%}.sp-chk{display:block;margin:12px 0}
+.tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.tb{padding:6px 12px;border:1px solid rgba(128,128,128,.5);border-radius:8px 8px 0 0;background:transparent;color:inherit;font:inherit;cursor:pointer}.tb.on{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.lks{margin:8px 0}.lk{display:block;padding:5px 0;color:#5aa0ff;word-break:break-all;text-decoration:none}.mm{margin:8px 0;word-break:break-all;font-size:13px;opacity:.85}.sp-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:12px 0}.sp-row input{grid-column:1/-1;width:100%}.sp-chk{display:block;margin:12px 0}
 @media (max-width:640px){.tier{flex-direction:column}.lab{width:auto;flex-direction:row;gap:8px}}`;
 // 書き出すHTMLの中で動く部分。関数の文章をそのままファイルに埋め込む(このページでは実行しない)
 function shareViewer() {
@@ -3919,7 +4032,9 @@ function shareViewer() {
   const applyV = () => { const st = document.documentElement.style; st.setProperty("--cs", V.cs + "px"); st.setProperty("--per", V.per); st.setProperty("--tfs", V.tfs + "px"); st.setProperty("--nfs", V.nfs + "px"); };
   const saveV = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (e) {} };
   applyV();
-  const order = D.rows.flatMap(r => r.ids);
+  const TABS = D.tabs && D.tabs.length > 1 ? D.tabs : null; let ti = TABS ? Math.min(+D.ti || 0, TABS.length - 1) : 0;
+  const rowsNow = () => TABS ? TABS[ti].rows : D.rows;
+  let order = rowsNow().flatMap(r => r.ids);
   const card = id => {
     const c = D.cards[id];
     return '<div class="c" data-id="' + id + '"><div class="t"><img src="' + c.s + '" alt="" loading="lazy">' +
@@ -3928,9 +4043,9 @@ function shareViewer() {
   };
   let h = '<div class="hd"><h1>' + esc(D.title) + '</h1><button id="sb" aria-label="設定">☰</button></div>' + (D.genre ? '<p class="g">ジャンル:' + esc(D.genre) + "</p>" : "");
   h += '<div class="bar"><input id="q" type="search" placeholder="名前・タグで検索" autocomplete="off"><span id="cnt"></span></div>';
-  D.rows.forEach(r => {
-    h += '<div class="tier" style="border-color:' + r.border + '"><div class="lab" style="background:' + r.color + ";color:" + r.ink + '"><b>' + esc(r.name) + "</b>" + (D.o && !D.o.c ? "" : "<small>" + r.ids.length + ' 枚</small>') + '</div><div class="zone">' + r.ids.map(card).join("") + "</div></div>";
-  });
+  const rowsHtml = () => rowsNow().map(r => '<div class="tier" style="border-color:' + r.border + '"><div class="lab" style="background:' + r.color + ";color:" + r.ink + '"><b>' + esc(r.name) + "</b>" + (D.o && !D.o.c ? "" : "<small>" + r.ids.length + ' 枚</small>') + '</div><div class="zone">' + r.ids.map(card).join("") + "</div></div>").join("");
+  if (TABS) h += '<div class="tabs">' + TABS.map((t, i) => '<button class="tb' + (i === ti ? " on" : "") + '" data-ti="' + i + '">' + esc(t.name) + "</button>").join("") + "</div>";
+  h += '<div id="rows">' + rowsHtml() + "</div>";
   h += '<dialog id="m"></dialog><dialog id="sp"></dialog>';
   document.getElementById("root").innerHTML = h;
   const m = document.getElementById("m"), q = document.getElementById("q");
@@ -3954,6 +4069,7 @@ function shareViewer() {
   function show() {
     const id = order[cur], c = D.cards[id];
     m.innerHTML = '<div class="mt"><span>' + (cur + 1) + " / " + order.length + '</span><button id="mx">閉じる</button></div><img class="mi" src="' + c.s + '" alt="">' + (D.o && !D.o.ln ? "" : '<p class="mn">' + esc(c.n) + "</p>") +
+      (c.l && c.l.length ? '<div class="lks">' + c.l.map(x => '<a class="lk" href="' + esc(x.u) + '" target="_blank" rel="noopener">🔗 ' + esc(x.n || x.u) + "</a>").join("") + "</div>" : "") +
       (c.m ? '<p class="mm">' + esc(c.m).replace(/\n/g, "<br>") + "</p>" : "") +
       (c.t ? '<div class="tags">' + c.t.map(t => '<button class="tg" data-t="' + esc(t) + '">' + esc(t) + "</button>").join("") + "</div>" : "") +
       (c.sc ? '<table class="sc">' + c.sc.map(x => "<tr><td>" + esc(x[0]) + "</td><td>" + (x[1] === null ? "—" : x[1]) + "</td></tr>").join("") + "<tr><th>総合評価</th><th>" + (c.tot === null ? "—" : c.tot) + "</th></tr></table>" : "") +
@@ -3971,6 +4087,11 @@ function shareViewer() {
     if (Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx) * 0.6) { cur = (cur + (dx < 0 ? 1 : order.length - 1)) % order.length; show(); }
   }, { passive: true });
   document.getElementById("root").addEventListener("click", e => {
+    const tb = e.target.closest(".tb");
+    if (tb) {   // タブを切り替える
+      ti = +tb.dataset.ti; order = rowsNow().flatMap(r => r.ids); document.getElementById("rows").innerHTML = rowsHtml();
+      document.querySelectorAll(".tb").forEach(b => b.classList.toggle("on", +b.dataset.ti === ti)); q.dispatchEvent(new Event("input")); return;
+    }
     const c = e.target.closest(".c");
     if (c) { cur = order.indexOf(c.dataset.id); show(); m.showModal(); }
   });
@@ -3999,19 +4120,20 @@ async function shrinkSrc(src, max) {   // 共有用に画像を小さくする
 async function buildShare(o, progress) {
   const lumOf = c => { const n = parseInt(String(c).slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
   const th = { ...pngTheme({ bg: o.theme, bgColor: o.bgColor }), line: (o.theme === "light" || (o.theme === "custom" && lumOf(o.bgColor) > 0.6)) ? "#d6dae3" : "#343a47" }, g = GENRES[state.genre.type];
-  const rows = state.tiers.map(t => ({ name: t.name, color: t.color, border: t.border || t.color, ids: t.items.filter(id => state.cards[id]) }));
-  if (o.pool && state.pool.length) rows.push({ name: "未配置", color: th.poolLabel, border: th.poolLabel, ids: state.pool.filter(id => state.cards[id]) });
-  const all = rows.flatMap(r => r.ids), cards = {};
+  const mkRows = tiers => { const rs = tiers.map(t => ({ name: t.name, color: t.color, border: t.border || t.color, ids: t.items.filter(id => state.cards[id]) })); if (o.pool && state.pool.length) rs.push({ name: "未配置", color: th.poolLabel, border: th.poolLabel, ids: state.pool.filter(id => state.cards[id]) }); return rs; };
+  const tabsAll = !!o.tabsAll && state.tabsOn && state.tabs.length > 1, tabRows = tabsAll ? state.tabs.map(tb => mkRows(tb.tiers)) : null;
+  const rows = tabRows ? tabRows[state.tabIdx] : mkRows(state.tiers);
+  const all = [...new Set((tabRows ? tabRows.flat() : rows).flatMap(r => r.ids))], cards = {};
   let n = 0;
   for (const id of all) {
     const c = state.cards[id], total = totalOf(c), bv = (o.rateKey && o.rateKey !== "total") ? scoreOf(c, o.rateKey) : total;
     cards[id] = { s: o.small ? await shrinkSrc(c.src, 240) : c.src, n: (o.names || o.lbNames) ? c.name : "",
       ...(o.tags && c.tags && c.tags.length ? { t: c.tags } : {}),
       ...(o.scores && g ? { sc: g.items.map(([k, l]) => [l, scoreOf(c, k)]), tot: total } : {}),
-      ...(o.memo && c.memo ? { m: c.memo } : {}), ...(o.badge && bv !== null ? { b: bv, bs: rateStyle(bv) } : {}) };
+      ...(o.memo && c.memo ? { m: c.memo } : {}), ...(o.links && c.links && c.links.length ? { l: c.links.map(x => ({ n: x.n, u: normUrl(x.u) })).filter(x => x.u) } : {}), ...(o.badge && bv !== null ? { b: bv, bs: rateStyle(bv) } : {}) };
     if (++n % 10 === 0) { progress(n, all.length); await new Promise(r => setTimeout(r)); }
   }
-  const data = { title: state.title, genre: genreLabel(), theme: th, rows: rows.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), ids: r.ids })), cards, id: Math.random().toString(36).slice(2, 10),
+  const data = { title: state.title, genre: genreLabel(), theme: th, rows: rows.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), ids: r.ids })), ...(tabRows ? { tabs: tabRows.map((rs, i) => ({ name: state.tabs[i].name, rows: rs.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), ids: r.ids })) })), ti: state.tabIdx } : {}), cards, id: Math.random().toString(36).slice(2, 10),
     v: { cs: state.cardSize, per: state.perRow || capacityNow() || 8, tfs: Math.round(parseFloat(getComputedStyle($("#title")).fontSize)) || 26, nfs: Math.round(parseFloat(getComputedStyle(document.querySelector(".card textarea") || document.body).fontSize)) || 12 },
     o: { n: !!o.names, ln: !!o.lbNames, c: !!o.count, t: !!o.tags } };
   const json = JSON.stringify(data).replace(/</g, "\\u003c"), S = "script";   // スクリプトの終了タグがデータの途中に出ないように
@@ -4033,14 +4155,16 @@ $("#shareBtn").onclick = () => {
     <div class="cmp-opt">
       <label><input type="radio" name="shsize" value="small" ${o.small ? "checked" : ""}> 画像を軽くする(長辺 240px。ファイルが小さくなります)</label>
       <label><input type="radio" name="shsize" value="orig" ${o.small ? "" : "checked"}> 画像をそのまま入れる(ファイルが大きくなります)</label>
+      ${state.tabsOn && state.tabs.length > 1 ? `<label><input type="checkbox" id="sh-tabs" ${o.tabsAll ? "checked" : ""}> 全タブを入れる(HTMLでタブを切り替えられます)</label>` : ""}
       <label><input type="checkbox" id="sh-names" ${o.names ? "checked" : ""}> 画像の名前を入れる</label>
       <label><input type="checkbox" id="sh-lbnames" ${o.lbNames ? "checked" : ""}> 画像詳細に画像の名前を入れる</label>
       <label><input type="checkbox" id="sh-count" ${o.count ? "checked" : ""}> ランク名の下に枚数を入れる</label>
-      <label><input type="checkbox" id="sh-pool" ${o.pool ? "checked" : ""}> 未配置の画像も入れる(${state.pool.length} 枚)</label>
-      <label class="size"><span><input type="checkbox" id="sh-badge" ${o.badge ? "checked" : ""} ${g ? "" : "disabled"}> 評価をカードの右下に表示する</span><select id="sh-rkey">${rateKeyOpts(o.rateKey)}</select></label>
-      <label><input type="checkbox" id="sh-tags" ${o.tags ? "checked" : ""}> タグを入れる</label>
-      <label><input type="checkbox" id="sh-memo" ${o.memo ? "checked" : ""}> メモを入れる</label>
-      <label><input type="checkbox" id="sh-scores" ${o.scores ? "checked" : ""} ${g ? "" : "disabled"}> 評価点数を入れる</label>
+${state.pool.length > 0 ? `<label><input type="checkbox" id="sh-pool" ${o.pool ? "checked" : ""}> 未配置の画像も入れる(${state.pool.length} 枚)</label>` : ""}
+${anyScores() ? `<label class="size"><span><input type="checkbox" id="sh-badge" ${o.badge ? "checked" : ""} ${g ? "" : "disabled"}> 評価をカードの右下に表示する</span><select id="sh-rkey">${rateKeyOpts(o.rateKey)}</select></label>` : ""}
+${tdAllRaw().length > 0 ? `<label><input type="checkbox" id="sh-tags" ${o.tags ? "checked" : ""}> タグを入れる</label>` : ""}
+${anyMemo() ? `<label><input type="checkbox" id="sh-memo" ${o.memo ? "checked" : ""}> メモを入れる</label>` : ""}
+${anyLinks() ? `<label><input type="checkbox" id="sh-links" ${o.links ? "checked" : ""}> リンクを入れる</label>` : ""}
+${anyScores() ? `<label><input type="checkbox" id="sh-scores" ${o.scores ? "checked" : ""} ${g ? "" : "disabled"}> 評価点数を入れる</label>` : ""}
       <label class="size">背景 <select id="sh-theme"><option value="dark" ${o.theme === "dark" ? "selected" : ""}>ダークモード</option><option value="light" ${o.theme === "light" ? "selected" : ""}>ライトモード</option><option value="custom" ${o.theme === "custom" ? "selected" : ""}>好きな色</option></select></label>
       <label class="size" id="sh-bgrow" ${o.theme === "custom" ? "" : "hidden"}>背景の色 <button id="sh-bgc" class="colorbtn" style="background:${o.bgColor}" title="色を変える" aria-label="背景の色"></button></label>
     </div>
@@ -4053,10 +4177,12 @@ sharedlg.addEventListener("change", e => {
   const o = shareOpt, id = e.target.id;
   if (e.target.name === "shsize") o.small = e.target.value === "small";
   else if (id === "sh-names") o.names = e.target.checked;
+  else if (id === "sh-tabs") o.tabsAll = e.target.checked;
   else if (id === "sh-lbnames") o.lbNames = e.target.checked;
   else if (id === "sh-count") o.count = e.target.checked;
   else if (id === "sh-tags") o.tags = e.target.checked;
   else if (id === "sh-memo") o.memo = e.target.checked;
+  else if (id === "sh-links") o.links = e.target.checked;
   else if (id === "sh-scores") o.scores = e.target.checked;
   else if (id === "sh-badge") o.badge = e.target.checked;
   else if (id === "sh-rkey") o.rateKey = e.target.value;
@@ -4132,6 +4258,7 @@ function renderLb() {
         <datalist id="taglist">${allTags().map(t => `<option value="${esc(t)}">`).join("")}</datalist>
         <h3>メモ</h3>
         <textarea id="lb-memo" rows="3" maxlength="1000" placeholder="感想や出典などを自由に書けます">${esc(c.memo || "")}</textarea>
+        ${linkShow ? `<div id="lb-links">${linksHtml(c)}</div><button id="lb-linkadd">リンクを追加</button>` : ""}
         ${state.rate.lbItems !== false || state.rate.lbTotal !== false ? `<h3>評価点数(${esc(g.label)})</h3>` : ""}
         ${state.rate.lbItems !== false ? rows : ""}${state.rate.lbTotal !== false ? `<div class="lb-total"><span>総合評価</span><b id="lb-total">${totalOf(c) ?? "—"}</b></div>` : ""}${state.rate.lbBtn !== false ? '<button id="lb-score" class="primary" style="margin-top:8px;width:100%">点数項目の設定</button>' : ""}
         <div style="margin-top:6px"><button id="lb-del" class="danger" style="padding:4px 14px">削除</button></div>
@@ -4380,7 +4507,10 @@ const isMobile = () => document.body.classList.contains("mobile");
 function applyDevice() { document.body.classList.toggle("mobile", device === "mobile"); $("#device").value = device; document.body.classList.toggle("topfix", topFix); $("#topFix").checked = topFix; $("#arrowSearch").checked = arrowSearch; 
   document.body.classList.toggle("nosb", !sbarOn); $("#sbarOn").checked = sbarOn;
   document.body.classList.toggle("fitcover", imgFit === "cover"); document.body.classList.toggle("fitlb", fitLb); document.body.classList.toggle("hidename", !showName); document.body.classList.toggle("hidelbname", !showLbName);
-  $("#imgFit").value = imgFit; $("#fitLb").checked = fitLb; $("#fitLbRow").hidden = imgFit !== "cover"; $("#showName").checked = showName; $("#showLbName").checked = showLbName; $("#replName").checked = replName; $("#showCount").checked = showCount; $("#tableLock").checked = tableLock; $("#tagFilterOn").checked = tagFilterOn; $("#swipeOn").checked = swipeOn; $("#lbHitOnly").checked = lbHitOnly; $("#delConfirm").checked = delConfirm; $("#carryAdd").checked = carryAdd; $("#enterNavOn").checked = enterNavOn; document.body.classList.toggle("tagfilter", tagFilterOn); $("#pw").disabled = tableLock; document.body.classList.toggle("hidecount", !showCount);
+  $("#imgFit").value = imgFit; $("#fitLb").checked = fitLb; $("#fitLbRow").hidden = imgFit !== "cover"; $("#showName").checked = showName; $("#showLbName").checked = showLbName; $("#replName").checked = replName; $("#showCount").checked = showCount; $("#tableLock").checked = tableLock; $("#tagFilterOn").checked = tagFilterOn; $("#swipeOn").checked = swipeOn; $("#lbHitOnly").checked = lbHitOnly; $("#delConfirm").checked = delConfirm; $("#carryAdd").checked = carryAdd; $("#selAfter").value = selAfter; $("#saMove").checked = saMove; $("#saBulk").checked = saBulk; $("#saDrag").checked = saDrag; document.querySelectorAll(".selaft").forEach(el => { el.hidden = selAfter === "keep"; });
+  $("#lbCols").checked = lbCols; document.body.classList.toggle("lbcols", lbCols); $("#lblCrop").checked = lblCrop; document.body.classList.toggle("lblcrop", lblCrop); $("#posRank").value = rankPos; $("#posCnt").value = cntPos;
+  if (state.tabs) { $("#tabsOn").value = state.tabsOn ? "on" : "off"; $("#tabCount").value = state.tabs.length; document.body.classList.toggle("notabs", !state.tabsOn); }
+  $("#tabLock").checked = tabLock; $("#tabCount").disabled = tabLock; document.body.classList.toggle("tablock", tabLock); $("#enterNavOn").checked = enterNavOn; document.body.classList.toggle("tagfilter", tagFilterOn); $("#pw").disabled = tableLock; document.body.classList.toggle("hidecount", !showCount);
   document.body.classList.toggle("undoalt", undoSwap); $("#undoSwapPc").checked = $("#undoSwapMob").checked = undoSwap;
   document.documentElement.classList.toggle("light", uiTheme === "light"); $("#theme").value = uiTheme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", uiTheme === "light" ? "#f3f5f9" : "#171a21");
@@ -4416,7 +4546,7 @@ $("#device").addEventListener("change", e => {
 });
 function loadLocal() {
   topFix = lget("topfix", true); arrowSearch = lget("arrow", true); showHitPos = lget("hitpos", true);
-  holdCfg.sec = clampN(lget("hold", 0.4), 0.1, 2, 0.4); $("#holdSec").value = holdCfg.sec; viewHide = loadView(); hitTitle = lget("hittitle", true); rowsCfg = loadRows(); undoSwap = lget("undoswap", false); uiTheme = lget("theme", "dark"); sbarOn = lget("sbar", true); imgFit = lget("imgfit", "contain"); fitLb = lget("fitlb", false); showName = lget("shname", true); showLbName = lget("shlbname", true); replName = lget("replname", false); showCount = lget("showcount", true); tableLock = lget("tablelock", false); tagFilterOn = lget("tagfilter", true); swipeOn = lget("swipe", true); lbHitOnly = lget("lbhit", true); enterNavOn = lget("enternav", true); delConfirm = lget("delconfirm", true); carryAdd = lget("carryadd", true);
+  holdCfg.sec = clampN(lget("hold", 0.4), 0.1, 2, 0.4); $("#holdSec").value = holdCfg.sec; viewHide = loadView(); hitTitle = lget("hittitle", true); rowsCfg = loadRows(); undoSwap = lget("undoswap", false); uiTheme = lget("theme", "dark"); sbarOn = lget("sbar", true); imgFit = lget("imgfit", "contain"); fitLb = lget("fitlb", false); showName = lget("shname", true); showLbName = lget("shlbname", true); replName = lget("replname", false); showCount = lget("showcount", true); tableLock = lget("tablelock", false); tagFilterOn = lget("tagfilter", true); swipeOn = lget("swipe", true); lbHitOnly = lget("lbhit", true); enterNavOn = lget("enternav", true); delConfirm = lget("delconfirm", true); carryAdd = lget("carryadd", true); selAfter = lget("selafter", "clear"); saMove = lget("samove", true); saBulk = lget("sabulk", false); saDrag = lget("sadrag", false); linkShow = lget("linkshow", false); lbCols = lget("lbcols", true); tabLock = lget("tablock", false); lblCrop = lget("lblcrop", true); rankPos = lget("rankpos", "c"); cntPos = lget("cntpos", "c");
 }
 $("#size").addEventListener("change", () => {   // カードの大きさ → 1行の枚数・表全体の幅
   if (isMobile()) state.perRow = Math.min(60, capacityNow());
@@ -4502,17 +4632,18 @@ const ITEM_DEFS = {   // [名前, 要素, 表示・非表示にする要素(省�
   u_undo: ["元に戻す", "#undoBtn"], u_redo: ["やり直す", "#redoBtn"], u_tier: ["ティア追加", "#addTier"], u_cmp: ["総当りでランク付け", "#compare"], u_qc: ["クイック分類", "#qcBtn"], u_sc: ["点数で分類", "#scClassBtn"], u_sort: ["並べ替え", "#ddSort"], u_flt: ["絞り込み", "#ddFilter"], u_stat: ["集計", "#statBtn"], u_top: ["ティアの操作", "#tierOpBtn"], u_tag: ["タグの辞書", "#tagMenuBtn"],
   s_q: ["名前で検索の入力欄", "#sq"], s_b: ["検索ボタン", "#sqBtn"], s_x: ["検索解除", "#sqClear"], s_h: ["一致画像選択", "#selhitBtn"],
   n_p: ["前の画像", "#hitPrev"], n_n: ["次の画像", "#hitNext"],
-  msg: ["動作の説明・表示", "#msg"], tally: ["現在の表の状況", "#tally"], hitpos: ["検索結果(◯件/◯件中)", "#hitpos"]};
+  msg: ["動作の説明・表示", "#msg"], tally: ["現在の表の状況", "#tally"], hitpos: ["検索結果(◯件/◯件中)", "#hitpos"], tabs: ["タブの一覧", "#tabbar"]};
 const TITLE_ITEMS = [["t_title", "ティア表のタイトル", ".tw"], ["t_up", "⬆︎", "#goTop"], ["t_dn", "⬇︎", "#goBot"]];
-const defaultRows = () => [["a_add", "a_save", "a_load", "a_dest", "a_auto"], ["u_undo", "u_redo", "u_tier", "u_cmp", "u_qc", "u_sc", "u_sort", "u_flt", "u_stat", "u_top", "u_tag"], ["s_q", "s_b", "s_x", "s_h"], ["n_p", "n_n"], ["msg"], ["tally"]];
+const defaultRows = () => [["a_add", "a_save", "a_load", "a_dest", "a_auto"], ["u_undo", "u_redo", "u_tier", "u_cmp", "u_qc", "u_sc", "u_sort", "u_flt", "u_stat", "u_top", "u_tag"], ["s_q", "s_b", "s_x", "s_h"], ["n_p", "n_n"], ["msg"], ["tally"], ["tabs"]];
 const defaultView = () => device === "mobile" ? { n_p: true, n_n: true, u_cmp: true, u_sort: true, u_stat: true, u_sc: true, u_tag: true } : { n_p: true, n_n: true, u_tag: true };   // PC:「前の画像」「次の画像」だけOFF / スマホ:さらに総当り・並べ替え・集計もOFF
 function loadRows() {
   const r = lget("rows", null); if (!Array.isArray(r)) return defaultRows();
   const hasSc = r.some(row => Array.isArray(row) && row.includes("u_sc")), hasTg = r.some(row => Array.isArray(row) && row.includes("u_tag")), hasTop = r.some(row => Array.isArray(row) && row.includes("u_top"));
   const seen = new Set(), skip = hitTitle ? new Set(["hitpos"]) : new Set();
   const out = r.filter(Array.isArray).map(row => row.flatMap(k => k === "s_n" ? ["s_x"] : (k === "u_qc" && !hasSc ? ["u_qc", "u_sc"] : (k === "u_stat" ? ["u_stat", ...(!hasTop ? ["u_top"] : []), ...(!hasTg ? ["u_tag"] : [])] : [k]))).filter(k => ITEM_DEFS[k] && !skip.has(k) && !seen.has(k) && seen.add(k)));
-  const miss = Object.keys(ITEM_DEFS).filter(k => !seen.has(k) && !(k === "hitpos" && hitTitle));
+  const miss = Object.keys(ITEM_DEFS).filter(k => !seen.has(k) && k !== "tabs" && !(k === "hitpos" && hitTitle));
   if (miss.length) { if (!out.length) out.push([]); out[out.length - 1].push(...miss); }
+  if (out.length && !seen.has("tabs")) out.push(["tabs"]);   // 「タブの一覧」は、「現在の表の状況」の下の段へ
   return out.length ? out : defaultRows();
 }
 function loadView() { const v = lget("view", null); if (!v) return defaultView(); if (!("n_p" in v)) v.n_p = v.n_n = true; if (device === "mobile" && !("u_sc" in v)) v.u_sc = true; if (!("u_tag" in v)) v.u_tag = true; return v; }
@@ -4533,7 +4664,7 @@ function applyRows() {   // 項目の要素を段ごとに並べ直す(要素は
 function applyView() {
   const hide = (sel, h) => document.querySelectorAll(sel).forEach(el => { el.hidden = h; });
   TITLE_ITEMS.forEach(([k, , sel]) => hide(sel, !!viewHide[k]));
-  Object.entries(ITEM_DEFS).forEach(([k, d]) => { if (k !== "hitpos") hide(d[2] || d[1], !!viewHide[k]); });
+  Object.entries(ITEM_DEFS).forEach(([k, d]) => { if (k !== "hitpos" && k !== "tabs") hide(d[2] || d[1], !!viewHide[k]); });
   syncRowsHidden();
 }
 const viewdlg = $("#viewdlg"), vClosed = new Set(), vOpened = new Set();   // PC:閉じた段 / スマホ:開いた段(スマホは初めはすべて閉じています)
@@ -4636,7 +4767,7 @@ viewdlg.addEventListener("pointermove", e => {
 viewdlg.addEventListener("pointerup", () => { if (!vdrag) return; const { k, target } = vdrag; vdrag = null; vdClear(); if (target) dropItem(k, target); renderViewDlg(); });
 viewdlg.addEventListener("pointercancel", () => { vdrag = null; vdClear(); renderViewDlg(); });
 /* ウィンドウの外を押したら閉じる */
-["#resetdlg", "#viewdlg", "#scoredlg", "#ratedlg", "#helpdlg", "#manualdlg", "#docdlg", "#scdlg", "#tierdlg", "#dupnamedlg", "#addmodedlg", "#tagdlg", "#bulkdlg", "#dlg", "#qcdlg", "#statdlg", "#pngdlg", "#exdlg", "#sharedlg", "#verdlg"].forEach(q => {
+["#resetdlg", "#viewdlg", "#scoredlg", "#ratedlg", "#helpdlg", "#manualdlg", "#docdlg", "#scdlg", "#tierdlg", "#linkdlg", "#tabsoffdlg", "#detaildlg", "#resettabsdlg", "#dupnamedlg", "#addmodedlg", "#tagdlg", "#bulkdlg", "#dlg", "#qcdlg", "#statdlg", "#pngdlg", "#exdlg", "#sharedlg", "#verdlg"].forEach(q => {
   const d = $(q); let down = false;
   const out = e => { if (e.target.closest?.("#colorpop")) return false; const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
   d.addEventListener("pointerdown", e => { down = out(e); });
@@ -4699,8 +4830,8 @@ function helpData() {   // 端末(PC・スマホ)に合わせた説明
     ["選択モード", "下の「未配置の画像」の枠にあります。「選択モード」では複数の画像を選んでまとめて移動・削除・編集できます。" + (mob ? "タップで選び横にスライドして範囲を選べます" : "クリックで選びドラッグで範囲を選べます(空いた場所からドラッグしても始まります)") + "。まとめて編集では名前・タグ・評価点数を一度に変えられます"]];
 }
 function renderHelp() {
-  helpdlg.innerHTML = '<button class="vd-x" data-vx aria-label="閉じる">✕</button><p class="cmp-q">メニューの説明</p><div style="text-align:right;margin-bottom:4px"><label class="size" style="justify-content:flex-end">文字サイズ <span><input id="hp-fs" type="number" min="8" max="40" step="1" value="' + curFs() + '"> px</span></label></div>' + helpData().map(([n, d, subs]) =>
-    `<div class="hp-n">${n}</div><p class="hp-d">${d.replace(/。$/, "")}</p>` + (subs || []).map(([sn, sd]) => `<div class="hp-s"><div class="hp-n" style="margin-top:6px">${sn}</div><p class="hp-d">${sd.replace(/。$/, "")}</p></div>`).join("")).join("")
+  helpdlg.innerHTML = '<button class="vd-x" data-vx aria-label="閉じる">✕</button><h3 class="dlg-title dt-solo">メニューの説明</h3><div style="text-align:right;margin-bottom:4px"><label class="size" style="justify-content:flex-end">文字サイズ <span><input id="hp-fs" type="number" min="8" max="40" step="1" value="' + curFs() + '"> px</span></label></div>' + helpData().map(([n, d, subs]) =>
+    `<div class="hp-n">${n}</div><p class="hp-d">${d.replace(/。+$/, "").replace(/。/g, "\n")}</p>` + (subs || []).map(([sn, sd]) => `<div class="hp-s"><div class="hp-n" style="margin-top:6px">${sn}</div><p class="hp-d">${sd.replace(/。+$/, "").replace(/。/g, "\n")}</p></div>`).join("")).join("")
     + '<div class="cmp-foot" style="justify-content:flex-end"><button id="helpClose">閉じる</button></div>';
 }
 $("#menuHelp").onclick = () => { closeMenus(); openManual(true); };   // 一番上から表示
@@ -4727,12 +4858,18 @@ function applyFontSize2() {
   fsSheet2.textContent = "";
   const ta = document.querySelector(".card textarea");
   const dt = parseFloat(getComputedStyle($("#title")).fontSize) || 26, dh = parseFloat(getComputedStyle($("#hitpos")).fontSize) || 13, dn = ta ? parseFloat(getComputedStyle(ta).fontSize) || 12 : 12;
+  const tl0 = document.querySelector(".t-label textarea"), tc0 = document.querySelector(".t-count");
+  const dr = tl0 ? parseFloat(getComputedStyle(tl0).fontSize) || 22 : 22, dc = tc0 ? parseFloat(getComputedStyle(tc0).fontSize) || 12 : 12;
+  const vr = lget("fs_rank", null), vc = lget("fs_cnt", null);
+  $("#fsRank").value = vr ?? Math.round(dr); $("#fsCnt").value = vc ?? Math.round(dc);
   const vt = lget("fs_title", null), vh = lget("fs_hit", null), vn = lget("fs_name", null);
   $("#fsTitle").value = vt ?? Math.round(dt); $("#fsHit").value = vh ?? Math.round(dh); $("#fsName").value = vn ?? Math.round(dn);
-  fsSheet2.textContent = (vt != null ? `#title{font-size:${vt}px!important}` : "") + (vh != null ? `#hitpos{font-size:${vh}px!important}` : "") + (vn != null ? `.card textarea{font-size:${vn}px!important}` : "");
-  fitNames();   // 名前が枠に入りきらないときは、右下に「…」が出ます
+  fsSheet2.textContent = (vt != null ? `#title{font-size:${vt}px!important}` : "") + (vh != null ? `#hitpos{font-size:${vh}px!important}` : "") + (vn != null ? `.card textarea{font-size:${vn}px!important}` : "") + (vr != null ? `.t-label textarea{font-size:${vr}px!important}` : "") + (vc != null ? `.t-count{font-size:${vc}px!important}` : "");
+  fitNames(); fitTierNames();   // 名前が枠に入りきらないときは、右下に「…」が出ます
 }
 $("#fsTitle").addEventListener("change", e => { lset("fs_title", clampN(e.target.value, 8, 80, 26)); applyFontSize2(); });
+$("#fsRank").addEventListener("change", e => { lset("fs_rank", clampN(e.target.value, 8, 80, 22)); applyFontSize2(); });
+$("#fsCnt").addEventListener("change", e => { lset("fs_cnt", clampN(e.target.value, 6, 60, 12)); applyFontSize2(); });
 $("#fsName").addEventListener("change", e => { lset("fs_name", clampN(e.target.value, 6, 40, 12)); applyFontSize2(); });
 $("#fsHit").addEventListener("change", e => { lset("fs_hit", clampN(e.target.value, 8, 80, 13)); applyFontSize2(); });
 /* スマホ:スクロールバーが出ない段は、下の余白を詰める */
@@ -4989,10 +5126,11 @@ function openDoc(kind) {   // 各「説明」のウィンドウを開く
 }
 function renderManual() {
   manualdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
-    <p class="cmp-q" style="text-align:center;color:var(--ink)">説明書</p>
+    <h3 class="dlg-title dt-solo">説明書</h3>
     <div class="mn-grid"><button data-doc="tier">ティア表の説明</button><button data-doc="menu">メニューの説明</button>
-      <button data-doc="settings">設定の説明</button><button data-doc="view">メニューの表示設定の説明</button>
-      <button data-doc="tag">タグの辞書の説明</button><button data-doc="score">点数項目の設定の説明</button></div>
+      <button data-doc="settings">設定の説明</button><button data-doc="detail">細かな設定の説明</button>
+      <button data-doc="view">メニューの表示設定の説明</button><button data-doc="tag">タグの辞書の説明</button>
+      <button data-doc="link">リンクの設定・一覧の説明</button><button data-doc="score">点数項目の設定の説明</button></div>
     <div class="cmp-foot" style="justify-content:flex-end"><button id="mn-close">閉じる</button></div>`;
 }
 function openManual(fromSettings) { manualFromSettings = fromSettings; renderManual(); manualdlg.showModal(); manualdlg.scrollTop = 0; document.activeElement?.blur?.(); }
@@ -5009,8 +5147,8 @@ function docData(kind) {
       ["ティア表とは", "好きな画像をS・A・Bなどのランク(ティア)に分けて並べる表です。順位づけや好みの整理に使えます"],
       ["画像を入れる", "「画像追加」から画像を選ぶと「未配置」に入ります。未配置の画像をランクへドラッグして入れます" + (mob ? "。スマホは画像を長押ししてからドラッグします(長押しの時間は設定の「画像選択の時間」で変えられます)" : "")],
       ["画像を動かす", "画像をドラッグすると別のランクへ移せます。同じランクの中では並び順を変えられます。未配置に戻すこともできます"],
-      ["ランクを整える", "ランク名は文字をそのまま書き換えられます。色のボタンで色を変えられます。「ティア追加」でランクを増やせます。ランクの操作ボタンで上下の移動と削除ができます。ランク名の左上の「－」「＋」でランクを折りたためます(折りたたんだランクの画像は検索・選択・画像詳細に出ません)"],
-      ["画像詳細", (mob ? "画像をタップ" : "画像を右クリック") + "すると画像詳細が開きます。名前の変更・タグ・メモ・評価点数・ランクの移動ができます。タグを押すとそのタグで絞り込めます(設定で切り替えられます)" + (mob ? "。左右にスワイプすると前後の画像へ移れます(設定で切り替えられます)" : "")],
+      ["ランクを整える", "ランク名は文字をそのまま書き換えられます。色のボタンで色を変えられます。「ティア追加」でランクを増やせます。ランクの操作ボタンで上下の移動と削除ができます。ランク名の左上の「－」「＋」でランクを折りたためます。ランク名の右上の「←」「→」でランクを前・次のタブへ移せます(最後のタブで「→」を押すと新しいタブを作ります)(折りたたんだランクの画像は検索・選択・画像詳細に出ません)。PCでは、ランクの色の窓の「画像挿入」で、ランク名の背景に画像を入れられます"],
+      ["画像詳細", (mob ? "画像をタップ" : "画像を右クリック") + "すると画像詳細が開きます。名前の変更・タグ・メモ・リンク・評価点数・ランクの移動ができます。タグを押すとそのタグで絞り込めます(設定で切り替えられます)" + (mob ? "。左右にスワイプすると前後の画像へ移れます(設定で切り替えられます)" : "")],
       ["選択モード", "「選択モード」では複数の画像を選んでまとめて移動・削除・編集できます。" + (mob ? "タップで選び横にスライドして範囲を選べます" : "クリックで選びドラッグで範囲を選べます(空いた場所からドラッグしても始まります)") + "。まとめて編集では名前・タグ・評価点数を一度に変えられます"],
       ["探す・絞り込む", "「名前で検索」で名前から探せます。「絞り込み」ではタグや評価点数で絞り込めます。一致した画像は黄色い枠で目立ちます"],
       ["並べ替え・集計", "「並べ替え」で名前や評価点数の順に画像を並べ替えられます。「集計」ではランクごとの枚数や点数を見られます"],
@@ -5034,16 +5172,49 @@ function docData(kind) {
       ["⬆︎・⬇︎を検索対象のスクロールに使用", "ONにすると検索や絞り込みの最中に「⬆︎」「⬇︎」で一致した画像へ移動できます"],
       ["ランク名の下の枚数の表示", "各ランクの枚数の表示を切り替えます"],
       ["スクロールバーの表示(スマホ)", "メニューの横スクロールバーの表示を切り替えます"],
+      ["ランク名・枚数の文字サイズと位置", "「ランク名の文字サイズ」「画像枚数の文字サイズ」で、ランク名と枚数の文字の大きさを変えます。「ランク名の位置」「枚数表示の位置」で、中央・左上・左下・右上・右下から選べます。2つが同じ位置のときは、ランク名の下に枚数が並びます。左上・右上は、ランクの操作ボタンの下に置きます(スマホでは、位置は中央のままです)"],
       ["メニューの表示設定", "メニューの項目や段の表示と並びを変えます。くわしくは「メニューの表示設定の説明」を見てください"],
       ["ジャンルと評価", "「ジャンル」で「アニメ」「ゲーム」「未設定」を選びます。「未設定」では好きな名前を入力できます(全角8文字まで)。「タグの辞書」と「点数項目の設定」もここから開きます"],
       ["項目を選択して初期化", "選んだ設定だけを初めの値に戻します。「全選択」ですべてを選べます"],
       ["ランクに配置済み画像を未配置に移動", "すべてのランクの画像を未配置に戻します"],
       ["設定の保存・読み込み", "「設定を保存」で設定をファイルに保存し「設定を読み込む」で別のブラウザや端末でも同じ設定にできます。表のデータは含まれません"],
+      ["選択モードの操作後の動作", "選んだ画像を移動したときなど1回の操作のあとに「1操作で選択解除」「1操作で選択モード終了」「選択を継続する」から選びます。どの操作を1回の操作として数えるかはその下のチェックで決めます(「選択を継続する」のときは出ません)"],
+      ["リンクの設定・一覧", "画像詳細の「リンクを追加」で画像にリンクを付けられます。「リンクの設定・一覧」では「リンク項目の表示」の切り替えと現在の表で使われているリンクの一覧と編集ができます"],
+      ["タブ機能", "表の形の「タブ機能」をONにすると「現在の表の状況」の下の段にタブの一覧が出て複数のランク一覧(タブ)を切り替えられます。「タブの数」でタブを増減でき「タブの数を固定する」をONにするとタブの追加・削除と数の変更ができなくなります。タブの一覧の「＋」で新しいタブ(ランクなし)を作り「←」「→」で選んでいるタブの順番を入れ替え「✕」で選んでいるタブを削除します(画像は未配置に移ります)。未配置の画像はすべてのタブで共通です。OFFにするときはほかのタブをどうするかを選びます。「PNGで保存」ではタブを連結・いまのタブだけ・タブごとの別ファイルから選べ「集計」では現在のタブのみか全タブかを選べます"],
+      ["画像詳細で情報部分の列を増やす", "ONにすると画像詳細の右側(タグ・メモ・点数など)が長いときに2列以上に並びます。OFFにすると1列のまま縦に伸びます"],
       ["画像を削除するときに確認を出す", "OFFにすると画像を削除するときの確認が出なくなります(画像詳細の「削除」・未分類をすべて削除・選択モードの削除など)"],
       ["重複した画像を削除するときの情報", "重複した画像を削除すると削除した画像のタグ・メモ・点数が残した画像に引き継がれます。残した画像にすでに情報があるときは点数は残した画像のものを使いタグとメモは追加します。「残す画像に情報があってもタグ・メモを追加する」をOFFにすると残した画像に情報があるときは何も足しません"],
       ["検索・絞り込みの設定", "「画像詳細の「前へ」「次へ」を検索・絞り込みの対象だけにする」がONのときは検索や絞り込みで一致した画像の間だけを前後に移ります。「Enterで検索対象の次の画像へ移動する」がONのときは検索と絞り込みの入力欄でEnterを押すと1回目は結果を出し2回目から次の画像へ移ります(Shift+Enterで前の画像へ)"],
       ["画像詳細の設定", "「画像詳細のタグを押して絞り込む」はタグを押すとそのタグで絞り込みます。「画像詳細でスワイプして前後の画像へ移る」はスマホで左右にスワイプして画像を切り替えます"],
       ["説明書", "この説明書を開きます"]]],
+    detail: ["細かな設定の説明", [
+      ["細かな設定とは", "設定の「細かな設定」を押すと開きます。設定のチェックのうち、ふだんあまり変えないものをまとめています。ウィンドウの右上の「説明」でこの説明を開けます"],
+      ["画像詳細で情報部分の列を増やす", "ONにすると画像詳細の右側(タグ・メモ・リンク・点数など)が長いときに2列以上に並びます(初期値はON)。OFFにすると1列のまま縦に伸びます。スマホでは、いつも1列です"],
+      ["画像を削除するときに確認を出す", "ONのとき、画像詳細の「削除」・未分類をすべて削除・選択モードの削除などで確認が出ます(初期値はON)。OFFにすると、確認なしで削除されます"],
+      ["重複した画像を削除するとき残す画像に情報があってもタグ・メモを追加する", "「重複している画像を探す」「重複している名前を探す」で画像を削除したときの、残す画像への引き継ぎを決めます。ONのときは、残す画像にタグやメモがあっても、削除する画像のタグとメモを追加します(初期値はON)。OFFのときは、残す画像に情報がなければ、引き継ぎます。点数は、残す画像にないときだけ引き継ぎます"],
+      ["画像の名前の表示", "OFFにすると、カードに画像の名前を出しません"],
+      ["画像詳細での名前の表示", "OFFにすると、画像詳細の名前の欄(と鉛筆)を出しません"],
+      ["動作の説明・表示で画像の名前を「画像」に置き換える", "ONにすると、「動作の説明・表示」に出る画像の名前が「画像」になります。画面を人に見せるときなどに使えます(初期値はOFF)"],
+      ["上部分を画面に収める(PC)", "ONにすると、タイトルから「現在の表の状況」までが、画面の上に固定されます"],
+      ["「元に戻す」と「やり直す」の矢印表示", "PCでは、ボタンの表示を「⬅︎」「➡︎」の矢印にします。スマホでは、矢印の表示を「元に戻す」「やり直す」の文字にします"],
+      ["ランク名の下の枚数の表示", "OFFにすると、各ランクの枚数を出しません"],
+      ["⬆︎・⬇︎を検索対象のスクロールに使用", "ONにすると、検索や絞り込みの最中に「⬆︎」「⬇︎」で、一致した前後の画像へ移動できます"],
+      ["画像詳細の「前へ」「次へ」を検索・絞り込みの対象だけにする", "ONのとき、検索や絞り込みで一致した画像を開くと、前後には一致した画像だけが並びます(初期値はON)"],
+      ["Enterで検索対象の次の画像へ移動する", "ONのとき、検索と絞り込みの入力欄で、Enterを押すと、1回目は結果を出し、2回目から次の画像へ移ります。Shift+Enterで前の画像へ移ります(初期値はON)"],
+      ["画像詳細のタグを押して絞り込む", "ONのとき、画像詳細のタグを押すと、そのタグで絞り込みます(初期値はON)"],
+      ["ランクに挿入した画像をトリミングする(PC)", "ランクの色の窓の「画像挿入」で入れた画像の見せ方を決めます。ONのときは、ランク名の枠の幅と高さに合わせて、画像を切り抜いて表示します(初期値はON)。OFFのときは、画像全体が枠に収まるように縮めて、余白をつけて表示します"]]],
+    link: ["リンクの設定・一覧の説明", [
+      ["リンクとは", "画像に、参考のページなどのリンクを付けられます。画像詳細の「リンクを追加」から追加します。初めは、リンク項目は非表示です。設定の「リンクの設定・一覧」で「リンク項目の表示」をONにすると、使えます"],
+      ["リンクの1段", "1つのリンクは、「🔗」「☰」「リンク名」「🌐」「✕」の1段です。1つの画像に、20個まで付けられます"],
+      ["🔗", "青いボタンです。押すと、リンクを、ブラウザの新しいタブで開きます。http:// か https:// のアドレスだけが、開けます"],
+      ["☰", "押しながらスライドすると、リンクの段を並び替えられます"],
+      ["リンク名", "好きな文字を入力できます"],
+      ["🌐", "押すと、リンクのURLを入力する欄が、段の幅いっぱいに出ます。Enterか、別の場所を押すと、入力が終わります"],
+      ["✕", "リンク名とURLがどちらも空なら、そのまま削除します。文字が入っているときは、確認が出ます"],
+      ["リンクの設定・一覧", "設定の「リンクの設定・一覧」で、「リンク項目の表示」の切り替えと、現在の表で使われているリンクの一覧を見られます。一覧で名前やURLを書き換えると、そのリンクを使っているすべての画像が、まとめて変わります"],
+      ["まとめて編集", "選択モードの「まとめて編集」の「リンク」で、選んだ画像に、リンクを追加したり、リンク名を指定して外したり、すべてのリンクを外したりできます"],
+      ["共有用HTML", "共有用HTMLの書き出しで「リンクを入れる」を選ぶと、画像詳細に「🔗 リンク名」が出ます。押すと、新しいタブで開きます"],
+      ["リンク項目の表示をOFFにすると", "画像詳細と、まとめて編集の、リンクの操作が出なくなります。付けたリンクは、残ります"]]],
     view: ["メニューの表示設定の説明", [
       ["メニューの表示設定とは", "画面上部のメニューの項目を表示するかどうかと並びを決める画面です。「☰」→設定→「メニューの表示設定」で開きます"],
       ["段と項目", "メニューは「ティア表のタイトル」の段とその下の段でできています。それぞれの段の「＋」「－」で項目の一覧を開閉できます(スマホは初めすべて閉じています)。段の名前は一番左の項目の名前になります"],
@@ -5076,8 +5247,8 @@ function docData(kind) {
   return D[kind];
 }
 function renderDoc(kind) {
-  const [title, secs] = docData(kind), clean = t => t.replace(/、/g, "").replace(/。$/, "");
-  docdlg.innerHTML = '<button class="vd-x" data-vx aria-label="閉じる">✕</button><p class="cmp-q">' + title + '</p><div style="text-align:right;margin-bottom:4px"><label class="size" style="justify-content:flex-end">文字サイズ <span><input id="doc-fs" type="number" min="8" max="40" step="1" value="' + curFs() + '"> px</span></label></div>'
+  const [title, secs] = docData(kind), clean = t => t.replace(/、/g, "").replace(/。+$/, "").replace(/。/g, "\n");
+  docdlg.innerHTML = '<button class="vd-x" data-vx aria-label="閉じる">✕</button><h3 class="dlg-title dt-solo">' + title + '</h3><div style="text-align:right;margin-bottom:4px"><label class="size" style="justify-content:flex-end">文字サイズ <span><input id="doc-fs" type="number" min="8" max="40" step="1" value="' + curFs() + '"> px</span></label></div>'
     + secs.map(([h, t]) => `<div class="dc-h">${h}</div><p class="dc-t">${clean(t)}</p>`).join("") + '<div class="cmp-foot" style="justify-content:flex-end"><button id="doc-close">閉じる</button></div>';
 }
 docdlg.addEventListener("click", e => { if (e.target.closest(".vd-x") || e.target.id === "doc-close") docdlg.close(); });
@@ -5313,7 +5484,7 @@ function renderTierDlg() {
   const n = state.tiers.length, keep = ["to-op", "to-dest"].map(id => [id, $("#" + id)?.value]);
   tierdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
     <div class="dlg-head"><span></span><h3 class="dlg-title">ティアの操作</h3><span></span></div>
-    <div class="tg-row tg-line"><button data-to="add">ティア追加</button><label class="size">ランクの数 <span><input id="to-n" type="number" min="1" max="30" step="1" value="${n}"> 個</span></label></div>
+    <div class="tg-row tg-line"><button data-to="add">ティア追加</button><label class="size">ランクの数 <span><input id="to-n" type="number" min="0" max="30" step="1" value="${n}"> 個</span></label></div>
     <div class="tg-line">${state.tiers.map((t, i) => `<div class="to-row" data-id="${t.id}"><span class="to-no">${i + 1}</span><span class="to-name"><span class="sc-chip" style="background:${t.color}"></span><input class="to-nm" data-id="${t.id}" value="${esc(t.name)}" maxlength="40" aria-label="ランク名"></span><span class="to-ops"><span class="to-grip" title="押しながらスライドで移動">☰</span><button class="colorbtn" data-to="color" data-id="${t.id}" style="background:${t.color}" title="色を変える" aria-label="色を変える"></button><button data-to="up" data-id="${t.id}" ${i === 0 ? "disabled" : ""}>↑</button><button data-to="down" data-id="${t.id}" ${i === n - 1 ? "disabled" : ""}>↓</button><button data-to="del" data-id="${t.id}">✕</button></span></div>`).join("")}</div>
     <div class="tg-line">
       <div class="tg-h"><b>一括操作</b></div>
@@ -5374,7 +5545,7 @@ tierdlg.addEventListener("change", e => {
   }
 });
 tierdlg.addEventListener("keydown", e => { if (e.target.classList.contains("to-nm") && e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
-tierdlg.addEventListener("change", e => { if (e.target.id !== "to-n") return; const v = Math.round(+e.target.value); if (isFinite(v) && v >= 1) setTierCount(v); renderTierDlg(); });
+tierdlg.addEventListener("change", e => { if (e.target.id !== "to-n") return; const v = Math.round(+e.target.value); if (isFinite(v) && v >= 0) setTierCount(v); renderTierDlg(); });
 let todrag = null;
 const toClear = () => tierdlg.querySelectorAll(".to-ob,.to-oa,.to-cb,.to-ca").forEach(x => x.classList.remove("to-ob", "to-oa", "to-cb", "to-ca"));
 tierdlg.addEventListener("pointerdown", e => {
@@ -5511,12 +5682,12 @@ function addPlan() {   // 何枚が、どこに入るか
 function renderAddDlg() {
   const s = addSrc, o = addOpt, html = s.kind === "html", p = addPlan();
   const rd = (name, v, l, cur) => `<label><input type="radio" name="${name}" value="${v}" ${cur === v ? "checked" : ""}> ${l}</label>`;
-  const preview = o.dest === "replace" ? `<div>いまの表を置き換えます(ランク${s.tiers.length}個・画像${p.total}枚)</div>` :
+  const preview = o.dest === "newtab" ? `<div>新しいタブを作り、ランク${s.tiers.length}個・画像${p.total}枚を入れます(読み込む表の未配置の画像は、未配置に入ります)</div>` : o.dest === "replace" ? `<div>いまの表を置き換えます(ランク${s.tiers.length}個・画像${p.total}枚)</div>` :
     `<table class="sc-tb">${state.tiers.map((t, i) => `<tr><td><span class="sc-chip" style="background:${t.color}"></span>${esc(t.name)}</td><td>+${p.per[i]}枚</td></tr>`).join("")}${p.extra.map((k, i) => k ? `<tr><td>新しいランク${i + 1}</td><td>+${k}枚</td></tr>` : "").join("")}<tr><td>未配置</td><td>+${p.pool}枚</td></tr><tr><td><b>合計</b></td><td><b>${p.total}枚</b></td></tr></table>`;
   addmodedlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
     <div class="dlg-head"><span></span><h3 class="dlg-title">${html ? "共有用HTMLの読み込み" : "表の読み込み(追加)"}</h3><span></span></div>
     <p class="cmp-hint" style="text-align:left">「${esc(String(s.title || "無題"))}」の画像${p.total}枚を読み込みます${html ? "(共有用HTMLに入っていた内容だけを復元します)" : ""}</p>
-    <div class="dc-h">読み込み方</div><div class="cmp-opt">${html ? rd("am-dest", "replace", "表に置き換え", o.dest) : ""}${rd("am-dest", "rank", "ランクに追加", o.dest)}${rd("am-dest", "pool", "未配置に追加", o.dest)}</div>
+    <div class="dc-h">読み込み方</div><div class="cmp-opt">${html ? rd("am-dest", "replace", "表に置き換え", o.dest) : ""}${rd("am-dest", "rank", "ランクに追加", o.dest)}${rd("am-dest", "pool", "未配置に追加", o.dest)}${state.tabsOn && !tabLock ? rd("am-dest", "newtab", "新しいタブに追加", o.dest) : ""}</div>
     ${o.dest === "rank" ? `<p class="cmp-hint" style="text-align:left">読み込む表のランクは、上から順に、いまの表の上から順のランクへ入ります(ランク名は見ません)</p><div class="dc-h">ランクが足りないとき</div><div class="cmp-opt">${rd("am-over", "add", "ランクを追加して入れる", o.over)}${rd("am-over", "pool", "未配置に置く", o.over)}</div>` : ""}
     ${o.dest !== "replace" ? `<div class="dc-h">タグ・点数</div><div class="cmp-opt">${rd("am-tp", "strip", "タグ・点数を削除して追加", o.tp)}${rd("am-tp", "merge", "タグ・点数も項目を増やして追加", o.tp)}</div><p class="cmp-hint" style="text-align:left">「項目を増やして追加」では、読み込む表にだけある点数項目を、いまの点数項目に足します。メモは、どちらでも残ります</p>` : ""}
     <div class="dc-h">追加される枚数</div>${preview}
@@ -5528,7 +5699,7 @@ $("#add-file").addEventListener("change", async e => {
   try {
     const d = JSON.parse(await f.text());
     if (!Array.isArray(d.tiers) || !d.cards || typeof d.cards !== "object" || !Array.isArray(d.pool)) throw new Error();
-    openAddDlg({ kind: "table", title: d.title, tiers: d.tiers.map(t => ({ items: Array.isArray(t.items) ? t.items : [] })), pool: d.pool, cards: cleanCards(d.cards), genre: validGenre(d.genre) });
+    openAddDlg({ kind: "table", title: d.title, tiers: (Array.isArray(d.tabs) && d.tabs.length ? d.tabs.flatMap(tb => Array.isArray(tb && tb.tiers) ? tb.tiers : []) : d.tiers).map(t => ({ name: String(t.name || ""), color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(t.border) ? t.border : "", items: Array.isArray(t.items) ? t.items : [] })), pool: d.pool, cards: cleanCards(d.cards), genre: validGenre(d.genre) });
   } catch (err) { say("このファイルは読み込めませんでした。表のファイルを選んでください"); }
 });
 $("#html-file").addEventListener("change", async e => {   // 共有用HTMLの、データの部分を取り出す
@@ -5537,7 +5708,8 @@ $("#html-file").addEventListener("change", async e => {   // 共有用HTMLの、
     const m = /<script type="application\/json" id="d">([\s\S]*?)<\/script>/.exec(await f.text());
     const D = JSON.parse(m[1]);
     if (!Array.isArray(D.rows) || !D.cards || typeof D.cards !== "object") throw new Error();
-    const rows = D.rows.slice(), last = rows[rows.length - 1], hasPool = last && last.name === "未配置";   // 書き出すときに、未配置は、最後の行として入る
+    const flat = (D.tabs && D.tabs.length > 1) ? D.tabs.flatMap(t => t.rows.filter((r, i, a) => !(i === a.length - 1 && r.name === "未配置"))).concat((() => { const f = D.tabs[0].rows, p = f[f.length - 1]; return p && p.name === "未配置" ? [p] : []; })()) : D.rows;
+    const rows = flat.slice(), last = rows[rows.length - 1], hasPool = last && last.name === "未配置";   // 書き出すときに、未配置は、最後の行として入る
     const poolRow = hasPool ? rows.pop() : null, cards = {};
     for (const id of Object.keys(D.cards)) {
       const c = D.cards[id]; if (!c || typeof c.s !== "string" || !c.s.startsWith("data:")) continue;
@@ -5545,6 +5717,7 @@ $("#html-file").addEventListener("change", async e => {   // 共有用HTMLの、
     }
     if (!Object.keys(cards).length) throw new Error();
     openAddDlg({ kind: "html", title: D.title, genreLabel: D.genre, tiers: rows.map(r => ({ name: String(r.name || ""), color: /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(r.border) && r.border.toLowerCase() !== String(r.color).toLowerCase() ? r.border : "", items: Array.isArray(r.ids) ? r.ids : [] })), pool: poolRow && Array.isArray(poolRow.ids) ? poolRow.ids : [], cards });
+    if (D.tabs && D.tabs.length > 1) addSrc.tabs = D.tabs.map(tb => ({ name: String(tb.name || "").slice(0, 20), tiers: tb.rows.filter((r, i, a) => !(i === a.length - 1 && r.name === "未配置")).map(r => ({ name: String(r.name || "").slice(0, 40), color: /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(r.border) && r.border.toLowerCase() !== String(r.color).toLowerCase() ? r.border : "" })) }));
   } catch (err) { say("このファイルは読み込めませんでした。「共有用のHTMLを書き出す」で書き出したHTMLを選んでください"); }
 });
 addmodedlg.addEventListener("change", e => {
@@ -5578,14 +5751,18 @@ addmodedlg.addEventListener("click", e => {
     return c;
   };
   const order = [...s.tiers.flatMap(t => t.items), ...s.pool, ...Object.keys(s.cards)], seen = new Set(), place = [];   // [新しいID, 入れるランクの番号(-1は未配置)]
-  const ids = {};
+  const ids = {}; let newTab = null, refs = null;
   const newId = oid => ids[oid] || (ids[oid] = uid());
   let n = 0;
   if (replace) {
     state.title = String(s.title || "無題").slice(0, 60); state.cards = {}; state.pool = [];
     state.tiers = s.tiers.length ? s.tiers.map(t => ({ id: uid(), name: t.name.slice(0, 40), color: t.color, border: t.border || "", items: [] })) : state.tiers.map(t => ({ ...t, items: [] }));
     $("#title").value = state.title;
+    if (s.tabs && s.tabs.length) { state.tabs = s.tabs.map(tb => ({ id: uid(), name: tb.name || "タブ", tiers: tb.tiers.map(t => ({ id: uid(), name: t.name, color: t.color, border: t.border || "", items: [] })) })); state.tabIdx = 0; refs = state.tabs.flatMap(t => t.tiers); }   // 共有用HTMLのタブも復元
     try { cmp = null; qc = null; updateCompareBtn(); } catch (err) {}
+  } else if (o.dest === "newtab") {   // 新しいタブを作る(ランクは、読み込む表のものを使う)
+    newTab = { id: uid(), name: String(s.title || "").slice(0, 20) || ("タブ" + (state.tabs.length + 1)), tiers: s.tiers.length ? s.tiers.map(t => ({ id: uid(), name: (t.name || "ランク").slice(0, 40), color: t.color || "#888888", border: t.border || "", items: [] })) : [] };
+    state.tabs.push(newTab);
   } else if (o.dest === "rank") {   // ランクが足りないとき、ランクを追加するなら、先に作る
     const need = o.over === "add" ? s.tiers.reduce((mx, t, i) => (t.items.some(id => s.cards[id]) ? i + 1 : mx), 0) : 0;
     while (state.tiers.length < need) state.tiers.push({ id: uid(), name: nextTierName(state.tiers), color: nextTierColor(state.tiers), items: [] });
@@ -5593,23 +5770,370 @@ addmodedlg.addEventListener("click", e => {
   const put = (oid, ti) => {
     if (!s.cards[oid] || seen.has(oid)) return; seen.add(oid);
     const id = newId(oid); state.cards[id] = make(oid); n++;
-    if (ti >= 0 && ti < state.tiers.length) state.tiers[ti].items.push(id); else state.pool.push(id);
+    const L = refs || (newTab ? newTab.tiers : state.tiers); if (ti >= 0 && ti < L.length) L[ti].items.push(id); else state.pool.push(id);
   };
-  s.tiers.forEach((t, i) => t.items.forEach(oid => put(oid, replace ? i : o.dest === "rank" ? i : -1)));
+  s.tiers.forEach((t, i) => t.items.forEach(oid => put(oid, (replace || o.dest === "rank" || o.dest === "newtab") ? i : -1)));
   s.pool.forEach(oid => put(oid, -1)); Object.keys(s.cards).forEach(oid => put(oid, -1));
   if (!replace && o.tp === "merge") {
     if (s.kind === "html" && addItems.length) setItems([...items, ...addItems].slice(0, 20));
     else if (s.kind === "table" && s.genre && s.genre.type === type) { const inc = (s.genre.items && s.genre.items[type]) || GENRE_DEFAULTS[type], add = inc.filter(([k]) => !items.some(x => x[0] === k)); if (add.length) setItems([...items, ...add].slice(0, 20)); }
   } else if (replace && addItems.length) setItems([...items, ...addItems].slice(0, 20));
+  if (newTab) state.tabIdx = state.tabs.indexOf(newTab);
   addSrc = null; addmodedlg.close(); touch(); applyLayout(); render();
-  say(replace ? `共有用HTMLから、表を復元しました(画像${n}枚)` : `「${s.title || "無題"}」の画像${n}枚を${o.dest === "rank" ? "ランクに" : "未配置に"}追加しました`);
+  say(replace ? `共有用HTMLから、表を復元しました(画像${n}枚)` : `「${s.title || "無題"}」の画像${n}枚を${o.dest === "rank" ? "ランクに" : o.dest === "newtab" ? "新しいタブに" : "未配置に"}追加しました`);
+});
+/* ---------- 選択モードの操作後・リンク・追加 ---------- */
+var selAfter = lget("selafter", "clear"), saMove = lget("samove", true), saBulk = lget("sabulk", false), saDrag = lget("sadrag", false), linkShow = lget("linkshow", false);
+onChg("#selAfter", t => { selAfter = t.value; lset("selafter", selAfter); });
+onChg("#saMove", t => { saMove = t.checked; lset("samove", saMove); });
+onChg("#saBulk", t => { saBulk = t.checked; lset("sabulk", saBulk); });
+onChg("#saDrag", t => { saDrag = t.checked; lset("sadrag", saDrag); });
+function afterSelOp(kind) {   // 1回の操作のあと、選択を解除するか、選択モードを終えるか
+  if (selAfter === "keep" || !selMode) return;
+  if ((kind === "move" && !saMove) || (kind === "bulk" && !saBulk) || (kind === "drag" && !saDrag)) return;
+  selected.clear();
+  if (selAfter === "exit") setSelMode(false);
+  syncSelClasses(); renderPoolTools(); if (bulkdlg.open) bulkdlg.close();
+}
+let bkN0 = 0;
+bulkdlg.addEventListener("click", () => { bkN0 = touchN; }, true);
+bulkdlg.addEventListener("click", e => { if (touchN !== bkN0 && e.target.closest("[data-bk]")) afterSelOp("bulk"); });
+const anyScores = () => Object.values(state.cards).some(hasScores);
+const anyMemo = () => Object.values(state.cards).some(c => c.memo);
+const anyLinks = () => Object.values(state.cards).some(c => (c.links || []).length);
+const normUrl = u => { u = String(u || "").trim(); if (!u) return ""; if (!/^[a-z][a-z0-9+.\-]*:/i.test(u)) u = "https://" + u; try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } };
+function bulkLinksPresent(ids) { const m = new Map(); ids.forEach(id => ((state.cards[id] || {}).links || []).forEach(l => m.set(l.n, (m.get(l.n) || 0) + 1))); return [...m.entries()]; }
+function linksHtml(c) {
+  return (c.links || []).map((l, i) => `<div class="lk-row" data-i="${i}"><button class="lk-go primary" title="リンクを新しいタブで開く" aria-label="リンクを開く">🔗</button><span class="lk-grip" title="押しながらスライドで移動">☰</span><input class="lk-name" data-i="${i}" value="${esc(l.n)}" maxlength="40" placeholder="リンク名" autocomplete="off"><button class="lk-url${l.u ? " set" : ""}" data-i="${i}" title="${esc(l.u || "URLを入力")}" aria-label="リンクURL">🌐</button><button class="lk-del" data-i="${i}" aria-label="リンクを削除">✕</button></div>`).join("");
+}
+const lbCard = () => state.cards[lbIds[lbI]];
+function relinks() { const el = $("#lb-links"); if (el) el.innerHTML = linksHtml(lbCard()); }
+function openLinkUrl(u) { const x = normUrl(u); if (!x) { say("リンクURLが正しくありません(http:// か https:// のアドレスを入力してください)"); return; } window.open(x, "_blank", "noopener"); }
+function commitUrl(inp) {
+  const c = lbCard(), i = +inp.dataset.i; if (!c || !c.links || !c.links[i]) return;
+  c.links[i].u = inp.value.trim().slice(0, 500); touch(); relinks();
+}
+lb.addEventListener("click", e => {
+  const row = e.target.closest(".lk-row"), c = lbCard();
+  if (e.target.id === "lb-linkadd") {
+    if (!c) return; const L = c.links || []; if (L.length >= 20) { say("リンクは20個までです"); return; }
+    L.push({ n: "", u: "" }); c.links = L; touch(); relinks(); lb.querySelectorAll(".lk-name")[L.length - 1]?.focus(); return;
+  }
+  if (!row || !c || !c.links) return;
+  const i = +row.dataset.i;
+  if (e.target.closest(".lk-go")) openLinkUrl(c.links[i].u);
+  else if (e.target.closest(".lk-url")) {
+    lb.querySelectorAll(".lk-ed").forEach(x => x.remove());
+    row.insertAdjacentHTML("afterend", `<div class="lk-ed"><input class="lk-uedit" data-i="${i}" type="text" value="${esc(c.links[i].u)}" placeholder="https://" autocomplete="off"></div>`);
+    row.nextElementSibling.querySelector("input").focus();
+  } else if (e.target.closest(".lk-del")) {
+    const l = c.links[i];
+    if ((l.n || l.u) && !confirm("このリンクを削除します。よろしいですか?")) return;
+    c.links.splice(i, 1); if (!c.links.length) delete c.links; touch(); relinks();
+  }
+});
+lb.addEventListener("input", e => { if (e.target.classList.contains("lk-name")) { const c = lbCard(); if (c && c.links && c.links[+e.target.dataset.i]) { c.links[+e.target.dataset.i].n = e.target.value.slice(0, 40); touch(); } } });
+lb.addEventListener("keydown", e => { if (e.target.classList.contains("lk-uedit") && e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+lb.addEventListener("focusout", e => { if (e.target.classList.contains("lk-uedit")) { commitUrl(e.target); } });
+let lkdrag = null;
+lb.addEventListener("pointerdown", e => {
+  const g = e.target.closest(".lk-grip"); if (!g) return;
+  e.preventDefault(); const row = g.closest(".lk-row"); lkdrag = { i: +row.dataset.i, target: null }; row.classList.add("to-drag"); g.setPointerCapture(e.pointerId);
+});
+lb.addEventListener("pointermove", e => {
+  if (!lkdrag) return;
+  lb.querySelectorAll(".to-ob,.to-oa").forEach(x => x.classList.remove("to-ob", "to-oa")); lkdrag.target = null;
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest(".lk-row");
+  if (over && +over.dataset.i !== lkdrag.i) { const r = over.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2; lkdrag.target = { i: +over.dataset.i, before }; over.classList.add(before ? "to-ob" : "to-oa"); }
+});
+lb.addEventListener("pointerup", () => {
+  if (!lkdrag) return; const { i, target } = lkdrag; lkdrag = null;
+  const c = lbCard();
+  if (target && c && c.links) { const [x] = c.links.splice(i, 1); let to = target.i; if (i < to) to--; if (!target.before) to++; c.links.splice(to, 0, x); touch(); }
+  relinks();
+});
+lb.addEventListener("pointercancel", () => { lkdrag = null; relinks(); });
+/* リンクの設定・一覧 */
+const linkdlg = $("#linkdlg");
+function linkGroups() {
+  const m = new Map();
+  for (const [id, c] of Object.entries(state.cards)) for (const l of c.links || []) { const k = l.n + "\u0000" + l.u; if (!m.has(k)) m.set(k, { n: l.n, u: l.u, ids: [] }); m.get(k).ids.push(id); }
+  return [...m.values()];
+}
+function renderLinkDlg() {
+  const gs = linkGroups(); linkdlg._gs = gs;
+  linkdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
+    <div class="dlg-head"><span></span><h3 class="dlg-title">リンクの設定・一覧</h3><span></span></div>
+    <label class="size"><span><input type="checkbox" id="lk-show" ${linkShow ? "checked" : ""}> リンク項目の表示</span></label>
+    <div class="dc-h">リンク一覧(現在の表で使われているリンク)</div>
+    ${gs.length ? gs.map((g, i) => `<div class="dn-g"><div class="lk-row"><button class="lk-go primary" data-i="${i}" aria-label="リンクを開く">🔗</button><input class="lk-gn" data-i="${i}" value="${esc(g.n)}" maxlength="40" placeholder="リンク名" autocomplete="off"><input class="lk-gu" data-i="${i}" value="${esc(g.u)}" placeholder="https://" autocomplete="off"></div><div class="dn-pl" style="margin-top:4px">使われている画像(${g.ids.length}枚):${g.ids.slice(0, 8).map(id => esc(state.cards[id].name)).join(" / ")}${g.ids.length > 8 ? ` ほか${g.ids.length - 8}枚` : ""}</div></div>`).join("") : '<p class="cmp-hint" style="text-align:left">使われているリンクはありません</p>'}
+    <div class="cmp-foot" style="justify-content:flex-end"><button id="lk-close">閉じる</button></div>`;
+}
+$("#linkBtn").onclick = () => { closeMenus(); renderLinkDlg(); linkdlg.showModal(); linkdlg.scrollTop = 0; document.activeElement?.blur?.(); };
+linkdlg.addEventListener("click", e => {
+  if (e.target.closest(".vd-x") || e.target.id === "lk-close") { linkdlg.close(); return; }
+  const go = e.target.closest(".lk-go"); if (go) openLinkUrl(linkdlg._gs[+go.dataset.i].u);
+});
+linkdlg.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "lk-show") { linkShow = el.checked; lset("linkshow", linkShow); say(`リンク項目を${linkShow ? "表示" : "非表示"}にしました`); return; }
+  if (!el.classList.contains("lk-gn") && !el.classList.contains("lk-gu")) return;
+  const g = linkdlg._gs[+el.dataset.i], nn = el.classList.contains("lk-gn") ? el.value.trim().slice(0, 40) : g.n, nu = el.classList.contains("lk-gu") ? el.value.trim().slice(0, 500) : g.u;
+  Object.values(state.cards).forEach(c => (c.links || []).forEach(l => { if (l.n === g.n && l.u === g.u) { l.n = nn; l.u = nu; } }));
+  touch(); renderLinkDlg(); say(`リンク「${nn || nu}」を変更しました(${g.ids.length}枚)`);
+});
+/* ---------- タブ機能 ---------- */
+var lbCols = lget("lbcols", true);
+onChg("#lbCols", t => { lbCols = t.checked; lset("lbcols", lbCols); });
+function defaultTabTiers() { return DEFAULT_TIERS.map(([name, color]) => ({ id: uid(), name, color, items: [] })); }
+function ensureTabs(st) {   // st.tiers は、いま開いているタブのランクを指す
+  if (!Array.isArray(st.tabs) || !st.tabs.length) {
+    const d0 = Object.getOwnPropertyDescriptor(st, "tiers");
+    st.tabs = [{ id: uid(), name: "タブ1", tiers: d0 && "value" in d0 ? d0.value : (st.tiers || []) }]; st.tabIdx = 0;
+  }
+  const d1 = Object.getOwnPropertyDescriptor(st, "tiers");
+  if (d1 && "value" in d1) delete st.tiers;
+  if (!Object.getOwnPropertyDescriptor(st, "tiers")) Object.defineProperty(st, "tiers", { get() { return this.tabs[this.tabIdx].tiers; }, set(v) { this.tabs[this.tabIdx].tiers = v; }, enumerable: true, configurable: true });
+  st.tabIdx = Math.max(0, Math.min(st.tabs.length - 1, +st.tabIdx || 0));
+  st.tabsOn = st.tabsOn !== false;
+  return st;
+}
+function renderTabs() {
+  state.tabs && state.tabs.forEach(tb => tb.tiers.forEach(t => { if (t.bg) tierBgCache[t.id] = t.bg; }));
+  if (!state.tabs) ensureTabs(state);
+  if ($("#tabsOn")) { $("#tabsOn").value = state.tabsOn ? "on" : "off"; $("#tabCount").value = state.tabs.length; document.body.classList.toggle("notabs", !state.tabsOn); }   // 「元に戻す」のあとも、設定の表示を合わせる
+  if (!state.tiers.length) $("#tiers").innerHTML = '<p class="cmp-hint" style="text-align:center;margin:14px">このタブにはランクがありません(「ティア追加」でランクを追加できます)</p>';
+  const box = document.getElementById("tabbar"); if (!box) return;
+  box.hidden = !state.tabsOn || !!viewHide.tabs;
+  box.innerHTML = state.tabs.map((t, i) => `<button class="tab-b${i === state.tabIdx ? " on" : ""}" data-ti="${i}" title="ダブルクリックで名前を変える">${esc(t.name)}</button>`).join("") + `<button class="tab-add" title="新しいタブを作る" aria-label="新しいタブを作る">＋</button><button class="tab-mv" data-tmv="-1" title="選んでいるタブを左へ" aria-label="選んでいるタブを左へ" ${state.tabIdx === 0 ? "disabled" : ""}>←</button><button class="tab-mv" data-tmv="1" title="選んでいるタブを右へ" aria-label="選んでいるタブを右へ" ${state.tabIdx === state.tabs.length - 1 ? "disabled" : ""}>→</button><button class="tab-del" title="選んでいるタブを削除" aria-label="選んでいるタブを削除" ${state.tabs.length <= 1 ? "disabled" : ""}>✕</button>`;
+}
+function switchTab(i) {
+  if (i === state.tabIdx || !state.tabs[i]) return;
+  state.tabIdx = i; selected.clear(); touch(); render(); say(`タブ「${state.tabs[i].name}」を表示しました`);
+}
+function addTab() {
+  if (tabLock) { say("タブの数が固定されています"); return; }
+  if (state.tabs.length >= 20) { say("タブは20個までです"); return; }
+  state.tabs.push({ id: uid(), name: "タブ" + (state.tabs.length + 1), tiers: [] }); state.tabIdx = state.tabs.length - 1;   // 新しいタブは、ランクなし
+  selected.clear(); touch(); render(); say(`新しいタブ「${state.tabs[state.tabIdx].name}」を作りました`);
+}
+function reorderTab(i, target) {
+  const cur = state.tabs[state.tabIdx], [t] = state.tabs.splice(i, 1);
+  let to = target.i; if (i < to) to--; if (!target.before) to++;
+  state.tabs.splice(to, 0, t); state.tabIdx = state.tabs.indexOf(cur); touch(); render(); say("タブの順番を変えました");
+}
+let tabDrag = null;
+document.addEventListener("pointerdown", e => { const b = e.target.closest("#tabbar .tab-b"); if (b) tabDrag = { i: +b.dataset.ti, x: e.clientX, moved: false, target: null }; });
+document.addEventListener("pointermove", e => {
+  if (!tabDrag) return;
+  if (!tabDrag.moved && Math.abs(e.clientX - tabDrag.x) < 8) return;
+  tabDrag.moved = true; document.querySelectorAll("#tabbar .tab-b").forEach(x => x.classList.remove("to-cb", "to-ca")); tabDrag.target = null;
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest("#tabbar .tab-b");
+  if (over && +over.dataset.ti !== tabDrag.i) { const r = over.getBoundingClientRect(), before = e.clientX < r.left + r.width / 2; tabDrag.target = { i: +over.dataset.ti, before }; over.classList.add(before ? "to-cb" : "to-ca"); }
+});
+document.addEventListener("pointerup", () => {
+  if (!tabDrag) return; const d = tabDrag; tabDrag = null;
+  document.querySelectorAll("#tabbar .tab-b").forEach(x => x.classList.remove("to-cb", "to-ca"));
+  if (d.moved) { if (d.target) reorderTab(d.i, d.target); } else switchTab(d.i);
+});
+function moveTabPos(d) {
+  const i = state.tabIdx, j = i + d; if (j < 0 || j >= state.tabs.length) return;
+  [state.tabs[i], state.tabs[j]] = [state.tabs[j], state.tabs[i]]; state.tabIdx = j; touch(); render(); say("タブの順番を変えました");
+}
+function deleteCurTab() {
+  if (tabLock) { say("タブの数が固定されています"); return; }
+  if (state.tabs.length <= 1) { say("タブが1つのときは、削除できません"); return; }
+  const t = state.tabs[state.tabIdx], cnt = t.tiers.reduce((a, r) => a + r.items.length, 0);
+  if (!confirm(`タブ「${t.name}」を削除します。` + (cnt ? `中の${cnt}枚の画像は未配置に移ります。` : "") + "よろしいですか?")) return;
+  t.tiers.forEach(r => state.pool.push(...r.items));
+  const i = state.tabIdx; state.tabs.splice(i, 1);
+  state.tabIdx = i > 0 ? i - 1 : 0;   // 左のタブへ(左になければ右のタブへ)
+  selected.clear(); touch(); render(); say(`タブ「${t.name}」を削除しました`);
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#tabbar .tab-add")) { addTab(); return; }
+  const mv = e.target.closest("#tabbar .tab-mv"); if (mv) { moveTabPos(+mv.dataset.tmv); return; }
+  if (e.target.closest("#tabbar .tab-del")) deleteCurTab();
+});
+document.addEventListener("dblclick", e => {   // タブの名前を変える
+  const b = e.target.closest("#tabbar .tab-b"); if (!b) return;
+  const i = +b.dataset.ti, inp = document.createElement("input"); inp.className = "tab-in"; inp.maxLength = 20; inp.value = state.tabs[i].name;
+  b.replaceWith(inp); inp.focus(); inp.select();
+  let done = false;
+  const fin = ok => { if (done) return; done = true; const v = inp.value.trim().slice(0, 20); if (ok && v && v !== state.tabs[i].name) { const old = state.tabs[i].name; state.tabs[i].name = v; touch(); say(`タブ名を変更しました(${old}➡︎${v})`); } renderTabs(); };
+  inp.addEventListener("keydown", ev => { if (ev.key === "Enter") fin(true); else if (ev.key === "Escape") fin(false); });
+  inp.addEventListener("blur", () => fin(true));
+});
+function moveTierTab(t, dir) {   // ランクを、前・次のタブへ(前のタブの一番下・次のタブの一番上へ)
+  const to = state.tabIdx + dir; if (to < 0) return;
+  if (to >= state.tabs.length) { if (tabLock) { say("タブの数が固定されています"); return; } if (state.tabs.length >= 20) { say("タブは20個までです"); return; } state.tabs.push({ id: uid(), name: "タブ" + (state.tabs.length + 1), tiers: [] }); }
+  const from = state.tabs[state.tabIdx], dest = state.tabs[to]; from.tiers.splice(from.tiers.indexOf(t), 1);
+  if (dir < 0) dest.tiers.push(t); else dest.tiers.unshift(t);
+  touch(); render(); say(`ランク「${t.name}」を${dir < 0 ? "前" : "次"}のタブ「${dest.name}」へ移動しました`);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest('[data-act="tabprev"],[data-act="tabnext"]'); if (!b) return;
+  const t = tierOf(b); if (t) moveTierTab(t, b.dataset.act === "tabprev" ? -1 : 1);
+});
+function setTabCount(n) {
+  if (tabLock) { say("タブの数が固定されています"); $("#tabCount").value = state.tabs.length; return; }
+  while (state.tabs.length < n) state.tabs.push({ id: uid(), name: "タブ" + (state.tabs.length + 1), tiers: [] });
+  if (n < state.tabs.length) {
+    const gone = state.tabs.slice(n), cnt = gone.reduce((a, t) => a + t.tiers.reduce((b, r) => b + r.items.length, 0), 0);
+    if (!confirm(`タブを${gone.length}個削除します。` + (cnt ? `中の${cnt}枚の画像は未配置に移ります。` : "") + "よろしいですか?")) { $("#tabCount").value = state.tabs.length; return; }
+    gone.forEach(t => t.tiers.forEach(r => state.pool.push(...r.items)));
+    const cur = state.tabs[state.tabIdx]; state.tabs.length = n; const k = state.tabs.indexOf(cur); state.tabIdx = k >= 0 ? k : n - 1;
+  }
+  touch(); applyDevice(); render(); say(`タブの数を${state.tabs.length}個にしました`);
+}
+$("#tabCount").addEventListener("change", e => setTabCount(Math.max(1, Math.min(20, Math.round(+e.target.value) || 1))));
+const tabsoffdlg = $("#tabsoffdlg");
+function openTabsOff() {
+  const cur = state.tabs[state.tabIdx], names = state.tabs.filter(t => t !== cur).map(t => t.name).join("・");
+  tabsoffdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button><h3 class="dlg-title dt-solo">タブ機能をOFFにする</h3>
+    <p class="cmp-hint" style="text-align:left">現在のタブ「${esc(cur.name)}」のほかに、タブ(${esc(names)})があります。ほかのタブを、どうしますか</p>
+    <div class="cmp-opt">
+      <label><input type="radio" name="tabsoff" value="pool" ${tabLock ? "disabled" : "checked"}> 一:ほかのタブの画像をすべて「未配置」に移す(ほかのタブのランクは削除)</label>
+      <label><input type="radio" name="tabsoff" value="append" ${tabLock ? "disabled" : ""}> 二:ほかのタブのランクを、現在のタブのランクの下に追加する(タブの左から順)</label>
+      <label><input type="radio" name="tabsoff" value="keep" ${tabLock ? "checked" : ""}> 三:ほかのタブのデータを残したまま、表示だけタブ機能をOFFにする(ONに戻すと復元されます)</label>
+      <label><input type="radio" name="tabsoff" value="delete" ${tabLock ? "disabled" : ""}> 四:ほかのタブのデータ(ランクと画像)をすべて削除する</label>
+    </div>
+    <div class="cmp-foot" style="justify-content:flex-end"><button class="primary" id="tf-go">OFFにする</button><button id="tf-close">閉じる</button></div>`;
+  tabsoffdlg.showModal(); document.activeElement?.blur?.();
+}
+tabsoffdlg.addEventListener("click", e => {
+  if (e.target.closest(".vd-x") || e.target.id === "tf-close") { tabsoffdlg.close(); return; }
+  if (e.target.id !== "tf-go") return;
+  const mode = tabsoffdlg.querySelector('input[name="tabsoff"]:checked').value, cur = state.tabs[state.tabIdx], others = state.tabs.filter(t => t !== cur);
+  if (mode === "delete" && !confirm("ほかのタブのランクと画像を、すべて削除します。よろしいですか?")) return;
+  if (mode === "pool") others.forEach(t => t.tiers.forEach(r => state.pool.push(...r.items)));
+  else if (mode === "append") others.forEach(t => cur.tiers.push(...t.tiers));
+  else if (mode === "delete") others.forEach(t => t.tiers.forEach(r => r.items.forEach(id => { delete state.cards[id]; })));
+  if (mode !== "keep") { state.tabs = [cur]; state.tabIdx = 0; }
+  state.tabsOn = false; selected.clear(); tabsoffdlg.close(); touch(); applyDevice(); render(); say("タブ機能をOFFにしました");
+});
+$("#tabsOn").addEventListener("change", e => {
+  if (e.target.value === "on") { state.tabsOn = true; touch(); applyDevice(); render(); say("タブ機能をONにしました"); return; }
+  if (state.tabs.length <= 1) { state.tabsOn = false; touch(); applyDevice(); render(); say("タブ機能をOFFにしました"); return; }
+  e.target.value = "on"; openTabsOff();   // ほかのタブがあるときは、どうするかを選ぶ
+});
+var tabLock = lget("tablock", false);
+onChg("#tabLock", t => { tabLock = t.checked; lset("tablock", tabLock); });
+["#compare", "#qcBtn", "#scClassBtn"].forEach(q => $(q).addEventListener("click", e => {   // ランクがないタブでは使えない
+  if (!state.tiers.length) { e.stopImmediatePropagation(); say("このタブにはランクがありません。「ティア追加」でランクを追加してください"); }
+}, true));
+/* ---------- PNG:タブの保存方法 ---------- */
+let pgTabs = { mode: "cur", order: [] };
+function renderPgTabBox() {
+  const box = $("#pg-tabbox"); if (!box) return;
+  if (!state.tabsOn || state.tabs.length < 2) { box.innerHTML = ""; return; }
+  const ids = state.tabs.map(t => t.id);
+  pgTabs.order = pgTabs.order.filter(id => ids.includes(id)); ids.forEach(id => { if (!pgTabs.order.includes(id)) pgTabs.order.push(id); });
+  const rd = (v, l) => `<label><input type="radio" name="pgtab" value="${v}" ${pgTabs.mode === v ? "checked" : ""}> ${l}</label>`;
+  box.innerHTML = `<div class="dc-h">タブの保存方法</div><div class="cmp-opt">${rd("cur", "いまのタブだけ")}${rd("concat", "タブを連結して1枚")}${rd("each", "タブごとに別のファイル(未配置の画像は、最初のファイルに入ります)")}</div>`
+    + (pgTabs.mode === "concat" ? `<div class="dc-h">連結するタブの順番(上から並びます)</div>${pgTabs.order.map((id, i) => { const t = state.tabs.find(x => x.id === id); return `<div class="to-row" data-id="${id}"><span class="to-no">${i + 1}</span><span class="to-name">${esc(t.name)}(ランク${t.tiers.length}個)</span><span class="to-ops"><span class="to-grip" title="押しながらスライドで移動">☰</span><button data-pgt="up" data-id="${id}" ${i === 0 ? "disabled" : ""}>↑</button><button data-pgt="down" data-id="${id}" ${i === pgTabs.order.length - 1 ? "disabled" : ""}>↓</button></span></div>`; }).join("")}` : "");
+}
+const pgOpts = () => (pgTabs.mode === "concat" && state.tabsOn && state.tabs.length > 1) ? { ...state.png, _tiers: pgTabs.order.map(id => state.tabs.find(t => t.id === id)).filter(Boolean).flatMap(t => t.tiers) } : state.png;
+pgdlg.addEventListener("change", e => { if (e.target.name === "pgtab") { pgTabs.mode = e.target.value; renderPgTabBox(); } });
+pgdlg.addEventListener("click", e => {
+  const b = e.target.closest("[data-pgt]"); if (!b) return;
+  const i = pgTabs.order.indexOf(b.dataset.id), j = b.dataset.pgt === "up" ? i - 1 : i + 1;
+  if (i >= 0 && j >= 0 && j < pgTabs.order.length) { [pgTabs.order[i], pgTabs.order[j]] = [pgTabs.order[j], pgTabs.order[i]]; renderPgTabBox(); }
+});
+let pgdrag = null;
+pgdlg.addEventListener("pointerdown", e => { const g = e.target.closest(".to-grip"); if (!g || !g.closest("#pg-tabbox")) return; e.preventDefault(); const row = g.closest(".to-row"); pgdrag = { id: row.dataset.id, target: null }; row.classList.add("to-drag"); g.setPointerCapture(e.pointerId); });
+pgdlg.addEventListener("pointermove", e => {
+  if (!pgdrag) return;
+  pgdlg.querySelectorAll(".to-ob,.to-oa").forEach(x => x.classList.remove("to-ob", "to-oa")); pgdrag.target = null;
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest("#pg-tabbox .to-row");
+  if (over && over.dataset.id !== pgdrag.id) { const r = over.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2; pgdrag.target = { id: over.dataset.id, before }; over.classList.add(before ? "to-ob" : "to-oa"); }
+});
+pgdlg.addEventListener("pointerup", () => {
+  if (!pgdrag) return; const { id, target } = pgdrag; pgdrag = null;
+  if (target) { pgTabs.order = pgTabs.order.filter(x => x !== id); let to = pgTabs.order.indexOf(target.id); if (!target.before) to++; pgTabs.order.splice(to, 0, id); }
+  renderPgTabBox();
+});
+pgdlg.addEventListener("pointercancel", () => { pgdrag = null; renderPgTabBox(); });
+async function saveEachTabsPng() {
+  const tabs = state.tabs.slice(); let dir = null;
+  if (window.showDirectoryPicker) { try { dir = await showDirectoryPicker({ mode: "readwrite" }); } catch (e) { if (e.name === "AbortError") return; } }
+  pgdlg.close();
+  for (let i = 0; i < tabs.length; i++) {
+    say(`画像を作っています(${i + 1}/${tabs.length})`);
+    const { blob } = await renderPng({ ...state.png, _tiers: tabs[i].tiers, pool: i === 0 && state.png.pool });
+    const fname = `${fileBase()}_${safeName(tabs[i].name, "タブ" + (i + 1))}.png`;
+    if (dir) { const w = await (await dir.getFileHandle(fname, { create: true })).createWritable(); await w.write(blob); await w.close(); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); await new Promise(r => setTimeout(r, 400)); }
+  }
+  say(`タブごとに${tabs.length}個のPNG画像を保存しました`);
+}
+/* ---------- 集計:対象のタブ ---------- */
+var statScope = "cur";
+statdlg.addEventListener("change", e => { if (e.target.id === "st-scope") { statScope = e.target.value; $("#statBtn").onclick(); } });
+/* ---------- 細かな設定・タブ選択のリセット ---------- */
+{
+  const box = $("#detail-box"), ids = ["lbCols", "delConfirm", "carryAdd", "showName", "showLbName", "replName", "topFix", "undoSwapPc", "undoSwapMob", "showCount", "arrowSearch", "lbHitOnly", "enterNavOn", "tagFilterOn", "lblCrop"];
+  ids.forEach(id => { const lab = document.getElementById(id)?.closest("label"); if (lab) box.appendChild(lab); });   // 設定から、このウィンドウへ移す
+}
+const detaildlg = $("#detaildlg");
+document.querySelectorAll(".detailBtn").forEach(b => b.addEventListener("click", () => { closeMenus(); detaildlg.showModal(); detaildlg.scrollTop = 0; document.activeElement?.blur?.(); }));
+detaildlg.addEventListener("close", () => reopenSettings());
+detaildlg.addEventListener("click", e => {
+  if (e.target.closest(".vd-x") || e.target.id === "detail-close") { detaildlg.close(); return; }
+  const d = e.target.closest("[data-docopen]"); if (d) openDoc(d.dataset.docopen);
+});
+const resettabsdlg = $("#resettabsdlg");
+function openResetTabs() {
+  const cnt = t => t.tiers.reduce((n, r) => n + r.items.length, 0);
+  resettabsdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
+    <div class="dlg-head"><span></span><h3 class="dlg-title">ランクの画像を未配置に移動</h3><span></span></div>
+    <p class="cmp-hint" style="text-align:left">ランクに入っている画像を、未配置に移すタブを選んでください</p>
+    <div class="cmp-opt">${state.tabs.map((t, i) => `<label><input type="checkbox" class="rt-ck" data-i="${i}" ${i === state.tabIdx ? "checked" : ""}> ${esc(t.name)}(${cnt(t)}枚)</label>`).join("")}</div>
+    <div class="cmp-foot" style="justify-content:flex-end"><button id="rt-go" style="background:#c0392b;border-color:#c0392b;color:#fff">未配置に移動</button><button id="rt-close">閉じる</button></div>`;
+  resettabsdlg.showModal(); document.activeElement?.blur?.();
+}
+$("#reset").addEventListener("click", e => {   // タブがあるときは、移すタブを選ぶ
+  if (!state.tabsOn || state.tabs.length < 2) return;
+  e.stopImmediatePropagation(); closeMenus(); openResetTabs();
+}, true);
+resettabsdlg.addEventListener("close", () => reopenSettings());
+resettabsdlg.addEventListener("click", e => {
+  if (e.target.closest(".vd-x") || e.target.id === "rt-close") { resettabsdlg.close(); return; }
+  if (e.target.id !== "rt-go") return;
+  const sel = [...resettabsdlg.querySelectorAll(".rt-ck:checked")].map(c => state.tabs[+c.dataset.i]);
+  if (!sel.length) { say("移すタブにチェックを入れてください"); return; }
+  const n = sel.reduce((a, t) => a + t.tiers.reduce((b, r) => b + r.items.length, 0), 0);
+  if (!n) { say("選んだタブのランクに、画像がありません"); return; }
+  if (!confirm(`選んだ${sel.length}個のタブのランクにある${n}枚の画像を、未配置に戻します。\n(「元に戻す」で元の配置に戻せます。)よろしいですか?`)) return;
+  sel.forEach(t => t.tiers.forEach(r => { state.pool.push(...r.items); r.items = []; }));
+  resettabsdlg.close(); touch(); render(); say(`${sel.length}個のタブの画像${n}枚を、未配置に戻しました。「元に戻す」で元に戻せます`);
+});
+/* ---------- ランクの背景画像・名前と枚数の位置 ---------- */
+var tierBgCache = {}, rankImgTarget = null, lblCrop = lget("lblcrop", true), rankPos = lget("rankpos", "c"), cntPos = lget("cntpos", "c");
+const rankBgIn = t => ({ ...(typeof t.bg === "string" && /^data:image\//.test(t.bg) ? { bg: t.bg } : {}), ...(t.lname === false ? { lname: false } : {}), ...(t.lcount === false ? { lcount: false } : {}) });
+const snapTier = t => { const { hasBg, ...r } = t; if (hasBg && tierBgCache[t.id]) r.bg = tierBgCache[t.id]; r.items = t.items.slice(); return r; };
+onChg("#lblCrop", t => { lblCrop = t.checked; lset("lblcrop", lblCrop); });
+$("#posRank").addEventListener("change", e => { rankPos = e.target.value; lset("rankpos", rankPos); render(); });
+$("#posCnt").addEventListener("change", e => { cntPos = e.target.value; lset("cntpos", cntPos); render(); });
+$("#rank-img-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; const t = rankImgTarget; if (!f || !t) return;
+  try { t.bg = await shrink(f); tierBgCache[t.id] = t.bg; touch(); paintTier(t); say(`ランク「${t.name}」に画像を入れました`); }
+  catch (err) { say("画像を読み込めませんでした"); }
+});
+pop.addEventListener("change", e => {   // ランク名・枚数の表示(そのランクだけ)
+  const cp = e.target.dataset && e.target.dataset.cp;
+  if ((cp !== "lname" && cp !== "lcount") || !popCtx || !popCtx.border) return;
+  const t = popCtx.border; if (e.target.checked) delete t[cp]; else t[cp] = false;
+  touch(); paintTier(t); say(`ランク「${t.name}」の${cp === "lname" ? "ランク名" : "枚数"}を${e.target.checked ? "表示" : "非表示"}にしました`);
 });
 window.addEventListener("beforeunload", e => {
   if (dirty && Object.keys(state.cards).length) { e.preventDefault(); e.returnValue = ""; }
 });
+ensureTabs(state);
 applyDevice(); applyView();
 applyLayout();
 render();
+applyFontSize2();   // ランク名・枚数の文字サイズの初期値を、描画のあとに測り直す
 if (firstDevice && device === "mobile") applyPerRow(4);   // 初めて開いたスマホ:1行4枚
 resetHistory();
 initAutosave();
