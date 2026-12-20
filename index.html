@@ -402,9 +402,10 @@ body:not(.mobile) .t-pos[data-p$="r"]{align-items:flex-end}
 body:not(.mobile) .t-pos[data-p$="l"] textarea{text-align:left}
 body:not(.mobile) .t-pos[data-p$="r"] textarea{text-align:right}
 .t-label.hasbg{background-repeat:no-repeat;background-position:center;background-size:contain;color:#fff!important;text-shadow:0 0 3px #000,0 0 6px #000}
-body.lblcrop .t-label.hasbg{background-size:cover}
-.t-label.hasbg.noname textarea{visibility:hidden}
-.t-label.hasbg.nocount .t-count{display:none}
+.t-label.hasbg.crop{background-size:cover}
+.t-label.noname textarea{visibility:hidden}
+.t-label.nocount .t-count{display:none}
+.cp-custom input[type=checkbox]{width:14px;height:14px;min-width:0;min-height:0;padding:0;margin:0 0 0 8px;vertical-align:middle;flex:none}
 body.mobile .t-label.hasbg{background-image:none!important}
 .sub-h{font-size:12px;color:var(--sub);margin:4px 0 2px}
 .gray-line{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
@@ -447,6 +448,14 @@ body.mobile .t-label textarea{width:auto;flex:1;min-width:0;text-align:left;font
 .lk-row button{min-width:32px}.lk-url.set{border-color:var(--accent)}.lk-grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:2px 4px;color:var(--sub);font-size:18px}
 .lk-ed input{width:100%;box-sizing:border-box;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:6px;font:inherit}
 #lb-linkadd{margin-top:4px}
+.to-tab{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}.to-tab:first-child{border-top:0;margin-top:0;padding-top:0}
+.to-tabh{display:flex;align-items:center;gap:8px;padding:4px 0;color:var(--ink)}.to-tn{font-weight:700}.to-cnt{color:var(--sub);font-size:12px}
+.to-tabh button{min-width:28px;min-height:0;padding:2px 6px}
+.to-tgrip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:2px 6px;color:var(--sub);font-size:18px}
+.to-chips{display:block}
+.to-cgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.to-cgrp:first-child{border-top:0}
+.to-ctab{font-weight:700;color:var(--ink);margin-right:4px}
+.to-row{flex-wrap:wrap}.to-ops{flex-wrap:wrap;justify-content:flex-end}
 .to-drag{opacity:.5}
 .tab-b.to-cb{box-shadow:-3px 0 0 var(--accent)}.tab-b.to-ca{box-shadow:3px 0 0 var(--accent)}.to-ob{box-shadow:0 -3px 0 var(--accent)}.to-oa{box-shadow:0 3px 0 var(--accent)}
 .ddline{border:0;border-top:2px solid var(--accent);margin:4px 2px;width:auto}
@@ -573,6 +582,7 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <label class="size">タブ機能 <select id="tabsOn"><option value="on">ON</option><option value="off">OFF</option></select></label>
             <label class="size tabsrow">タブの数 <span><input id="tabCount" type="number" min="1" max="20" step="1"> 個</span></label>
             <label class="size tabsrow"><span><input type="checkbox" id="tabLock"> タブの数を固定する</span></label>
+            <label class="size tabsrow"><span><input type="checkbox" id="searchAll" checked> 全タブで検索・絞り込みをする</span></label>
           </div>
           <div class="set-col">
             <div class="set-h sh1">画像と保存<button type="button" class="set-tgl" aria-label="開く・閉じる">－</button></div>
@@ -590,7 +600,6 @@ body.mobile #autosaved{flex:1 1 0!important;min-width:0;white-space:normal;line-
             <label class="size selaft"><span>・ <input type="checkbox" id="saBulk"> 選択モードのまとめて編集</span></label>
             <label class="size selaft"><span>・ <input type="checkbox" id="saDrag"> ドラッグ＆ドロップでのランク移動</span></label>
             <hr class="selaft gray-line">
-            <label class="size pcrow"><span><input type="checkbox" id="lblCrop" checked> ランクに挿入した画像をトリミングする</span></label>
             <label class="size"><span><input type="checkbox" id="lbCols" checked> 画像詳細で情報部分の列を増やす</span></label>
             <label class="size"><span><input type="checkbox" id="delConfirm" checked> 画像を削除するときに確認を出す</span></label>
             <label class="size"><span><input type="checkbox" id="carryAdd" checked> 重複した画像を削除するとき残す画像に情報があってもタグ・メモを追加する</span></label>
@@ -857,7 +866,7 @@ function render() {
   closePop();
   $("#tiers").innerHTML = state.tiers.map((t, i) => `
     <div class="tier${t.collapsed ? " collapsed" : ""}" data-t="${t.id}" style="--tc:${t.border || t.color}">
-      <div class="t-label${t.bg ? " hasbg" : ""}${t.bg && t.lname === false ? " noname" : ""}${t.bg && t.lcount === false ? " nocount" : ""}" style="background-color:${t.color};color:${ink(t.color)};${t.bg ? `background-image:url('${t.bg}')` : ""}"><button class="t-fold" data-act="tfold" aria-label="折りたたむ・開く" title="折りたたむ・開く">${t.collapsed ? "＋" : "－"}</button><span class="t-tabnav"><button data-act="tabprev" title="前のタブへ移動" aria-label="前のタブへ移動" ${state.tabIdx === 0 ? "disabled" : ""}>←</button><button data-act="tabnext" title="次のタブへ移動(最後のタブなら、新しいタブを作る)" aria-label="次のタブへ移動">→</button></span>
+      <div class="t-label${t.bg ? " hasbg" : ""}${t.lname === false ? " noname" : ""}${t.lcount === false ? " nocount" : ""}${t.bg && t.lcrop ? " crop" : ""}" style="background-color:${t.color};color:${ink(t.color)};${t.bg ? `background-image:url('${t.bg}')` : ""}"><button class="t-fold" data-act="tfold" aria-label="折りたたむ・開く" title="折りたたむ・開く">${t.collapsed ? "＋" : "－"}</button><span class="t-tabnav"><button data-act="tabprev" title="前のタブへ移動" aria-label="前のタブへ移動" ${state.tabIdx === 0 ? "disabled" : ""}>←</button><button data-act="tabnext" title="次のタブへ移動(最後のタブなら、新しいタブを作る)" aria-label="次のタブへ移動">→</button></span>
         ${labelInner(t)}
       </div>
       <div class="zone" data-zone="${t.id}">${t.collapsed ? "" : t.items.map(cardHtml).join("")}</div>
@@ -951,7 +960,7 @@ $("#reset").onclick = () => {
 let drag = null, raf = 0;
 function removeFromAll(id) {
   state.pool = state.pool.filter(x => x !== id);
-  state.tiers.forEach(t => t.items = t.items.filter(x => x !== id));
+  state.tabs.flatMap(tb => tb.tiers).forEach(t => t.items = t.items.filter(x => x !== id));
 }
 function clearMarks() {
   document.querySelectorAll(".over,.drop-before,.drop-end,.tb,.ta").forEach(x => x.classList.remove("over", "drop-before", "drop-end", "tb", "ta"));
@@ -1218,7 +1227,7 @@ function pngLayout(o) {
   let CELL = o.cell === "auto" ? Math.round(clampN(state.cardSize, 40, 300, 104) * 1.15) : +o.cell;
   const gl = o.genre ? genreLabel() : "";
   const CAP = o.names ? 38 : 0, PAD = 8, TITLE = o.title ? 70 : (gl ? 44 : 14);
-  const rows = (o._tiers || state.tiers).map(t => ({ name: t.name, color: t.color, border: t.border || t.color, items: t.items.filter(id => state.cards[id]) }));
+  const rows = (o._tiers || state.tiers).map(t => ({ bg: t.bg, lname: t.lname, lcount: t.lcount, lcrop: t.lcrop, name: t.name, color: t.color, border: t.border || t.color, items: t.items.filter(id => state.cards[id]) }));
   if (o.pool && state.pool.length) rows.push({ name: "未配置", color: th.poolLabel, border: th.poolLabel, items: state.pool.filter(id => state.cards[id]) });
   let perRow, heights, H, shrunk = false;
   const calc = () => {
@@ -1260,11 +1269,18 @@ async function renderPng(o) {
     const h = heights[ti], bw = state.borderW;
     ctx.fillStyle = th.row; ctx.fillRect(0, y, W, h);
     ctx.fillStyle = t.color; ctx.fillRect(0, y, LW, h);
+    if (t.bg) {   // ランクに入れた画像
+      const bi = await loadBgImg(t.bg);
+      if (bi) { ctx.save(); ctx.beginPath(); ctx.rect(0, y, LW, h); ctx.clip(); const kz = t.lcrop ? Math.max(LW / bi.width, h / bi.height) : Math.min(LW / bi.width, h / bi.height), dw = bi.width * kz, dh = bi.height * kz; ctx.drawImage(bi, (LW - dw) / 2, y + (h - dh) / 2, dw, dh); ctx.restore(); }
+    }
     if (bw) { ctx.strokeStyle = t.border; ctx.lineWidth = bw; ctx.strokeRect(bw / 2, y + bw / 2, W - bw, h - bw); }
-    ctx.fillStyle = ink(t.color); ctx.textAlign = "center"; ctx.font = `800 26px ${FONT}`;
-    const lines = wrap(ctx, t.name, LW - 20, 4), total = lines.length * 32 + (o.counts ? 24 : 0), top = y + h / 2 - total / 2;
+    const showName = t.lname !== false, showCnt = o.counts && t.lcount !== false;   // ランクごとの設定を優先
+    if (t.bg) { ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 6; }
+    ctx.fillStyle = t.bg ? "#fff" : ink(t.color); ctx.textAlign = "center"; ctx.font = `800 26px ${FONT}`;
+    const lines = showName ? wrap(ctx, t.name, LW - 20, 4) : [], total = lines.length * 32 + (showCnt ? 24 : 0), top = y + h / 2 - total / 2;
     lines.forEach((ln, i) => ctx.fillText(ln, LW / 2, top + 16 + i * 32));
-    if (o.counts) { ctx.font = `16px ${FONT}`; ctx.fillText(`${t.items.length} 枚`, LW / 2, top + lines.length * 32 + 12); }
+    if (showCnt) { ctx.font = `16px ${FONT}`; ctx.fillText(`${t.items.length} 枚`, LW / 2, top + lines.length * 32 + 12); }
+    ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
     t.items.forEach((id, i) => {
       const im = imgs[id]; if (!im) return;
       const x = LW + PAD + (i % perRow) * (CELL + PAD), yy = y + PAD + Math.floor(i / perRow) * (CELL + CAP + PAD);
@@ -1446,12 +1462,12 @@ function paintTier(t) {
   if (!el) return;
   const l = el.querySelector(".t-label");
   l.style.backgroundColor = t.color; l.style.color = ink(t.color); l.style.backgroundImage = t.bg ? `url('${t.bg}')` : "";
-  l.classList.toggle("hasbg", !!t.bg); l.classList.toggle("noname", !!t.bg && t.lname === false); l.classList.toggle("nocount", !!t.bg && t.lcount === false);
+  l.classList.toggle("hasbg", !!t.bg); l.classList.toggle("noname", t.lname === false); l.classList.toggle("nocount", t.lcount === false); l.classList.toggle("crop", !!t.bg && !!t.lcrop);
   el.querySelector(".t-color").style.background = t.color;
   el.style.setProperty("--tc", t.border || t.color);
 }
 // ctx: { id, key(プリセットの系統), get(), set(色), border(ランクのときだけ) }
-function tierCtx(t) { let declined = false; return { id: "tier:" + t.id, key: "presets", border: t, get: () => t.color, set: c => { if (t.bg) { if (declined) return false; if (!confirm("ランクに入れた画像を解除して、選んだ色にします。よろしいですか?")) { declined = true; return false; } delete t.bg; delete tierBgCache[t.id]; } t.color = c; touch(); paintTier(t); say(`ランク「${t.name}」の色を「${colorLabel(c)}」に変更しました`); } }; }
+function tierCtx(t) { let declined = false; return { id: "tier:" + t.id, key: "presets", border: t, get: () => t.color, set: c => { if (t.bg) { if (declined) return false; if (!confirm("ランクに入れた画像を解除して、選んだ色にします。よろしいですか?")) { declined = true; return false; } delete t.bg; delete t.lcrop; delete tierBgCache[t.id]; fillPop(); } t.color = c; touch(); paintTier(t); say(`ランク「${t.name}」の色を「${colorLabel(c)}」に変更しました`); } }; }
 function rateCtx() { return { id: "rate", key: "presets", border: null, get: () => state.rate.color, set: c => { state.rate.color = c; touch(); syncGenreUI(); refreshBadges(); say($("#ratedlg").open ? "点数による文字の設定を変更しました" : "点数項目の設定を変更しました"); } }; }
 function ruleCtx(i, btn) {
   const rule = state.rate.rules[i];
@@ -1480,7 +1496,7 @@ function fillPop() {
       : `<div class="cp-item"><button class="cp-sw${p.color === cur ? " on" : ""}" data-c="${p.color}" style="background:${p.color};color:${ink(p.color)}" title="${esc(p.name || p.color)}">${esc(p.name)}</button><button class="cp-ren" data-ren="${i}" title="色の名前を付ける・変える" aria-label="色の名前を付ける・変える">✎</button><button class="cp-del" data-del="${i}" title="このプリセットを削除" aria-label="このプリセットを削除">×</button></div>`).join("")}</div>
     <div class="cp-row"><label class="cp-custom">好きな色 <input type="color" id="cpc" value="${cur}"></label>${c.border ? `<button data-cp="unify">${popMode === "border" ? "色を統一(枠線色)" : "色を統一(ランク色)"}</button>` : ""}</div>
     <div class="cp-row"><label class="cp-custom">色の名前 <input type="text" id="cpn" maxlength="2" placeholder="例:桃色" autocomplete="off"></label><button data-cp="add" title="今の色をプリセットに追加します(名前は空でもかまいません)">プリセットに追加</button></div>
-    ${c.border && !isMobile() ? `<div class="cp-row"><label class="cp-custom">ランク名表示 <input type="checkbox" data-cp="lname" ${c.border.lname === false ? "" : "checked"}></label></div>${showCount ? `<div class="cp-row"><label class="cp-custom">枚数表示 <input type="checkbox" data-cp="lcount" ${c.border.lcount === false ? "" : "checked"}></label></div>` : ""}` : ""}
+    ${c.border && !isMobile() ? `<div class="cp-row"><label class="cp-custom">ランク名表示 <input type="checkbox" data-cp="lname" ${c.border.lname === false ? "" : "checked"}></label></div>${showCount ? `<div class="cp-row"><label class="cp-custom">枚数表示 <input type="checkbox" data-cp="lcount" ${c.border.lcount === false ? "" : "checked"}></label></div>` : ""}${c.border.bg ? `<div class="cp-row"><label class="cp-custom">挿入画像のトリミング <input type="checkbox" data-cp="lcrop" ${c.border.lcrop ? "checked" : ""}></label></div>` : ""}` : ""}
     <div class="cp-row"><button data-cp="reset" title="追加した色をすべて消して初期の色だけに戻します">プリセットを初期化</button></div>`;
 }
 function placePop() {
@@ -1871,7 +1887,7 @@ function updateCompareBtn() {
 function packCmp() {
   if (!cmp) return null;
   const ix = new Map(cmp.ids.map((id, k) => [id, k]));
-  return { ids: cmp.ids, rows: cmp.rows, pairs: cmp.pairs.map(([a, b]) => [ix.get(a), ix.get(b)]), res: cmp.res.slice(0, cmp.i).join(""), prior: (cmp.prior || []).map(id => ix.get(id)), fixed: cmp.fixed || [], tb: !!cmp.tb, acts: cmp.acts || "", sk: cmp.sk || [] };
+  return { ids: cmp.ids, rows: cmp.rows, pairs: cmp.pairs.map(([a, b]) => [ix.get(a), ix.get(b)]), res: cmp.res.slice(0, cmp.i).join(""), prior: (cmp.prior || []).map(id => ix.get(id)), fixed: cmp.fixed || [], tb: !!cmp.tb, acts: cmp.acts || "", sk: cmp.sk || [], allTabs: !!cmp.allTabs, tabRows: cmp.tabRows || null };
 }
 function unpackCmp(d) {
   try {
@@ -1881,7 +1897,8 @@ function unpackCmp(d) {
     return { ids: d.ids, rows: clampN(d.rows, 1, MAX_ROWS, 5), pairs, res: d.res.split(""), i: d.res.length,
              prior: Array.isArray(d.prior) ? d.prior.map(k => d.ids[k]).filter(Boolean) : [],
              fixed: Array.isArray(d.fixed) ? d.fixed.map(v => Number.isInteger(v) && v >= 0 ? v : null) : [], tb: !!d.tb,
-             acts: typeof d.acts === "string" && /^[as]*$/.test(d.acts) ? d.acts : "", sk: Array.isArray(d.sk) ? d.sk.filter(x => typeof x === "string") : [] };
+             acts: typeof d.acts === "string" && /^[as]*$/.test(d.acts) ? d.acts : "", sk: Array.isArray(d.sk) ? d.sk.filter(x => typeof x === "string") : [],
+             allTabs: !!d.allTabs, tabRows: Array.isArray(d.tabRows) ? d.tabRows.map(v => clampN(v, 0, MAX_ROWS, 0)) : null };
   } catch (e) { return null; }
 }
 // 中断中に画像が増減していたら組み合わせを調整する(削除分は除き追加分は全員との対戦を末尾に足す)
@@ -1903,7 +1920,7 @@ function syncCmp() {
   cmp.pairs = pairs.concat(orient(shuffle(extra)));
   cmp.res = res; cmp.i = res.length;
   cmp.ids = [...oldIds, ...added];
-  cmp.rows = Math.min(cmp.rows, MAX_ROWS, cmp.ids.length); cmp.acts = "";
+  cmp.rows = Math.min(cmp.rows, MAX_ROWS, cmp.ids.length); cmp.acts = ""; if (cmp.allTabs && cmp.tabRows) fitTabRows(cmp);
   touch(); updateCompareBtn();
   return `画像が増減していたため比較の組み合わせを調整しました(追加 ${added.length} 枚削除 ${removed} 枚)`;
 }
@@ -1927,7 +1944,7 @@ function planCounts(n, rows, fixed) {
   return { cnt, note };
 }
 // 行数 view.rows に合わせた各ランクの名前・色・枚数の計画(今のティアを上から流用し足りない分は新規)
-function planRows() {
+function planRowsBase() {
   const n = view.ids.length, rows = view.rows, fixed = view.fixed || [], list = [];
   const { cnt, note } = planCounts(n, rows, fixed);
   for (let i = 0; i < rows; i++) {
@@ -1939,21 +1956,21 @@ function planRows() {
 }
 const cntInput = (t, i, n) => `<input class="cnt-in${t.fixed ? " fx" : ""}" type="number" min="0" max="${n}" value="${t.count}" data-i="${i}" aria-label="${esc(t.name)}の枚数"> 枚`;
 function refreshPlan() { if ($("#pv")) $("#pv").innerHTML = previewHtml(); else if ($("#plan")) $("#plan").innerHTML = planHtml(); }
-function removedHtml() {
+function removedHtmlBase() {
   const removed = state.tiers.slice(view.rows);
   return removed.length ? `<p class="cmp-hint" style="text-align:left">反映すると次のティアは削除されます:${removed.map(t => esc(t.name)).join("・")}</p>` : "";
 }
-const chip = t => `<span class="chip" style="background:${t.color};color:${ink(t.color)}">${esc(t.name)}</span>`;
+const chip = t => `<span class="chip" style="background:${t.color};color:${ink(t.color)}">${t.tabName ? esc(t.tabName) + " / " : ""}${esc(t.name)}</span>`;
 function planHtml() {
   const list = planRows(), n = view.ids.length;
   return `<ul class="plan">${list.map((t, i) => `<li>${chip(t)} ${cntInput(t, i, n)}${t.ex ? "" : " <small>(新しく追加)</small>"}${t.fixed ? " <small>(固定)</small>" : ""}</li>`).join("")}</ul>` +
     (list.note ? `<p class="cmp-warn">${list.note}</p>` : "") + removedHtml();
 }
-function rowsHtml() {
+function rowsHtmlBase() {
   const max = Math.min(MAX_ROWS, view.ids.length);
   return `<label class="size">ランクの行数 <input id="rows" type="number" min="1" max="${max}" value="${view.rows}"> 行(1〜${max})</label>`;
 }
-function setupView() {
+function setupViewBase() {
   const ids = readingOrder();                                                       // 表の左上から順そのあとに未配置
   const prior = state.tiers.flatMap(t => t.items).filter(id => state.cards[id]);
   const canIns = ids.length - prior.length >= 1 && prior.length >= 1;
@@ -2012,7 +2029,7 @@ $("#compare").onclick = () => {
   }
 };
 
-function renderSetup() {
+function renderSetupBase() {
   dlg.dataset.screen = "setup";
   const N = view.prior.length, U = view.ids.length - N, full = view.ids.length * (view.ids.length - 1) / 2;
   const radio = (v, label) => `<label><input type="radio" name="mode" value="${v}" ${view.mode === v ? "checked" : ""}> ${label}</label>`;
@@ -2176,7 +2193,7 @@ dlg.addEventListener("click", e => {
   else if (c === "start") {
     const ids = view.ids, prior = view.useWin ? view.prior : [];
     const pairs = orient(shuffle(buildPairs(ids, prior, view.useWin ? view.win : 0)));
-    cmp = { ids, rows: view.rows, pairs, res: [], i: 0, prior, fixed: view.fixed || [] };
+    cmp = { ids, rows: view.rows, pairs, res: [], i: 0, prior, fixed: view.fixed || [], allTabs: !!view.allTabs, tabRows: view.tabRows ? view.tabRows.slice() : null };
     view = cmp; touch(); renderCmp();
   }
   else if (c === "resume" || c === "pause") { if (c === "resume") renderCmp(); else renderProgress(); }
@@ -2193,10 +2210,9 @@ dlg.addEventListener("click", e => {
     if (!done && !confirm("途中結果をランクに反映します(今の配置は置き換えられます)。\n比較はあとで続きから再開できます。よろしいですか?")) return;
     const plan = planRows(), order = cmp.order;
     let p = 0;
-    state.tiers = plan.map(t => {
-      const items = order.slice(p, p + t.count); p += t.count;
-      return t.ex ? Object.assign(t.ex, { items }) : { id: uid(), name: t.name, color: t.color, items };
-    });
+    const build = t => { const items = order.slice(p, p + t.count); p += t.count; return t.ex ? Object.assign(t.ex, { items }) : { id: uid(), name: t.name, color: t.color, items }; };
+    if (cmp.allTabs && state.tabsOn) state.tabs.forEach((tb, k) => { tb.tiers = plan.filter(t => t.tab === k).map(build); });   // タブごとのランクへ
+    else state.tiers = plan.map(build);
     state.pool = [];
     if (done) cmp = null;
     touch(); dlg.close(); render();
@@ -2218,7 +2234,8 @@ dlg.addEventListener("input", e => {
 });
 dlg.addEventListener("change", e => {
   if (!view) return;
-  if (e.target.name === "mode") { view.mode = e.target.value; renderSetup(); }
+  if (e.target.name === "cmptabs") { cmpAllTabs = e.target.value === "all"; view = setupView(); renderSetup(); }
+  else if (e.target.name === "mode") { view.mode = e.target.value; renderSetup(); }
   else if (e.target.name === "method") { view.method = e.target.value; renderSetup(); }
   else if (e.target.id === "kk") e.target.value = view.K;
   else if (e.target.id === "rr") e.target.value = view.R;
@@ -2258,8 +2275,8 @@ let allCards = {}, hist = [], hpos = -1, snapTimer = 0;
 function snapJSON() {
   return JSON.stringify({
     title: state.title,
-    tiers: state.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", collapsed: !!t.collapsed, hasBg: !!t.bg, lname: t.lname, lcount: t.lcount, items: t.items })),
-    tabs: state.tabs.map(tb => ({ id: tb.id, name: tb.name, tiers: tb.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", collapsed: !!t.collapsed, hasBg: !!t.bg, lname: t.lname, lcount: t.lcount, items: t.items })) })),
+    tiers: state.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", collapsed: !!t.collapsed, hasBg: !!t.bg, lname: t.lname, lcount: t.lcount, lcrop: t.lcrop, items: t.items })),
+    tabs: state.tabs.map(tb => ({ id: tb.id, name: tb.name, tiers: tb.tiers.map(t => ({ id: t.id, name: t.name, color: t.color, border: t.border || "", collapsed: !!t.collapsed, hasBg: !!t.bg, lname: t.lname, lcount: t.lcount, lcrop: t.lcrop, items: t.items })) })),
     tabIdx: state.tabIdx, tabsOn: state.tabsOn,
     pool: state.pool,
     names: Object.fromEntries(Object.entries(state.cards).map(([id, c]) => [id, c.name])),
@@ -2379,7 +2396,7 @@ function packCmpFast() {
   const ix = new Map(cmp.ids.map((id, k) => [id, k])), flat = new Int32Array(cmp.pairs.length * 2);
   cmp.pairs.forEach(([a, b], i) => { flat[2 * i] = ix.get(a); flat[2 * i + 1] = ix.get(b); });
   return { ids: cmp.ids, rows: cmp.rows, pairs: flat, flat: true, res: cmp.res.slice(0, cmp.i).join(""),
-           prior: (cmp.prior || []).map(id => ix.get(id)), fixed: cmp.fixed || [], tb: !!cmp.tb, acts: cmp.acts || "", sk: cmp.sk || [] };
+           prior: (cmp.prior || []).map(id => ix.get(id)), fixed: cmp.fixed || [], tb: !!cmp.tb, acts: cmp.acts || "", sk: cmp.sk || [], allTabs: !!cmp.allTabs, tabRows: cmp.tabRows || null };
 }
 function unflatCmp(c) {
   const pairs = [];
@@ -2494,6 +2511,7 @@ function applySearch() {
     el.classList.toggle("hit", hit); el.classList.toggle("dim", active && !hit); el.classList.toggle("fdim", fa && !hit);
     if (hit) n++;
   });
+  if (searchAll()) n = hitIds().length;   // 全タブで検索するときは、全タブの一致の数
   $("#sqn").textContent = active ? `${n} 件一致` : "";
   const fb = document.querySelector('[data-dd="menuFilter"]'); if (fb) { fb.textContent = fa ? "絞り込み中 ▾" : "絞り込み ▾"; fb.classList.toggle("fon", fa); }
   if (selMode) renderSelBar();
@@ -2608,14 +2626,15 @@ function adMax(x) {
   const m = mergeMax(n);
   return x.kind === "csort" ? m + x.K * n - x.K * (x.K + 1) / 2 : m;
 }
-function packAd() { return ad ? { kind: ad.kind, ids: ad.ids, K: ad.K, rounds: ad.rounds, seed: ad.seed, answers: ad.answers.join(""), rows: ad.rows, fixed: ad.fixed || [] } : null; }
+function packAd() { return ad ? { kind: ad.kind, ids: ad.ids, K: ad.K, rounds: ad.rounds, seed: ad.seed, answers: ad.answers.join(""), rows: ad.rows, fixed: ad.fixed || [], allTabs: !!ad.allTabs, tabRows: ad.tabRows || null } : null; }
 function unpackAd(d) {
   try {
     if (!d || !["sort", "csort", "swiss"].includes(d.kind) || !Array.isArray(d.ids) || !d.ids.every(x => typeof x === "string")) return null;
     if (typeof d.answers !== "string" || !/^[abdu]*$/.test(d.answers)) return null;
     return { kind: d.kind, ids: d.ids, K: clampN(d.K, 1, 10, 3), rounds: clampN(d.rounds, 0, 999, 0), seed: (+d.seed | 0) || 1,
              answers: d.answers.split(""), rows: clampN(d.rows, 1, MAX_ROWS, 5),
-             fixed: Array.isArray(d.fixed) ? d.fixed.map(v => Number.isInteger(v) && v >= 0 ? v : null) : [] };
+             fixed: Array.isArray(d.fixed) ? d.fixed.map(v => Number.isInteger(v) && v >= 0 ? v : null) : [],
+             allTabs: !!d.allTabs, tabRows: Array.isArray(d.tabRows) ? d.tabRows.map(v => clampN(v, 0, MAX_ROWS, 0)) : null };
   } catch (e) { return null; }
 }
 function syncAd() {
@@ -2625,7 +2644,7 @@ function syncAd() {
 function startAd() {
   const kind = view.method, ids = view.ids.slice();
   ad = { kind, ids, K: view.K, rounds: kind === "swiss" ? Math.max(1, Math.min(view.R, ids.length - 1)) : 0,
-         seed: (Math.random() * 2147483647) | 0, answers: [], rows: view.rows, fixed: view.fixed || [] };
+         seed: (Math.random() * 2147483647) | 0, answers: [], rows: view.rows, fixed: view.fixed || [], allTabs: !!view.allTabs, tabRows: view.tabRows ? view.tabRows.slice() : null };
   touch(); renderAdRun();
 }
 function adCard(c, key) { return `<button class="cmp-card" data-pick="${key}"><img src="${imgUrl(c)}" alt=""><span>${esc(c.name)}</span></button>`; }
@@ -2696,7 +2715,7 @@ function adFinish(rep) {
     }
     pairs = pairs.concat(orient(shuffle(extra)));
   }
-  cmp = { ids, rows: x.rows, pairs, res, i: done, prior: x.kind === "swiss" ? [] : ids.slice(), fixed: x.fixed || [], tb: x.kind === "swiss", sk: pend.map(([a, b]) => pkey(a, b)), acts: "" };
+  cmp = { ids, rows: x.rows, pairs, res, i: done, prior: x.kind === "swiss" ? [] : ids.slice(), fixed: x.fixed || [], allTabs: !!x.allTabs, tabRows: x.tabRows || null, tb: x.kind === "swiss", sk: pend.map(([a, b]) => pkey(a, b)), acts: "" };
   ad = null; view = cmp; touch(); updateCompareBtn();
   if (cmp.i >= cmp.pairs.length) renderProgress(); else renderCmp();
 }
@@ -3238,7 +3257,7 @@ resetdlg.addEventListener("click", e => {
     if (has("bw")) state.borderW = 3;
     if (has("img")) { state.imgMax = 720; imgFit = "contain"; fitLb = false; lset("imgfit", imgFit); lset("fitlb", fitLb); }
     if (has("detail")) {   // 細かな設定のチェックを、すべて初めの値(ON・OFF)に戻す
-      const D = { lbcols: true, delconfirm: true, carryadd: true, shname: true, shlbname: true, replname: false, topfix: true, undoswap: false, showcount: true, arrow: true, lbhit: true, enternav: true, tagfilter: true, lblcrop: true };
+      const D = { lbcols: true, delconfirm: true, carryadd: true, shname: true, shlbname: true, replname: false, topfix: true, undoswap: false, showcount: true, arrow: true, lbhit: true, enternav: true, tagfilter: true };
       Object.entries(D).forEach(([k, v]) => lset(k, v)); loadLocal();
     }
     if (has("img") || has("detail")) applyDevice();
@@ -3659,25 +3678,25 @@ addEventListener("resize", () => { const m = $("#menuSet"); if (m && !m.hidden) 
 // 画像を1枚ずつ大きく出して入れるランクを選ぶ。選び方は3つ:①数字キー・ランク名の文字キー ②ランク名のクリック ③矢印キーで選んでEnter
 let qc = null;   // { total, queue: [これから分類する画像のid], log: [{t:"c"|"s", ...}], skips, cur(カーソルのあるランク) }
 const qcdlg = $("#qcdlg");
-const qcOpt = { scope: "pool", order: "keep" };
+const qcOpt = { tabs: "cur", scope: "pool", order: "keep" };
 function locate(id) {
   const pi = state.pool.indexOf(id);
   if (pi >= 0) return { wh: "pool", ix: pi };
-  for (const t of state.tiers) { const ix = t.items.indexOf(id); if (ix >= 0) return { wh: t.id, ix }; }
+  for (const t of state.tabs.flatMap(tb => tb.tiers)) { const ix = t.items.indexOf(id); if (ix >= 0) return { wh: t.id, ix }; }
   return { wh: "pool", ix: state.pool.length };
 }
 function putAt(id, wh, ix) {
   removeFromAll(id);
-  const list = wh === "pool" ? state.pool : (state.tiers.find(t => t.id === wh) || { items: state.pool }).items;
+  const list = wh === "pool" ? state.pool : (state.tabs.flatMap(tb => tb.tiers).find(t => t.id === wh) || { items: state.pool }).items;
   list.splice(Math.min(ix, list.length), 0, id);
 }
-function packQc() { return qc ? { total: qc.total, queue: qc.queue, log: qc.log, skips: qc.skips, cur: qc.cur } : null; }
+function packQc() { return qc ? { total: qc.total, queue: qc.queue, log: qc.log, skips: qc.skips, cur: qc.cur, all: !!qc.all } : null; }
 function unpackQc(d) {
   try {
     if (!d || !Array.isArray(d.queue) || !Array.isArray(d.log) || !d.queue.every(x => typeof x === "string")) return null;
     const log = d.log.filter(x => x && (x.t === "s" || x.t === "c") && typeof x.id === "string")
       .map(x => x.t === "s" ? { t: "s", id: x.id } : { t: "c", id: x.id, tid: String(x.tid), wh: String(x.wh), ix: Math.max(0, Math.round(+x.ix || 0)) });
-    return { total: Math.max(d.queue.length, Math.round(+d.total) || d.queue.length), queue: d.queue, log, skips: Math.max(0, Math.round(+d.skips) || 0), cur: Math.max(0, Math.round(+d.cur) || 0) };
+    return { total: Math.max(d.queue.length, Math.round(+d.total) || d.queue.length), queue: d.queue, log, all: !!d.all, skips: Math.max(0, Math.round(+d.skips) || 0), cur: Math.max(0, Math.round(+d.cur) || 0) };
   } catch (e) { return null; }
 }
 function updateQcBtn() {
@@ -3687,9 +3706,12 @@ function updateQcBtn() {
   else b.textContent = `クイック分類を再開(${qc.total - qc.queue.length}/${qc.total})`;
 }
 // キーの割り当て:1〜9・0 が上から10個のランク。ランク名が1文字ならその文字のキーでも選べる
+const qcTiers = () => (qc && qc.all && state.tabsOn) ? state.tabs.flatMap(tb => tb.tiers) : state.tiers;
+const qcAllIds = () => [...((qcOpt.tabs === "all" && state.tabsOn) ? state.tabs : [state.tabs[state.tabIdx]]).flatMap(tb => tb.tiers.flatMap(t => t.items)), ...state.pool].filter(id => state.cards[id]);
+const qcLabel = t => { if (qc && qc.all && state.tabsOn) { const tb = state.tabs.find(x => x.tiers.includes(t)); return (tb ? tb.name + " / " : "") + t.name; } return t.name; };
 function qcKeys() {
   const map = {}, hints = [];
-  state.tiers.forEach((t, i) => {
+  qcTiers().forEach((t, i) => {
     const ks = [];
     if (i < 10) { const d = String((i + 1) % 10); map[d] = i; ks.push(d); }
     const nm = t.name.trim();
@@ -3699,7 +3721,7 @@ function qcKeys() {
   return { map, hints };
 }
 $("#qcBtn").onclick = () => {
-  if (!Object.keys(state.cards).length) { say("画像がまだありません"); return; }
+  if (!qcAllIds().length) { say("画像がまだありません"); return; }
   if (qc) {
     qc.queue = qc.queue.filter(id => state.cards[id]);
     qcdlg.showModal();
@@ -3711,11 +3733,12 @@ $("#qcBtn").onclick = () => {
 };
 function renderQcSetup() {
   qcdlg.dataset.screen = "setup";
-  const np = state.pool.length, na = Object.keys(state.cards).length;
+  const np = state.pool.length, na = qcAllIds().length;
   if (qcOpt.scope === "pool" && !np) qcOpt.scope = "all";
   qcdlg.innerHTML = `
     <h3 class="dlg-title dt-solo">クイック分類</h3>
     <p class="cmp-hint" style="text-align:center">画像を1枚ずつ大きく出して入れるランクを選んでいきます。選んだ画像はすぐ表に入ります</p>
+    ${state.tabsOn && state.tabs.length > 1 ? `<div class="dc-h">対象のタブ</div><div class="cmp-opt"><label><input type="radio" name="qctabs" value="cur" ${qcOpt.tabs === "cur" ? "checked" : ""}> 現在のタブのみ</label><label><input type="radio" name="qctabs" value="all" ${qcOpt.tabs === "all" ? "checked" : ""}> 全タブ</label></div>` : ""}
     <div class="cmp-opt">
       <label><input type="radio" name="qcscope" value="pool" ${qcOpt.scope === "pool" ? "checked" : ""} ${np ? "" : "disabled"}> 未配置の画像(${np} 枚)</label>
       <label><input type="radio" name="qcscope" value="all" ${qcOpt.scope === "all" ? "checked" : ""}> すべての画像(${na} 枚。選んだ画像はそのランクの最後に移ります)</label>
@@ -3733,28 +3756,28 @@ function renderQcSetup() {
 function qcStart() {
   let ids = (qcOpt.scope === "pool" ? state.pool.slice() : readingOrder()).filter(id => state.cards[id]);
   if (qcOpt.order === "random") shuffle(ids);
-  qc = { total: ids.length, queue: ids, log: [], skips: 0, cur: 0 };
+  qc = { all: qcOpt.tabs === "all" && state.tabsOn, total: ids.length, queue: ids, log: [], skips: 0, cur: 0 };
   touch(); updateQcBtn(); renderQcRun();
 }
 function renderQcRun() {
   if (!qc.queue.length) return renderQcDone();
   qcdlg.dataset.screen = "run";
   const id = qc.queue[0], c = state.cards[id], { hints } = qcKeys();
-  qc.cur = Math.max(0, Math.min(qc.cur, state.tiers.length - 1));
+  qc.cur = Math.max(0, Math.min(qc.cur, qcTiers().length - 1));
   const done = qc.total - qc.queue.length, pct = Math.floor(done / Math.max(1, qc.total) * 100), last = qc.log[qc.log.length - 1];
   const lastTxt = !last ? "" : last.t === "c"
-    ? `直前:「${esc(state.cards[last.id]?.name ?? "")}」→ ${esc(state.tiers.find(t => t.id === last.tid)?.name ?? "")}`
+    ? `直前:「${esc(state.cards[last.id]?.name ?? "")}」→ ${esc(qcTiers().find(t => t.id === last.tid)?.name ?? "")}`
     : "直前:「あとで」にしました";
   qcdlg.innerHTML = `
     <div class="cmp-head"><span>分類済み ${done} / ${qc.total}</span><div class="cmp-bar"><i style="width:${pct}%"></i></div></div>
     <div class="qc-body"><img class="qc-img" src="${imgUrl(c)}" alt=""><p class="lb-cap">${esc(c.name)}</p></div>
     <p class="cmp-hint" style="margin:4px 0">${lastTxt}</p>
-    <div class="qc-ranks">${state.tiers.map((t, i) => `<button class="qc-rank${i === qc.cur ? " cur" : ""}" data-qc="pick" data-i="${i}" tabindex="-1"><span class="qc-key">${esc(hints[i].join(" / "))}</span><span class="qc-nm" style="background:${t.color};color:${ink(t.color)}">${esc(t.name)}</span><small>${t.items.length} 枚</small></button>`).join("")}</div>
+    <div class="qc-ranks">${qcTiers().map((t, i) => `<button class="qc-rank${i === qc.cur ? " cur" : ""}" data-qc="pick" data-i="${i}" tabindex="-1"><span class="qc-key">${esc(hints[i].join(" / "))}</span><span class="qc-nm" style="background:${t.color};color:${ink(t.color)}">${esc(qcLabel(t))}</span><small>${t.items.length} 枚</small></button>`).join("")}</div>
     <div class="cmp-foot"><button data-qc="skip" ${qc.queue.length > 1 ? "" : "disabled"}>あとで(飛ばす)</button><button data-qc="undo" ${qc.log.length ? "" : "disabled"}>一つ戻る</button><button data-qc="pause">中断する</button></div>
     <p class="cmp-hint">キーボード:数字キーかランク名の文字キーで決定 / ← → ↑ ↓ で選んでEnter で決定 / Space:あとで / Backspace:一つ戻る / Esc:閉じる(進捗は残ります)</p>`;
 }
 function qcPick(i) {
-  const t = state.tiers[i];
+  const t = qcTiers()[i];
   if (!t || !qc || !qc.queue.length) return;
   const id = qc.queue.shift(), loc = locate(id);
   removeFromAll(id); t.items.push(id);
@@ -3785,7 +3808,7 @@ function renderQcPause() {
     <div class="cmp-head"><span>分類済み ${done} / ${qc.total}</span><div class="cmp-bar"><i style="width:${Math.floor(done / Math.max(1, qc.total) * 100)}%"></i></div></div>
     <p class="cmp-q">中断中</p>
     <p class="cmp-hint" style="text-align:center">残り ${qc.queue.length} 枚です。分類した画像はもう表に入っています</p>
-    <ul class="plan">${state.tiers.map(t => `<li>${chip(t)} ${t.items.length} 枚</li>`).join("")}<li><b>未配置</b> ${state.pool.length} 枚</li></ul>
+    <ul class="plan">${qcTiers().map(t => `<li>${chip(t)} ${t.items.length} 枚</li>`).join("")}<li><b>未配置</b> ${state.pool.length} 枚</li></ul>
     <div class="cmp-foot"><button class="primary" data-qc="resume">続きから再開</button><button data-qc="undo" ${qc.log.length ? "" : "disabled"}>一つ戻る</button><button data-qc="close">閉じる</button><button data-qc="restart">最初からやり直す</button></div>
     <p class="cmp-hint">「閉じる」を押しても進捗は残ります。「表を保存」で保存すればあとで読み込んで続きから再開できます</p>`;
 }
@@ -3793,7 +3816,7 @@ function renderQcDone() {
   qcdlg.dataset.screen = "done";
   qcdlg.innerHTML = `
     <h3 class="dlg-title dt-solo">クイック分類が終わりました</h3>
-    <ul class="plan">${state.tiers.map(t => `<li>${chip(t)} ${t.items.length} 枚</li>`).join("")}<li><b>未配置</b> ${state.pool.length} 枚</li></ul>
+    <ul class="plan">${qcTiers().map(t => `<li>${chip(t)} ${t.items.length} 枚</li>`).join("")}<li><b>未配置</b> ${state.pool.length} 枚</li></ul>
     <div class="cmp-foot"><button class="primary" data-qc="finish">閉じる</button><button data-qc="undo" ${qc && qc.log.length ? "" : "disabled"}>一つ戻る</button></div>`;
 }
 function qcMoveCursor(key) {
@@ -3835,6 +3858,7 @@ qcdlg.addEventListener("click", e => {
 });
 qcdlg.addEventListener("change", e => {
   if (e.target.name === "qcscope") { qcOpt.scope = e.target.value; renderQcSetup(); }
+  else if (e.target.name === "qctabs") { qcOpt.tabs = e.target.value; renderQcSetup(); }
   else if (e.target.name === "qcorder") qcOpt.order = e.target.value;
 });
 qcdlg.addEventListener("keydown", e => { if (e.repeat && !/^Arrow/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // 矢印キー以外は、押しっぱなしで繰り返さない
@@ -4007,7 +4031,8 @@ const SHARE_CSS = `
 *{box-sizing:border-box}body{margin:0;padding:18px 14px 50px;background:var(--page);color:var(--text);font:14px/1.5 "Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif}
 #root{max-width:1180px;margin:0 auto}h1{margin:0 0 4px;font-size:var(--tfs,26px)}.g{margin:0 0 10px;color:var(--sub)}
 .bar{display:flex;gap:10px;align-items:center;margin:10px 0}.bar input{flex:1 1 220px;max-width:340px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--row);color:var(--text);font:inherit}#cnt{color:var(--sub);font-size:13px}
-.tier{display:flex;border:3px solid;margin-bottom:6px;background:var(--row)}.lab{width:120px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;word-break:break-all}.lab b{font-size:22px;line-height:1.2}.lab small{opacity:.75}
+.tier{display:flex;border:3px solid;margin-bottom:6px;background:var(--row)}.lab{width:120px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;word-break:break-all}.lab.hasbg{background-repeat:no-repeat;background-position:center;background-size:contain;color:#fff!important;text-shadow:0 0 3px #000,0 0 6px #000}.lab.hasbg.crop{background-size:cover}
+.lab b{font-size:22px;line-height:1.2}.lab small{opacity:.75}
 .zone{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:8px;min-height:120px;max-width:calc(var(--per,99) * (var(--cs,104px) + 8px) + 8px)}.c{width:var(--cs,104px);cursor:pointer}.t{position:relative;width:var(--cs,104px);height:var(--cs,104px);border-radius:4px;background:var(--thumb)}.t img{display:block;width:100%;height:100%;padding:2px;object-fit:contain}
 .n{margin-top:4px;font-size:var(--nfs,12px);text-align:center;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .b{position:absolute;right:3px;bottom:3px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.7);font-weight:700;line-height:1.25;white-space:nowrap}
@@ -4043,7 +4068,7 @@ function shareViewer() {
   };
   let h = '<div class="hd"><h1>' + esc(D.title) + '</h1><button id="sb" aria-label="設定">☰</button></div>' + (D.genre ? '<p class="g">ジャンル:' + esc(D.genre) + "</p>" : "");
   h += '<div class="bar"><input id="q" type="search" placeholder="名前・タグで検索" autocomplete="off"><span id="cnt"></span></div>';
-  const rowsHtml = () => rowsNow().map(r => '<div class="tier" style="border-color:' + r.border + '"><div class="lab" style="background:' + r.color + ";color:" + r.ink + '"><b>' + esc(r.name) + "</b>" + (D.o && !D.o.c ? "" : "<small>" + r.ids.length + ' 枚</small>') + '</div><div class="zone">' + r.ids.map(card).join("") + "</div></div>").join("");
+  const rowsHtml = () => rowsNow().map(r => '<div class="tier" style="border-color:' + r.border + '"><div class="lab' + (r.bg ? " hasbg" + (r.lcrop ? " crop" : "") : "") + '" style="background-color:' + r.color + ";color:" + r.ink + (r.bg ? ";background-image:url('" + r.bg + "')" : "") + '">' + (r.lname === false ? "" : "<b>" + esc(r.name) + "</b>") + ((D.o && !D.o.c) || r.lcount === false ? "" : "<small>" + r.ids.length + ' 枚</small>') + '</div><div class="zone">' + r.ids.map(card).join("") + "</div></div>").join("");
   if (TABS) h += '<div class="tabs">' + TABS.map((t, i) => '<button class="tb' + (i === ti ? " on" : "") + '" data-ti="' + i + '">' + esc(t.name) + "</button>").join("") + "</div>";
   h += '<div id="rows">' + rowsHtml() + "</div>";
   h += '<dialog id="m"></dialog><dialog id="sp"></dialog>';
@@ -4120,7 +4145,7 @@ async function shrinkSrc(src, max) {   // 共有用に画像を小さくする
 async function buildShare(o, progress) {
   const lumOf = c => { const n = parseInt(String(c).slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
   const th = { ...pngTheme({ bg: o.theme, bgColor: o.bgColor }), line: (o.theme === "light" || (o.theme === "custom" && lumOf(o.bgColor) > 0.6)) ? "#d6dae3" : "#343a47" }, g = GENRES[state.genre.type];
-  const mkRows = tiers => { const rs = tiers.map(t => ({ name: t.name, color: t.color, border: t.border || t.color, ids: t.items.filter(id => state.cards[id]) })); if (o.pool && state.pool.length) rs.push({ name: "未配置", color: th.poolLabel, border: th.poolLabel, ids: state.pool.filter(id => state.cards[id]) }); return rs; };
+  const mkRows = tiers => { const rs = tiers.map(t => ({ bg: t.bg, lname: t.lname, lcount: t.lcount, lcrop: t.lcrop, name: t.name, color: t.color, border: t.border || t.color, ids: t.items.filter(id => state.cards[id]) })); if (o.pool && state.pool.length) rs.push({ name: "未配置", color: th.poolLabel, border: th.poolLabel, ids: state.pool.filter(id => state.cards[id]) }); return rs; };
   const tabsAll = !!o.tabsAll && state.tabsOn && state.tabs.length > 1, tabRows = tabsAll ? state.tabs.map(tb => mkRows(tb.tiers)) : null;
   const rows = tabRows ? tabRows[state.tabIdx] : mkRows(state.tiers);
   const all = [...new Set((tabRows ? tabRows.flat() : rows).flatMap(r => r.ids))], cards = {};
@@ -4133,7 +4158,7 @@ async function buildShare(o, progress) {
       ...(o.memo && c.memo ? { m: c.memo } : {}), ...(o.links && c.links && c.links.length ? { l: c.links.map(x => ({ n: x.n, u: normUrl(x.u) })).filter(x => x.u) } : {}), ...(o.badge && bv !== null ? { b: bv, bs: rateStyle(bv) } : {}) };
     if (++n % 10 === 0) { progress(n, all.length); await new Promise(r => setTimeout(r)); }
   }
-  const data = { title: state.title, genre: genreLabel(), theme: th, rows: rows.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), ids: r.ids })), ...(tabRows ? { tabs: tabRows.map((rs, i) => ({ name: state.tabs[i].name, rows: rs.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), ids: r.ids })) })), ti: state.tabIdx } : {}), cards, id: Math.random().toString(36).slice(2, 10),
+  const data = { title: state.title, genre: genreLabel(), theme: th, rows: rows.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), bg: r.bg, lname: r.lname, lcount: r.lcount, lcrop: r.lcrop, ids: r.ids })), ...(tabRows ? { tabs: tabRows.map((rs, i) => ({ name: state.tabs[i].name, rows: rs.map(r => ({ name: r.name, color: r.color, border: r.border, ink: ink(r.color), bg: r.bg, lname: r.lname, lcount: r.lcount, lcrop: r.lcrop, ids: r.ids })) })), ti: state.tabIdx } : {}), cards, id: Math.random().toString(36).slice(2, 10),
     v: { cs: state.cardSize, per: state.perRow || capacityNow() || 8, tfs: Math.round(parseFloat(getComputedStyle($("#title")).fontSize)) || 26, nfs: Math.round(parseFloat(getComputedStyle(document.querySelector(".card textarea") || document.body).fontSize)) || 12 },
     o: { n: !!o.names, ln: !!o.lbNames, c: !!o.count, t: !!o.tags } };
   const json = JSON.stringify(data).replace(/</g, "\\u003c"), S = "script";   // スクリプトの終了タグがデータの途中に出ないように
@@ -4508,9 +4533,9 @@ function applyDevice() { document.body.classList.toggle("mobile", device === "mo
   document.body.classList.toggle("nosb", !sbarOn); $("#sbarOn").checked = sbarOn;
   document.body.classList.toggle("fitcover", imgFit === "cover"); document.body.classList.toggle("fitlb", fitLb); document.body.classList.toggle("hidename", !showName); document.body.classList.toggle("hidelbname", !showLbName);
   $("#imgFit").value = imgFit; $("#fitLb").checked = fitLb; $("#fitLbRow").hidden = imgFit !== "cover"; $("#showName").checked = showName; $("#showLbName").checked = showLbName; $("#replName").checked = replName; $("#showCount").checked = showCount; $("#tableLock").checked = tableLock; $("#tagFilterOn").checked = tagFilterOn; $("#swipeOn").checked = swipeOn; $("#lbHitOnly").checked = lbHitOnly; $("#delConfirm").checked = delConfirm; $("#carryAdd").checked = carryAdd; $("#selAfter").value = selAfter; $("#saMove").checked = saMove; $("#saBulk").checked = saBulk; $("#saDrag").checked = saDrag; document.querySelectorAll(".selaft").forEach(el => { el.hidden = selAfter === "keep"; });
-  $("#lbCols").checked = lbCols; document.body.classList.toggle("lbcols", lbCols); $("#lblCrop").checked = lblCrop; document.body.classList.toggle("lblcrop", lblCrop); $("#posRank").value = rankPos; $("#posCnt").value = cntPos;
+  $("#lbCols").checked = lbCols; document.body.classList.toggle("lbcols", lbCols); $("#posRank").value = rankPos; $("#posCnt").value = cntPos;
   if (state.tabs) { $("#tabsOn").value = state.tabsOn ? "on" : "off"; $("#tabCount").value = state.tabs.length; document.body.classList.toggle("notabs", !state.tabsOn); }
-  $("#tabLock").checked = tabLock; $("#tabCount").disabled = tabLock; document.body.classList.toggle("tablock", tabLock); $("#enterNavOn").checked = enterNavOn; document.body.classList.toggle("tagfilter", tagFilterOn); $("#pw").disabled = tableLock; document.body.classList.toggle("hidecount", !showCount);
+  $("#tabLock").checked = tabLock; $("#searchAll").checked = searchAllTabs; $("#tabCount").disabled = tabLock; document.body.classList.toggle("tablock", tabLock); $("#enterNavOn").checked = enterNavOn; document.body.classList.toggle("tagfilter", tagFilterOn); $("#pw").disabled = tableLock; document.body.classList.toggle("hidecount", !showCount);
   document.body.classList.toggle("undoalt", undoSwap); $("#undoSwapPc").checked = $("#undoSwapMob").checked = undoSwap;
   document.documentElement.classList.toggle("light", uiTheme === "light"); $("#theme").value = uiTheme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", uiTheme === "light" ? "#f3f5f9" : "#171a21");
@@ -4546,7 +4571,7 @@ $("#device").addEventListener("change", e => {
 });
 function loadLocal() {
   topFix = lget("topfix", true); arrowSearch = lget("arrow", true); showHitPos = lget("hitpos", true);
-  holdCfg.sec = clampN(lget("hold", 0.4), 0.1, 2, 0.4); $("#holdSec").value = holdCfg.sec; viewHide = loadView(); hitTitle = lget("hittitle", true); rowsCfg = loadRows(); undoSwap = lget("undoswap", false); uiTheme = lget("theme", "dark"); sbarOn = lget("sbar", true); imgFit = lget("imgfit", "contain"); fitLb = lget("fitlb", false); showName = lget("shname", true); showLbName = lget("shlbname", true); replName = lget("replname", false); showCount = lget("showcount", true); tableLock = lget("tablelock", false); tagFilterOn = lget("tagfilter", true); swipeOn = lget("swipe", true); lbHitOnly = lget("lbhit", true); enterNavOn = lget("enternav", true); delConfirm = lget("delconfirm", true); carryAdd = lget("carryadd", true); selAfter = lget("selafter", "clear"); saMove = lget("samove", true); saBulk = lget("sabulk", false); saDrag = lget("sadrag", false); linkShow = lget("linkshow", false); lbCols = lget("lbcols", true); tabLock = lget("tablock", false); lblCrop = lget("lblcrop", true); rankPos = lget("rankpos", "c"); cntPos = lget("cntpos", "c");
+  holdCfg.sec = clampN(lget("hold", 0.4), 0.1, 2, 0.4); $("#holdSec").value = holdCfg.sec; viewHide = loadView(); hitTitle = lget("hittitle", true); rowsCfg = loadRows(); undoSwap = lget("undoswap", false); uiTheme = lget("theme", "dark"); sbarOn = lget("sbar", true); imgFit = lget("imgfit", "contain"); fitLb = lget("fitlb", false); showName = lget("shname", true); showLbName = lget("shlbname", true); replName = lget("replname", false); showCount = lget("showcount", true); tableLock = lget("tablelock", false); tagFilterOn = lget("tagfilter", true); swipeOn = lget("swipe", true); lbHitOnly = lget("lbhit", true); enterNavOn = lget("enternav", true); delConfirm = lget("delconfirm", true); carryAdd = lget("carryadd", true); selAfter = lget("selafter", "clear"); saMove = lget("samove", true); saBulk = lget("sabulk", false); saDrag = lget("sadrag", false); linkShow = lget("linkshow", false); lbCols = lget("lbcols", true); tabLock = lget("tablock", false); rankPos = lget("rankpos", "c"); searchAllTabs = lget("searchalltabs", true); cntPos = lget("cntpos", "c");
 }
 $("#size").addEventListener("change", () => {   // カードの大きさ → 1行の枚数・表全体の幅
   if (isMobile()) state.perRow = Math.min(60, capacityNow());
@@ -4575,27 +4600,32 @@ var showHitPos = lget("hitpos", true);
 const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 $("#arrowSearch").addEventListener("change", e => { arrowSearch = e.target.checked; lset("arrow", arrowSearch); });
 function updateHitPos() {   // 「◯件/◯件中」といま見ている一致画像の印
-  const hits = [...document.querySelectorAll(".card.hit")];
+  const all = searchAll(), hits = all ? hitIds() : [...document.querySelectorAll(".card.hit")];
   document.querySelectorAll(".card.cur").forEach(e => e.classList.remove("cur"));
   if (hitIdx >= hits.length) hitIdx = hits.length - 1;
-  if (hitIdx >= 0) hits[hitIdx].classList.add("cur");
+  if (hitIdx >= 0) { const el = all ? document.querySelector(`.card[data-id="${hits[hitIdx]}"]`) : hits[hitIdx]; if (el) el.classList.add("cur"); }
   const el = $("#hitpos"); if (!el) return;
   el.hidden = !(hits.length && !viewHide.hitpos);
   el.textContent = `${hitIdx < 0 ? "-" : hitIdx + 1}件/${hits.length}件中`;
   $("#hitPrev").disabled = $("#hitNext").disabled = !hits.length;
 }
-function gotoHit(d) {   // 前・次の一致画像へ。固定した上部に隠れない位置までスクロール
-  const hits = [...document.querySelectorAll(".card.hit")]; if (!hits.length) return;
+function gotoHit(d) {   // 前・次の一致画像へ(全タブで検索するときは、別のタブの画像へも移る)
+  const all = searchAll(), hits = all ? hitIds() : [...document.querySelectorAll(".card.hit")]; if (!hits.length) return;
   hitIdx = hitIdx < 0 ? (d > 0 ? 0 : hits.length - 1) : (hitIdx + d + hits.length) % hits.length;
-  updateHitPos();
+  let el;
+  if (all) {
+    const id = hits[hitIdx]; el = document.querySelector(`.card[data-id="${id}"]`);
+    if (!el) { const ti = state.tabs.findIndex(tb => tb.tiers.some(t => t.items.includes(id))); if (ti >= 0) { state.tabIdx = ti; selected.clear(); touch(); render(); say(`タブ「${state.tabs[ti].name}」を表示しました`); } el = document.querySelector(`.card[data-id="${id}"]`); }
+  } else el = hits[hitIdx];
+  updateHitPos(); if (!el) return;
   const tb = $("#topbar"), h = getComputedStyle(tb).position === "sticky" ? tb.getBoundingClientRect().bottom : 0;
-  const r = hits[hitIdx].getBoundingClientRect(), sb = $("#selbar").hidden ? 0 : $("#selbar").offsetHeight;
+  const r = el.getBoundingClientRect(), sb = $("#selbar").hidden ? 0 : $("#selbar").offsetHeight;
   scrollTo({ top: scrollY + r.top - h - Math.max(8, (innerHeight - h - sb - r.height) / 2), behavior: "smooth" });
 }
 $("#hitPrev").onclick = () => gotoHit(-1);
 $("#hitNext").onclick = () => gotoHit(1);
-$("#goTop").onclick = () => { if (arrowSearch && document.querySelector(".card.hit")) gotoHit(-1); else scrollTo({ top: 0, behavior: "smooth" }); };
-$("#goBot").onclick = () => { if (arrowSearch && document.querySelector(".card.hit")) gotoHit(1); else scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); };
+$("#goTop").onclick = () => { if (arrowSearch && hasHit()) gotoHit(-1); else scrollTo({ top: 0, behavior: "smooth" }); };
+$("#goBot").onclick = () => { if (arrowSearch && hasHit()) gotoHit(1); else scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); };
 new MutationObserver(() => {   // スマホ:設定の✕はウィンドウの右上の外側に置く
   const m = $("#menuSet"), x = $("#setClose"), on = isMobile() && !m.hidden;
   x.hidden = !on;
@@ -4823,7 +4853,7 @@ function helpData() {   // 端末(PC・スマホ)に合わせた説明
     ["絞り込み ▾", "タグや評価点数などの条件で画像を絞り込みます。一致した画像は黄色い枠で目立ちそれ以外は薄く表示されます。絞り込み中はボタンが緑になります。" + "「除くタグ」で指定したタグが付いた画像を除けます。「他の画像を一時的に非表示」をONにすると一致しない画像が消えます。" + jump("絞り込み")],
     ["集計", "ランクごとの枚数・評価点数・タグの内訳を一覧で見ます" + hide2("u_stat")],
     ["重複している名前を探す", "同じ名前や似ている名前の画像をグループにして探します。探し方は「完全に同じ名前」から「少し似ている名前」まで選べます。チェックを入れた画像をまとめて削除できます"],
-    ["ティアの操作", "ランクを並べて操作する画面です。「ティア追加」と「ランクの数」でランクを増減できます。各ランクの「☰」を押しながらスライドして並び順を変えたり「色を変える」「↑」「↓」「✕」で色の変更・移動・削除ができます。ランク名はその場で書き換えられます。「一括操作」ではランクを選んでまとめて移動・削除できます"],
+    ["ティアの操作", "ランクを並べて操作する画面です。タブ機能がONのときは、タブごとにランクが並び、「タブを追加」「タブの数」でタブを増減できます。各タブの「☰」でタブの順番を、「＋」「－」でそのタブのランクの表示を切り替えます。ランクの「↑」「↓」はタブの端で隣のタブへ移り「←」「→」でも前・次のタブへ移せます。ランクは「☰」のドラッグで別のタブへも移せます。「一括操作」では「操作するランク」(選んだランク・すべてのランク・タブごとのランク)を決め「移動する」では「移動するタブ」と「移動先」を選びます。「ティア追加」と「ランクの数」でランクを増減できます。各ランクの「☰」を押しながらスライドして並び順を変えたり「色を変える」「↑」「↓」「✕」で色の変更・移動・削除ができます。ランク名はその場で書き換えられます。「一括操作」ではランクを選んでまとめて移動・削除できます"],
     ["検索", "画像の名前で検索します。「検索」を押すと一致した画像が黄色い枠で目立ち「◯件一致」と出ます。" + "Enterを押すと1回目は結果を出し2回目から対象の画像へ移動します(Shift+Enterで前の画像へ)。" + jump("検索")],
     ["検索解除", "検索と絞り込みをまとめて解除します"],
     ["一致画像選択", "検索や絞り込みで一致した画像を選択モードでまとめて選びます"],
@@ -5147,12 +5177,12 @@ function docData(kind) {
       ["ティア表とは", "好きな画像をS・A・Bなどのランク(ティア)に分けて並べる表です。順位づけや好みの整理に使えます"],
       ["画像を入れる", "「画像追加」から画像を選ぶと「未配置」に入ります。未配置の画像をランクへドラッグして入れます" + (mob ? "。スマホは画像を長押ししてからドラッグします(長押しの時間は設定の「画像選択の時間」で変えられます)" : "")],
       ["画像を動かす", "画像をドラッグすると別のランクへ移せます。同じランクの中では並び順を変えられます。未配置に戻すこともできます"],
-      ["ランクを整える", "ランク名は文字をそのまま書き換えられます。色のボタンで色を変えられます。「ティア追加」でランクを増やせます。ランクの操作ボタンで上下の移動と削除ができます。ランク名の左上の「－」「＋」でランクを折りたためます。ランク名の右上の「←」「→」でランクを前・次のタブへ移せます(最後のタブで「→」を押すと新しいタブを作ります)(折りたたんだランクの画像は検索・選択・画像詳細に出ません)。PCでは、ランクの色の窓の「画像挿入」で、ランク名の背景に画像を入れられます"],
+      ["ランクを整える", "ランク名は文字をそのまま書き換えられます。色のボタンで色を変えられます。「ティア追加」でランクを増やせます。ランクの操作ボタンで上下の移動と削除ができます。ランク名の左上の「－」「＋」でランクを折りたためます。ランク名の右上の「←」「→」でランクを前・次のタブへ移せます(最後のタブで「→」を押すと新しいタブを作ります)(折りたたんだランクの画像は検索・選択・画像詳細に出ません)。ランクの色の窓の「ランク名表示」「枚数表示」で、そのランクの文字を隠せます。PCでは、「画像挿入」でランク名の背景に画像を入れられます。画像を入れたランクでは「挿入画像のトリミング」で、切り抜いて表示する(ON)か、余白をつけて全体を表示する(OFF・初期値)かを選べます。PNGと共有用HTMLにも反映されます(「ランク名の下に枚数を入れる」より、ランクごとの「枚数表示」が優先されます)"],
       ["画像詳細", (mob ? "画像をタップ" : "画像を右クリック") + "すると画像詳細が開きます。名前の変更・タグ・メモ・リンク・評価点数・ランクの移動ができます。タグを押すとそのタグで絞り込めます(設定で切り替えられます)" + (mob ? "。左右にスワイプすると前後の画像へ移れます(設定で切り替えられます)" : "")],
       ["選択モード", "「選択モード」では複数の画像を選んでまとめて移動・削除・編集できます。" + (mob ? "タップで選び横にスライドして範囲を選べます" : "クリックで選びドラッグで範囲を選べます(空いた場所からドラッグしても始まります)") + "。まとめて編集では名前・タグ・評価点数を一度に変えられます"],
       ["探す・絞り込む", "「名前で検索」で名前から探せます。「絞り込み」ではタグや評価点数で絞り込めます。一致した画像は黄色い枠で目立ちます"],
       ["並べ替え・集計", "「並べ替え」で名前や評価点数の順に画像を並べ替えられます。「集計」ではランクごとの枚数や点数を見られます"],
-      ["ランク付けを助ける機能", "「総当りでランク付け」は画像を2枚ずつ比べて順位を決めます。「クイック分類」は画像を1枚ずつ大きく表示してランクを選びます。「点数で分類」は点数の範囲・順位の割合・点数順のどれかで画像をランクへまとめて振り分けます"],
+      ["ランク付けを助ける機能", "「総当りでランク付け」は画像を2枚ずつ比べて順位を決めます。「クイック分類」は画像を1枚ずつ大きく表示してランクを選びます(タブがあるときは、対象に「現在のタブのみ」か「全タブ」を選べます)。「点数で分類」は点数の範囲・順位の割合・点数順のどれかで画像をランクへまとめて振り分けます(タブがあるときは「現在のタブのみ」か「全タブ」を選べます)"],
       ["保存", "表は自動保存されます(ブラウザの中の保存領域)。ファイルとして残すときは「保存・書き出し」を使います。PNG画像や共有用のHTMLにも書き出せます。「現在の表の状況」には保存容量の割合も出ます。操作を間違えたときは「元に戻す」で取り消せます。表のファイルは保存した端末(PCかスマホ)を記録します。別の端末で読み込むと表の形の設定は初期の状態になります(画像・名前・タグ・点数はそのままです)"]]],
     settings: ["設定の説明", [
       ["設定の開き方", "「☰」を押すと設定が開きます。設定は「表の形」「画像と保存」「表示関連」「ジャンルと評価」の4つに分かれています。各見出しの右の「－」「＋」で開閉できます"],
@@ -5182,6 +5212,8 @@ function docData(kind) {
       ["リンクの設定・一覧", "画像詳細の「リンクを追加」で画像にリンクを付けられます。「リンクの設定・一覧」では「リンク項目の表示」の切り替えと現在の表で使われているリンクの一覧と編集ができます"],
       ["タブ機能", "表の形の「タブ機能」をONにすると「現在の表の状況」の下の段にタブの一覧が出て複数のランク一覧(タブ)を切り替えられます。「タブの数」でタブを増減でき「タブの数を固定する」をONにするとタブの追加・削除と数の変更ができなくなります。タブの一覧の「＋」で新しいタブ(ランクなし)を作り「←」「→」で選んでいるタブの順番を入れ替え「✕」で選んでいるタブを削除します(画像は未配置に移ります)。未配置の画像はすべてのタブで共通です。OFFにするときはほかのタブをどうするかを選びます。「PNGで保存」ではタブを連結・いまのタブだけ・タブごとの別ファイルから選べ「集計」では現在のタブのみか全タブかを選べます"],
       ["画像詳細で情報部分の列を増やす", "ONにすると画像詳細の右側(タグ・メモ・点数など)が長いときに2列以上に並びます。OFFにすると1列のまま縦に伸びます"],
+      ["全タブで検索・絞り込みをする", "タブ機能がONのときに出ます(初期値はON)。ONのときは、検索と絞り込みの一致の数と「前の画像」「次の画像」の移動が、全タブの画像が対象になり、別のタブの画像へ移るときは、そのタブが表示されます。OFFのときは、いま表示しているタブと未配置だけが対象です"],
+      ["総当りの対象のタブ", "総当りでランク付けの設定画面に「対象のタブ」が出ます(タブが2つ以上あるとき)。「全タブ」を選ぶと、全タブの画像を比べて、結果を各タブのランクへ上から順に振り分けます。タブごとのランクの数も、その場で決められます。反映すると、ランクの名前と色は、タブごとに上から引き継がれ、足りない分は新しく作られます"],
       ["画像を削除するときに確認を出す", "OFFにすると画像を削除するときの確認が出なくなります(画像詳細の「削除」・未分類をすべて削除・選択モードの削除など)"],
       ["重複した画像を削除するときの情報", "重複した画像を削除すると削除した画像のタグ・メモ・点数が残した画像に引き継がれます。残した画像にすでに情報があるときは点数は残した画像のものを使いタグとメモは追加します。「残す画像に情報があってもタグ・メモを追加する」をOFFにすると残した画像に情報があるときは何も足しません"],
       ["検索・絞り込みの設定", "「画像詳細の「前へ」「次へ」を検索・絞り込みの対象だけにする」がONのときは検索や絞り込みで一致した画像の間だけを前後に移ります。「Enterで検索対象の次の画像へ移動する」がONのときは検索と絞り込みの入力欄でEnterを押すと1回目は結果を出し2回目から次の画像へ移ります(Shift+Enterで前の画像へ)"],
@@ -5201,8 +5233,7 @@ function docData(kind) {
       ["⬆︎・⬇︎を検索対象のスクロールに使用", "ONにすると、検索や絞り込みの最中に「⬆︎」「⬇︎」で、一致した前後の画像へ移動できます"],
       ["画像詳細の「前へ」「次へ」を検索・絞り込みの対象だけにする", "ONのとき、検索や絞り込みで一致した画像を開くと、前後には一致した画像だけが並びます(初期値はON)"],
       ["Enterで検索対象の次の画像へ移動する", "ONのとき、検索と絞り込みの入力欄で、Enterを押すと、1回目は結果を出し、2回目から次の画像へ移ります。Shift+Enterで前の画像へ移ります(初期値はON)"],
-      ["画像詳細のタグを押して絞り込む", "ONのとき、画像詳細のタグを押すと、そのタグで絞り込みます(初期値はON)"],
-      ["ランクに挿入した画像をトリミングする(PC)", "ランクの色の窓の「画像挿入」で入れた画像の見せ方を決めます。ONのときは、ランク名の枠の幅と高さに合わせて、画像を切り抜いて表示します(初期値はON)。OFFのときは、画像全体が枠に収まるように縮めて、余白をつけて表示します"]]],
+      ["画像詳細のタグを押して絞り込む", "ONのとき、画像詳細のタグを押すと、そのタグで絞り込みます(初期値はON)"],]],
     link: ["リンクの設定・一覧の説明", [
       ["リンクとは", "画像に、参考のページなどのリンクを付けられます。画像詳細の「リンクを追加」から追加します。初めは、リンク項目は非表示です。設定の「リンクの設定・一覧」で「リンク項目の表示」をONにすると、使えます"],
       ["リンクの1段", "1つのリンクは、「🔗」「☰」「リンク名」「🌐」「✕」の1段です。1つの画像に、20個まで付けられます"],
@@ -5258,17 +5289,22 @@ new ResizeObserver(() => {   // 設定の列を開閉して高さが変わった
   if (isMobile() && !m.hidden) requestAnimationFrame(() => { x.style.top = (m.getBoundingClientRect().top - 42) + "px"; });
 }).observe($("#menuSet"));
 /* ---------- 点数で分類 ---------- */
-const scdlg = $("#scdlg"), scOpt = { key: "total", target: "pool", mode: "range", range: [], pct: [] };
+const scdlg = $("#scdlg"), scOpt = { key: "total", target: "pool", mode: "range", range: [], pct: [], scope: "cur" };
+const scTabs = () => (scOpt.scope === "all" && state.tabsOn) ? state.tabs : [state.tabs[state.tabIdx]];   // 対象のタブ
+const scTiers = () => scTabs().flatMap(tb => tb.tiers);
+const scAllIds = () => [...scTabs().flatMap(tb => tb.tiers.flatMap(t => t.items)), ...state.pool].filter(id => state.cards[id]);
+const scLabel = t => { if (scTabs().length < 2) return t.name; const tb = scTabs().find(x => x.tiers.includes(t)); return (tb ? tb.name + " / " : "") + t.name; };
+function removeFromAllTabs(id) { state.tabs.forEach(tb => tb.tiers.forEach(t => { const i = t.items.indexOf(id); if (i >= 0) t.items.splice(i, 1); })); const j = state.pool.indexOf(id); if (j >= 0) state.pool.splice(j, 1); }
 const scVal = (c, key) => key === "total" ? totalOf(c) : scoreOf(c, key);
-function scTargets() { const ids = scOpt.target === "pool" ? state.pool.filter(id => state.cards[id]) : Object.keys(state.cards); return ids.map(id => [id, scVal(state.cards[id], scOpt.key)]).filter(x => x[1] !== null); }
+function scTargets() { const ids = scOpt.target === "pool" ? state.pool.filter(id => state.cards[id]) : scAllIds(); return ids.map(id => [id, scVal(state.cards[id], scOpt.key)]).filter(x => x[1] !== null); }
 function scAutoDefaults() {   // 初めの値:点数の範囲と割合を、ランクの数で等分する
-  const n = Math.max(1, state.tiers.length), vals = scTargets().map(x => x[1]);
+  const n = Math.max(1, scTiers().length), vals = scTargets().map(x => x[1]);
   const mx = vals.length ? Math.max(...vals) : 100, mn = vals.length ? Math.min(...vals) : 0;
   scOpt.range = Array.from({ length: n - 1 }, (_, i) => Math.round(mx - (mx - mn) * (i + 1) / n));
   scOpt.pct = Array.from({ length: n - 1 }, () => Math.floor(100 / n));
 }
 function scPlan() {   // 各画像が入るランクを決める(下限・割合の境目の点数は、上のランクへ入る)
-  const n = state.tiers.length, out = scTargets().sort((a, b) => b[1] - a[1]).map(([id, v]) => ({ id, v, t: n - 1 }));
+  const n = scTiers().length, out = scTargets().sort((a, b) => b[1] - a[1]).map(([id, v]) => ({ id, v, t: n - 1 }));
   if (!n || !out.length) return out;
   if (scOpt.mode === "range") out.forEach(o => { for (let i = 0; i < n - 1; i++) if (o.v >= scOpt.range[i]) { o.t = i; break; } });
   else if (scOpt.mode === "pct") {
@@ -5281,25 +5317,27 @@ function scPlan() {   // 各画像が入るランクを決める(下限・割合
   return out;
 }
 function renderScDlg() {
-  const n = state.tiers.length, plan = scPlan(), cnt = Array(n).fill(0); plan.forEach(o => cnt[o.t]++);
+  const n = scTiers().length, plan = scPlan(), cnt = Array(n).fill(0); plan.forEach(o => cnt[o.t]++);
   const keys = [["total", "総合評価"], ...GENRES[state.genre.type].items];
-  const none = (scOpt.target === "pool" ? state.pool.length : Object.keys(state.cards).length) - plan.length;
+  const none = (scOpt.target === "pool" ? state.pool.length : scAllIds().length) - plan.length;
   const cell = i => scOpt.mode === "range" ? (i < n - 1 ? `<input class="sc-v" data-k="range" data-i="${i}" type="number" step="1" value="${scOpt.range[i] ?? ""}"> 点以上` : "それ以外")
     : scOpt.mode === "pct" ? (i < n - 1 ? `上位から <input class="sc-v" data-k="pct" data-i="${i}" type="number" min="0" max="100" step="1" value="${scOpt.pct[i] ?? 0}"> %` : "残り") : "—";
   scdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
     <div class="dlg-head"><span></span><h3 class="dlg-title">点数で分類</h3><span></span></div>
+    ${state.tabsOn && state.tabs.length > 1 ? `<label class="size">対象のタブ <select id="sc-scope"><option value="cur" ${scOpt.scope === "cur" ? "selected" : ""}>現在のタブのみ</option><option value="all" ${scOpt.scope === "all" ? "selected" : ""}>全タブ</option></select></label>` : ""}
     <label class="size">基準 <select id="sc-key">${keys.map(([k, l]) => `<option value="${k}" ${scOpt.key === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
     <div class="cmp-opt"><label><input type="radio" name="sctarget" value="pool" ${scOpt.target === "pool" ? "checked" : ""}> 未配置のみ</label><label><input type="radio" name="sctarget" value="all" ${scOpt.target === "all" ? "checked" : ""}> すべての画像</label></div>
     <label class="size">分け方 <select id="sc-mode"><option value="range" ${scOpt.mode === "range" ? "selected" : ""}>点数の範囲で分ける</option><option value="pct" ${scOpt.mode === "pct" ? "selected" : ""}>順位の割合で分ける</option><option value="even" ${scOpt.mode === "even" ? "selected" : ""}>点数順に均等に振り分ける</option></select></label>
-    <label class="size">ランクの数 <span><input id="sc-n" type="number" min="1" max="30" step="1" value="${n}"> 個</span></label>
-    <table class="sc-tb">${state.tiers.map((t, i) => `<tr><td><span class="sc-chip" style="background:${t.color}"></span>${esc(t.name)}</td><td>${cell(i)}</td><td>${cnt[i]} 枚</td></tr>`).join("")}</table>
+    ${scOpt.scope === "all" && state.tabsOn ? "" : `<label class="size">ランクの数 <span><input id="sc-n" type="number" min="1" max="30" step="1" value="${n}"> 個</span></label>`}
+    <table class="sc-tb">${scTiers().map((t, i) => `<tr><td><span class="sc-chip" style="background:${t.color}"></span>${esc(scLabel(t))}</td><td>${cell(i)}</td><td>${cnt[i]} 枚</td></tr>`).join("")}</table>
     <p class="cmp-hint" style="text-align:left">点数が入力されていない画像(${none}枚)は動かしません</p>
     <div class="cmp-foot" style="justify-content:flex-end"><button class="primary" id="sc-go">実行</button><button id="sc-close">閉じる</button></div>`;
 }
-$("#scClassBtn").onclick = () => { scAutoDefaults(); renderScDlg(); scdlg.showModal(); scdlg.scrollTop = 0; document.activeElement?.blur?.(); };
+$("#scClassBtn").onclick = () => { if (!state.tabsOn) scOpt.scope = "cur"; scAutoDefaults(); renderScDlg(); scdlg.showModal(); scdlg.scrollTop = 0; document.activeElement?.blur?.(); };
 scdlg.addEventListener("change", e => {
   const el = e.target;
-  if (el.id === "sc-key") { scOpt.key = el.value; scAutoDefaults(); }
+  if (el.id === "sc-scope") { scOpt.scope = el.value; scAutoDefaults(); }
+  else if (el.id === "sc-key") { scOpt.key = el.value; scAutoDefaults(); }
   else if (el.name === "sctarget") { scOpt.target = el.value; scAutoDefaults(); }
   else if (el.id === "sc-mode") scOpt.mode = el.value;
   else if (el.id === "sc-n") { const v = Math.round(+el.value); if (isFinite(v) && v >= 1) setTierCount(v); scAutoDefaults(); }
@@ -5311,8 +5349,8 @@ scdlg.addEventListener("click", e => {
   if (e.target.closest(".vd-x") || e.target.id === "sc-close") { scdlg.close(); return; }
   if (e.target.id !== "sc-go") return;
   const plan = scPlan(); if (!plan.length) { say("点数が入力されている画像がありません"); return; }
-  plan.forEach(o => removeFromAll(o.id));
-  plan.forEach(o => state.tiers[o.t].items.push(o.id));   // 点数の高い順に入る
+  plan.forEach(o => removeFromAllTabs(o.id));
+  plan.forEach(o => scTiers()[o.t].items.push(o.id));   // 点数の高い順に入る
   touch(); render(); say(`点数で${plan.length}枚をランクに分類しました`); renderScDlg();
 });
 var tableLock = lget("tablelock", false);
@@ -5479,93 +5517,164 @@ lb.addEventListener("click", e => {   // 画像詳細の「削除」
   lbI = Math.min(keep, lbIds.length - 1); renderLb();
 });
 const tierdlg = $("#tierdlg");
-const toSel = new Set();
+const toSel = new Set(), toColl = new Set();   // 一括操作で選んだランク / ウィンドウの中で折りたたんだタブ
+const toTabs = () => state.tabsOn ? state.tabs : [state.tabs[state.tabIdx]];
+function toFind(id) { for (const tb of state.tabs) { const i = tb.tiers.findIndex(t => t.id === id); if (i >= 0) return { tb, i, t: tb.tiers[i] }; } return null; }
+function toFillDest() {   // 移動先の選択肢(移動するタブのランク)
+  const sel = $("#to-dest"); if (!sel) return;
+  const tbId = state.tabsOn ? $("#to-dt").value : state.tabs[state.tabIdx].id, tb = state.tabs.find(t => t.id === tbId);
+  sel.innerHTML = tb ? `<option value="first">先頭へ</option><option value="last">末尾へ</option>${tb.tiers.map(t => `<option value="b${t.id}">「${esc(t.name)}」の前へ</option>`).join("")}` : "";
+}
+function toShowDest() {
+  const mv = $("#to-op").value === "move";
+  $("#to-dtw").hidden = !(state.tabsOn && mv);
+  $("#to-dw").hidden = !(mv && (!state.tabsOn || $("#to-dt").value));
+}
 function renderTierDlg() {
-  const n = state.tiers.length, keep = ["to-op", "to-dest"].map(id => [id, $("#" + id)?.value]);
+  const tabsMode = state.tabsOn, tabs = toTabs(), n = state.tiers.length;
+  const keep = ["to-tg", "to-op", "to-dt", "to-dest"].map(id => [id, $("#" + id)?.value]);
+  const all = tabs.flatMap(tb => tb.tiers.map(t => t.id)); [...toSel].forEach(id => { if (!all.includes(id)) toSel.delete(id); });
+  const row = (tb, t, i) => {
+    const ti = tabs.indexOf(tb), first = ti === 0 && i === 0, last = ti === tabs.length - 1 && i === tb.tiers.length - 1;
+    return `<div class="to-row" data-id="${t.id}"><span class="to-no">${i + 1}</span><span class="to-name"><span class="sc-chip" style="background:${t.color}"></span><input class="to-nm" data-id="${t.id}" value="${esc(t.name)}" maxlength="40" aria-label="ランク名"></span><span class="to-ops"><span class="to-grip" title="押しながらスライドで移動">☰</span><button class="colorbtn" data-to="color" data-id="${t.id}" style="background:${t.color}" title="色を変える" aria-label="色を変える"></button><button data-to="up" data-id="${t.id}" ${first ? "disabled" : ""}>↑</button><button data-to="down" data-id="${t.id}" ${last ? "disabled" : ""}>↓</button>${tabsMode ? `<button data-to="tprev" data-id="${t.id}" title="前のタブへ" ${ti === 0 ? "disabled" : ""}>←</button><button data-to="tnext" data-id="${t.id}" title="次のタブへ" ${ti === tabs.length - 1 && tabLock ? "disabled" : ""}>→</button>` : ""}<button data-to="del" data-id="${t.id}">✕</button></span></div>`;
+  };
+  const list = tabs.map(tb => `<div class="to-tab" data-tab="${tb.id}">${tabsMode ? `<div class="to-tabh" data-tab="${tb.id}"><span class="to-tgrip" title="押しながらスライドで移動">☰</span><button data-to="tfold" data-tab="${tb.id}" aria-label="ランクの表示を切り替える">${toColl.has(tb.id) ? "＋" : "－"}</button><span class="to-tn">${esc(tb.name)}${tb === state.tabs[state.tabIdx] ? "(表示中)" : ""}</span><span class="to-cnt">ランク${tb.tiers.length}個</span></div>` : ""}${tabsMode && toColl.has(tb.id) ? "" : tb.tiers.map((t, i) => row(tb, t, i)).join("")}</div>`).join("");
+  const chips = tabs.map(tb => `<div class="to-cgrp" data-tab="${tb.id}">${tabsMode ? `<span class="to-ctab">${esc(tb.name)}</span>` : ""}${tb.tiers.map(t => `<span class="to-chip" data-id="${t.id}"><input type="checkbox" class="to-sel" data-id="${t.id}" ${toSel.has(t.id) ? "checked" : ""} aria-label="選ぶ"><span class="sc-chip" style="background:${t.color}"></span>${esc(t.name)}</span>`).join("")}</div>`).join("");
+  const tgOpts = `<option value="">${toSel.size ? "選択状態のランク" : "---(未選択)"}</option><option value="all">すべてのランク</option>${tabsMode ? tabs.map(tb => `<option value="t${tb.id}">${esc(tb.name)}のランク</option>`).join("") : ""}`;
   tierdlg.innerHTML = `<button class="vd-x" data-vx aria-label="閉じる">✕</button>
     <div class="dlg-head"><span></span><h3 class="dlg-title">ティアの操作</h3><span></span></div>
     <div class="tg-row tg-line"><button data-to="add">ティア追加</button><label class="size">ランクの数 <span><input id="to-n" type="number" min="0" max="30" step="1" value="${n}"> 個</span></label></div>
-    <div class="tg-line">${state.tiers.map((t, i) => `<div class="to-row" data-id="${t.id}"><span class="to-no">${i + 1}</span><span class="to-name"><span class="sc-chip" style="background:${t.color}"></span><input class="to-nm" data-id="${t.id}" value="${esc(t.name)}" maxlength="40" aria-label="ランク名"></span><span class="to-ops"><span class="to-grip" title="押しながらスライドで移動">☰</span><button class="colorbtn" data-to="color" data-id="${t.id}" style="background:${t.color}" title="色を変える" aria-label="色を変える"></button><button data-to="up" data-id="${t.id}" ${i === 0 ? "disabled" : ""}>↑</button><button data-to="down" data-id="${t.id}" ${i === n - 1 ? "disabled" : ""}>↓</button><button data-to="del" data-id="${t.id}">✕</button></span></div>`).join("")}</div>
+    ${tabsMode ? `<div class="tg-row tg-line"><button data-to="tabadd" ${tabLock ? "disabled" : ""}>タブを追加</button><label class="size">タブの数 <span><input id="to-tc" type="number" min="1" max="20" step="1" value="${state.tabs.length}" ${tabLock ? "disabled" : ""}> 個</span></label></div>` : ""}
+    <div class="tg-line">${list}</div>
     <div class="tg-line">
       <div class="tg-h"><b>一括操作</b></div>
-      <div class="to-chips">${state.tiers.map(t => `<span class="to-chip" data-id="${t.id}"><input type="checkbox" class="to-sel" data-id="${t.id}" ${toSel.has(t.id) ? "checked" : ""} aria-label="選ぶ"><span class="sc-chip" style="background:${t.color}"></span>${esc(t.name)}</span>`).join("")}</div>
+      <div class="to-chips">${chips}</div>
       <div class="tg-bulk">
+        <div class="tg-bf"><span>操作するランク</span><select id="to-tg">${tgOpts}</select></div>
         <div class="tg-bf"><span>操作内容</span><select id="to-op"><option value="">---(未選択)</option><option value="move">移動する</option><option value="del">削除する</option></select></div>
-        <div class="tg-bf" id="to-dw" hidden><span>移動先</span><select id="to-dest"><option value="first">先頭へ</option><option value="last">末尾へ</option>${state.tiers.map(t => `<option value="b${t.id}">「${esc(t.name)}」の前へ</option>`).join("")}</select></div>
+        <div class="tg-bf" id="to-dtw" hidden><span>移動するタブ</span><select id="to-dt"><option value="">---</option>${tabs.map(tb => `<option value="${tb.id}">${esc(tb.name)}のランク</option>`).join("")}</select></div>
+        <div class="tg-bf" id="to-dw" hidden><span>移動先</span><select id="to-dest"></select></div>
         <button class="primary" data-to="bgo">実行</button>
       </div>
     </div>
     <div class="cmp-foot" style="justify-content:flex-end"><button id="to-close">閉じる</button></div>`;
   keep.forEach(([id, v]) => { const el = $("#" + id); if (el && v !== undefined && [...el.options].some(o => o.value === v)) el.value = v; });
-  if ($("#to-dw")) $("#to-dw").hidden = $("#to-op").value !== "move";
+  toFillDest(); const kd = keep[3][1]; if (kd !== undefined && [...$("#to-dest").options].some(o => o.value === kd)) $("#to-dest").value = kd;
+  toShowDest();
 }
 $("#tierOpBtn").onclick = () => { renderTierDlg(); tierdlg.showModal(); tierdlg.scrollTop = 0; document.activeElement?.blur?.(); };
+function toAfter(msg) { touch(); render(); if (msg) say(msg); renderTierDlg(); }
+function toStep(id, dir) {   // ↑↓(タブの端では、隣のタブへ)
+  const f = toFind(id); if (!f) return; const { tb, i, t } = f, tabs = toTabs(), ti = tabs.indexOf(tb);
+  if (dir < 0) {
+    if (i > 0) { [tb.tiers[i - 1], tb.tiers[i]] = [tb.tiers[i], tb.tiers[i - 1]]; toAfter(`ランク「${t.name}」を上へ移動しました`); }
+    else if (ti > 0) { tb.tiers.splice(i, 1); tabs[ti - 1].tiers.push(t); toAfter(`ランク「${t.name}」を、前のタブ「${tabs[ti - 1].name}」の一番下へ移動しました`); }
+  } else {
+    if (i < tb.tiers.length - 1) { [tb.tiers[i + 1], tb.tiers[i]] = [tb.tiers[i], tb.tiers[i + 1]]; toAfter(`ランク「${t.name}」を下へ移動しました`); }
+    else if (ti >= 0 && ti < tabs.length - 1) { tb.tiers.splice(i, 1); tabs[ti + 1].tiers.unshift(t); toAfter(`ランク「${t.name}」を、次のタブ「${tabs[ti + 1].name}」の一番上へ移動しました`); }
+  }
+}
+function toMoveTab(id, dir) {   // ←→(最後のタブの「→」は、新しいタブを作る)
+  const f = toFind(id); if (!f) return; const { tb, i, t } = f, ti = state.tabs.indexOf(tb), to = ti + dir;
+  if (to < 0) return;
+  if (to >= state.tabs.length) { if (tabLock) { say("タブの数が固定されています"); return; } if (state.tabs.length >= 20) { say("タブは20個までです"); return; } state.tabs.push({ id: uid(), name: "タブ" + (state.tabs.length + 1), tiers: [] }); }
+  tb.tiers.splice(i, 1); const dest = state.tabs[to]; if (dir < 0) dest.tiers.push(t); else dest.tiers.unshift(t);
+  toAfter(`ランク「${t.name}」を${dir < 0 ? "前" : "次"}のタブ「${dest.name}」へ移動しました`);
+}
+function toDelete(id) {
+  const f = toFind(id); if (!f) return; const { tb, i, t } = f;
+  if (t.items.length && !confirm(`ランク「${t.name}」を削除します。中の${t.items.length}枚の画像は未配置に移ります。よろしいですか?`)) return;
+  state.pool.push(...t.items); tb.tiers.splice(i, 1); toSel.delete(id); toAfter(`ランク「${t.name}」を削除しました`);
+}
 tierdlg.addEventListener("click", e => {
   if (e.target.closest(".vd-x") || e.target.id === "to-close") { tierdlg.close(); return; }
   const b = e.target.closest("[data-to]"); if (!b) return;
-  const a = b.dataset.to, i = state.tiers.findIndex(t => t.id === b.dataset.id);
-  if (a === "add") $("#addTier").click();
+  const a = b.dataset.to, id = b.dataset.id;
+  if (a === "add") { $("#addTier").click(); renderTierDlg(); }
+  else if (a === "tabadd") { addTab(); renderTierDlg(); }
+  else if (a === "tfold") { const k = b.dataset.tab; if (toColl.has(k)) toColl.delete(k); else toColl.add(k); renderTierDlg(); }
   else if (a === "color") {
-    const t = state.tiers[i], ctx = tierCtx(t), orig = ctx.set;
-    ctx.set = c => { orig(c); b.style.background = c; const chip = b.closest(".to-row").querySelector(".sc-chip"); if (chip) chip.style.background = c; };
-    openColorPop(b, ctx); return;
+    const f = toFind(id); if (!f) return; const t = f.t, ctx = tierCtx(t), orig = ctx.set;
+    ctx.set = c => { const r = orig(c); if (r === false) return false; b.style.background = t.color; const chip = b.closest(".to-row").querySelector(".sc-chip"); if (chip) chip.style.background = t.color; };
+    openColorPop(b, ctx);
   }
-  else if (a === "up" && i > 0) { [state.tiers[i - 1], state.tiers[i]] = [state.tiers[i], state.tiers[i - 1]]; touch(); render(); say(`ランク「${state.tiers[i - 1].name}」を上へ移動しました`); }
-  else if (a === "down" && i >= 0 && i < state.tiers.length - 1) { [state.tiers[i + 1], state.tiers[i]] = [state.tiers[i], state.tiers[i + 1]]; touch(); render(); say(`ランク「${state.tiers[i + 1].name}」を下へ移動しました`); }
+  else if (a === "up") toStep(id, -1);
+  else if (a === "down") toStep(id, 1);
+  else if (a === "tprev") toMoveTab(id, -1);
+  else if (a === "tnext") toMoveTab(id, 1);
+  else if (a === "del") toDelete(id);
   else if (a === "bgo") {   // 一括操作:選んだランクを、まとめて移動・削除する
-    const ids = state.tiers.map(t => t.id).filter(id => toSel.has(id)), op = $("#to-op").value;
-    if (!ids.length || !op) { say("選ぶランクと操作内容を選んでください"); return; }
+    const tabs = toTabs(), tg = $("#to-tg").value, op = $("#to-op").value;
+    const targets = tg === "all" ? tabs.flatMap(tb => tb.tiers) : tg.startsWith("t") ? (state.tabs.find(t => t.id === tg.slice(1))?.tiers.slice() || []) : tabs.flatMap(tb => tb.tiers).filter(t => toSel.has(t.id));
+    if (!targets.length || !op) { say("操作するランクと操作内容を選んでください"); return; }
+    const set = new Set(targets.map(t => t.id)), cnt = targets.reduce((n, t) => n + t.items.length, 0);
     if (op === "del") {
-      if (ids.length >= state.tiers.length) { say("すべてのランクは削除できません"); return; }
-      const cnt = state.tiers.filter(t => ids.includes(t.id)).reduce((n, t) => n + t.items.length, 0);
-      if (!confirm(`${ids.length}個のランクを削除します。` + (cnt ? `中の${cnt}枚の画像は未配置に移ります。` : "") + "よろしいですか?")) return;
-      state.tiers.filter(t => ids.includes(t.id)).forEach(t => state.pool.push(...t.items));
-      state.tiers = state.tiers.filter(t => !ids.includes(t.id)); ids.forEach(id => toSel.delete(id));
-      touch(); render(); say(`ランクを${ids.length}個削除しました`);
+      if (!confirm(`${targets.length}個のランクを削除します。` + (cnt ? `中の${cnt}枚の画像は未配置に移ります。` : "") + "よろしいですか?")) return;
+      targets.forEach(t => state.pool.push(...t.items)); state.tabs.forEach(tb => { tb.tiers = tb.tiers.filter(t => !set.has(t.id)); }); toSel.clear();
+      toAfter(`ランクを${targets.length}個削除しました`);
     } else {
-      const moving = state.tiers.filter(t => toSel.has(t.id)), rest = state.tiers.filter(t => !toSel.has(t.id)), dest = $("#to-dest").value;
-      let at = dest === "first" ? 0 : dest === "last" ? rest.length : rest.findIndex(t => t.id === dest.slice(1));
-      if (at < 0) { say("移動先に、選んだランクが含まれています"); return; }
-      rest.splice(at, 0, ...moving); state.tiers = rest;
-      touch(); render(); say(`ランクを${moving.length}個移動しました`);
+      const dtb = state.tabs.find(t => t.id === (state.tabsOn ? $("#to-dt").value : state.tabs[state.tabIdx].id)); if (!dtb) { say("移動するタブを選んでください"); return; }
+      const dest = $("#to-dest").value;
+      if (dest.startsWith("b") && set.has(dest.slice(1))) { say("移動先に、選んだランクが含まれています"); return; }
+      const moving = tabs.flatMap(tb => tb.tiers).filter(t => set.has(t.id));
+      state.tabs.forEach(tb => { tb.tiers = tb.tiers.filter(t => !set.has(t.id)); });
+      const at = dest === "first" ? 0 : dest === "last" ? dtb.tiers.length : dtb.tiers.findIndex(t => t.id === dest.slice(1));
+      dtb.tiers.splice(at < 0 ? dtb.tiers.length : at, 0, ...moving);
+      toAfter(`ランクを${moving.length}個、タブ「${dtb.name}」へ移動しました`);
     }
   }
-  else if (a === "del") { const el = [...document.querySelectorAll(".tier")].find(x => tierOf(x)?.id === b.dataset.id); el?.querySelector('[data-act="del"]')?.click(); }
-  else return;
-  renderTierDlg();
 });
 tierdlg.addEventListener("change", e => {
   const el = e.target;
-  if (el.classList.contains("to-sel")) { if (el.checked) toSel.add(el.dataset.id); else toSel.delete(el.dataset.id); return; }
-  if (el.id === "to-op") { $("#to-dw").hidden = el.value !== "move"; return; }
+  if (el.classList.contains("to-sel")) { if (el.checked) toSel.add(el.dataset.id); else toSel.delete(el.dataset.id); const o = $("#to-tg")?.options[0]; if (o) o.textContent = toSel.size ? "選択状態のランク" : "---(未選択)"; return; }
+  if (el.id === "to-op") { toShowDest(); return; }
+  if (el.id === "to-dt") { toFillDest(); toShowDest(); return; }
   if (el.classList.contains("to-nm")) {   // ランク名を変える
-    const t = state.tiers.find(x => x.id === el.dataset.id), v = el.value.trim().slice(0, 40);
-    if (t && v && v !== t.name) { const old = t.name; t.name = v; touch(); render(); say(`ランク名を変更しました(${old}➡︎${v})`); }
+    const f = toFind(el.dataset.id), v = el.value.trim().slice(0, 40);
+    if (f && v && v !== f.t.name) { const old = f.t.name; f.t.name = v; touch(); render(); say(`ランク名を変更しました(${old}➡︎${v})`); }
     renderTierDlg(); return;
   }
+  if (el.id === "to-n") { const v = Math.round(+el.value); if (isFinite(v) && v >= 0) setTierCount(v); renderTierDlg(); return; }
+  if (el.id === "to-tc") { setTabCount(Math.max(1, Math.min(20, Math.round(+el.value) || 1))); renderTierDlg(); }
 });
 tierdlg.addEventListener("keydown", e => { if (e.target.classList.contains("to-nm") && e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
-tierdlg.addEventListener("change", e => { if (e.target.id !== "to-n") return; const v = Math.round(+e.target.value); if (isFinite(v) && v >= 0) setTierCount(v); renderTierDlg(); });
 let todrag = null;
 const toClear = () => tierdlg.querySelectorAll(".to-ob,.to-oa,.to-cb,.to-ca").forEach(x => x.classList.remove("to-ob", "to-oa", "to-cb", "to-ca"));
 tierdlg.addEventListener("pointerdown", e => {
-  const g = e.target.closest(".to-grip, .to-chip"); if (!g || e.target.closest("input")) return;
-  e.preventDefault(); const row = g.closest(".to-row, .to-chip"); todrag = { id: row.dataset.id, target: null }; row.classList.add("to-drag"); g.setPointerCapture(e.pointerId);
+  const g = e.target.closest(".to-grip, .to-chip, .to-tgrip"); if (!g || e.target.closest("input")) return;
+  e.preventDefault();
+  if (g.classList.contains("to-tgrip")) { const h = g.closest(".to-tabh"); todrag = { kind: "tab", id: h.dataset.tab, target: null }; h.classList.add("to-drag"); }
+  else { const row = g.closest(".to-row, .to-chip"); todrag = { kind: "rank", id: row.dataset.id, target: null }; row.classList.add("to-drag"); }
+  g.setPointerCapture(e.pointerId);
 });
 tierdlg.addEventListener("pointermove", e => {
   if (!todrag) return;
   toClear(); todrag.target = null;
-  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest(".to-row, .to-chip");
-  if (over && over.dataset.id !== todrag.id) { const r = over.getBoundingClientRect(), before = over.classList.contains("to-chip") ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2; todrag.target = { id: over.dataset.id, before }; over.classList.add(over.classList.contains("to-chip") ? (before ? "to-cb" : "to-ca") : (before ? "to-ob" : "to-oa")); }
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  if (todrag.kind === "tab") {
+    const over = hit?.closest(".to-tabh");
+    if (over && over.dataset.tab !== todrag.id) { const r = over.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2; todrag.target = { tab: over.dataset.tab, before }; over.classList.add(before ? "to-ob" : "to-oa"); }
+  } else {
+    const over = hit?.closest(".to-row, .to-chip");
+    if (over && over.dataset.id !== todrag.id) { const chip = over.classList.contains("to-chip"), r = over.getBoundingClientRect(), before = chip ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2; todrag.target = { id: over.dataset.id, before }; over.classList.add(chip ? (before ? "to-cb" : "to-ca") : (before ? "to-ob" : "to-oa")); }
+    else if (!over) { const th = hit?.closest(".to-tabh"), cg = hit?.closest(".to-cgrp"); if (th) { todrag.target = { tab: th.dataset.tab, top: true }; th.classList.add("to-ob"); } else if (cg) { todrag.target = { tab: cg.dataset.tab, end: true }; cg.classList.add("to-oa"); } }
+  }
   const r = tierdlg.getBoundingClientRect();
   if (e.clientY < r.top + 40) tierdlg.scrollTop -= 12; else if (e.clientY > r.bottom - 40) tierdlg.scrollTop += 12;
 });
 tierdlg.addEventListener("pointerup", () => {
-  if (!todrag) return; const { id, target } = todrag; todrag = null; toClear();
-  if (target) {
-    const from = state.tiers.findIndex(t => t.id === id), [tt] = state.tiers.splice(from, 1);
-    let to = state.tiers.findIndex(t => t.id === target.id); if (!target.before) to++;
-    state.tiers.splice(to, 0, tt); touch(); render(); say(`ランク「${tt.name}」を移動しました`);
+  if (!todrag) return; const { kind, id, target } = todrag; todrag = null; toClear();
+  if (target && kind === "tab") {   // タブの順番
+    const cur = state.tabs[state.tabIdx], from = state.tabs.findIndex(t => t.id === id), [tb] = state.tabs.splice(from, 1);
+    let to = state.tabs.findIndex(t => t.id === target.tab); if (!target.before) to++;
+    state.tabs.splice(to, 0, tb); state.tabIdx = state.tabs.indexOf(cur); toAfter("タブの順番を変えました"); return;
+  }
+  if (target) {   // ランクの移動(別のタブへも)
+    const f = toFind(id); if (!f) { renderTierDlg(); return; }
+    f.tb.tiers.splice(f.i, 1);
+    if (target.id) { const g = toFind(target.id); if (g) { g.tb.tiers.splice(g.i + (target.before ? 0 : 1), 0, f.t); } else f.tb.tiers.splice(f.i, 0, f.t); }
+    else { const tb = state.tabs.find(t => t.id === target.tab); if (target.top) tb.tiers.unshift(f.t); else tb.tiers.push(f.t); }
+    toAfter(`ランク「${f.t.name}」を移動しました`); return;
   }
   renderTierDlg();
 });
@@ -5716,8 +5825,8 @@ $("#html-file").addEventListener("change", async e => {   // 共有用HTMLの、
       cards[id] = { src: c.s, name: String(c.n || "画像").slice(0, 100), ...(Array.isArray(c.t) && c.t.length ? { tags: c.t.map(x => String(x).slice(0, 30)).slice(0, 50) } : {}), ...(c.m ? { memo: String(c.m).slice(0, 1000) } : {}), scList: Array.isArray(c.sc) ? c.sc : [] };
     }
     if (!Object.keys(cards).length) throw new Error();
-    openAddDlg({ kind: "html", title: D.title, genreLabel: D.genre, tiers: rows.map(r => ({ name: String(r.name || ""), color: /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(r.border) && r.border.toLowerCase() !== String(r.color).toLowerCase() ? r.border : "", items: Array.isArray(r.ids) ? r.ids : [] })), pool: poolRow && Array.isArray(poolRow.ids) ? poolRow.ids : [], cards });
-    if (D.tabs && D.tabs.length > 1) addSrc.tabs = D.tabs.map(tb => ({ name: String(tb.name || "").slice(0, 20), tiers: tb.rows.filter((r, i, a) => !(i === a.length - 1 && r.name === "未配置")).map(r => ({ name: String(r.name || "").slice(0, 40), color: /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(r.border) && r.border.toLowerCase() !== String(r.color).toLowerCase() ? r.border : "" })) }));
+    openAddDlg({ kind: "html", title: D.title, genreLabel: D.genre, tiers: rows.map(r => ({ name: String(r.name || ""), color: /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(r.border) && r.border.toLowerCase() !== String(r.color).toLowerCase() ? r.border : "", ...rankBgIn(r), items: Array.isArray(r.ids) ? r.ids : [] })), pool: poolRow && Array.isArray(poolRow.ids) ? poolRow.ids : [], cards });
+    if (D.tabs && D.tabs.length > 1) addSrc.tabs = D.tabs.map(tb => ({ name: String(tb.name || "").slice(0, 20), tiers: tb.rows.filter((r, i, a) => !(i === a.length - 1 && r.name === "未配置")).map(r => ({ name: String(r.name || "").slice(0, 40), color: /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : "#888888", border: /^#[0-9a-f]{6}$/i.test(r.border) && r.border.toLowerCase() !== String(r.color).toLowerCase() ? r.border : "", ...rankBgIn(r) })) }));
   } catch (err) { say("このファイルは読み込めませんでした。「共有用のHTMLを書き出す」で書き出したHTMLを選んでください"); }
 });
 addmodedlg.addEventListener("change", e => {
@@ -5756,12 +5865,12 @@ addmodedlg.addEventListener("click", e => {
   let n = 0;
   if (replace) {
     state.title = String(s.title || "無題").slice(0, 60); state.cards = {}; state.pool = [];
-    state.tiers = s.tiers.length ? s.tiers.map(t => ({ id: uid(), name: t.name.slice(0, 40), color: t.color, border: t.border || "", items: [] })) : state.tiers.map(t => ({ ...t, items: [] }));
+    state.tiers = s.tiers.length ? s.tiers.map(t => ({ id: uid(), name: t.name.slice(0, 40), color: t.color, border: t.border || "", ...rankBgIn(t), items: [] })) : state.tiers.map(t => ({ ...t, items: [] }));
     $("#title").value = state.title;
-    if (s.tabs && s.tabs.length) { state.tabs = s.tabs.map(tb => ({ id: uid(), name: tb.name || "タブ", tiers: tb.tiers.map(t => ({ id: uid(), name: t.name, color: t.color, border: t.border || "", items: [] })) })); state.tabIdx = 0; refs = state.tabs.flatMap(t => t.tiers); }   // 共有用HTMLのタブも復元
+    if (s.tabs && s.tabs.length) { state.tabs = s.tabs.map(tb => ({ id: uid(), name: tb.name || "タブ", tiers: tb.tiers.map(t => ({ id: uid(), name: t.name, color: t.color, border: t.border || "", ...rankBgIn(t), items: [] })) })); state.tabIdx = 0; refs = state.tabs.flatMap(t => t.tiers); }   // 共有用HTMLのタブも復元
     try { cmp = null; qc = null; updateCompareBtn(); } catch (err) {}
   } else if (o.dest === "newtab") {   // 新しいタブを作る(ランクは、読み込む表のものを使う)
-    newTab = { id: uid(), name: String(s.title || "").slice(0, 20) || ("タブ" + (state.tabs.length + 1)), tiers: s.tiers.length ? s.tiers.map(t => ({ id: uid(), name: (t.name || "ランク").slice(0, 40), color: t.color || "#888888", border: t.border || "", items: [] })) : [] };
+    newTab = { id: uid(), name: String(s.title || "").slice(0, 20) || ("タブ" + (state.tabs.length + 1)), tiers: s.tiers.length ? s.tiers.map(t => ({ id: uid(), name: (t.name || "ランク").slice(0, 40), color: t.color || "#888888", border: t.border || "", ...rankBgIn(t), items: [] })) : [] };
     state.tabs.push(newTab);
   } else if (o.dest === "rank") {   // ランクが足りないとき、ランクを追加するなら、先に作る
     const need = o.over === "add" ? s.tiers.reduce((mx, t, i) => (t.items.some(id => s.cards[id]) ? i + 1 : mx), 0) : 0;
@@ -6072,7 +6181,7 @@ var statScope = "cur";
 statdlg.addEventListener("change", e => { if (e.target.id === "st-scope") { statScope = e.target.value; $("#statBtn").onclick(); } });
 /* ---------- 細かな設定・タブ選択のリセット ---------- */
 {
-  const box = $("#detail-box"), ids = ["lbCols", "delConfirm", "carryAdd", "showName", "showLbName", "replName", "topFix", "undoSwapPc", "undoSwapMob", "showCount", "arrowSearch", "lbHitOnly", "enterNavOn", "tagFilterOn", "lblCrop"];
+  const box = $("#detail-box"), ids = ["lbCols", "delConfirm", "carryAdd", "showName", "showLbName", "replName", "topFix", "undoSwapPc", "undoSwapMob", "showCount", "arrowSearch", "lbHitOnly", "enterNavOn", "tagFilterOn"];
   ids.forEach(id => { const lab = document.getElementById(id)?.closest("label"); if (lab) box.appendChild(lab); });   // 設定から、このウィンドウへ移す
 }
 const detaildlg = $("#detaildlg");
@@ -6109,23 +6218,91 @@ resettabsdlg.addEventListener("click", e => {
   resettabsdlg.close(); touch(); render(); say(`${sel.length}個のタブの画像${n}枚を、未配置に戻しました。「元に戻す」で元に戻せます`);
 });
 /* ---------- ランクの背景画像・名前と枚数の位置 ---------- */
-var tierBgCache = {}, rankImgTarget = null, lblCrop = lget("lblcrop", true), rankPos = lget("rankpos", "c"), cntPos = lget("cntpos", "c");
-const rankBgIn = t => ({ ...(typeof t.bg === "string" && /^data:image\//.test(t.bg) ? { bg: t.bg } : {}), ...(t.lname === false ? { lname: false } : {}), ...(t.lcount === false ? { lcount: false } : {}) });
+var tierBgCache = {}, rankImgTarget = null, rankPos = lget("rankpos", "c"), cntPos = lget("cntpos", "c");
+const loadBgImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+const rankBgIn = t => ({ ...(typeof t.bg === "string" && /^data:image\//.test(t.bg) ? { bg: t.bg } : {}), ...(t.lname === false ? { lname: false } : {}), ...(t.lcount === false ? { lcount: false } : {}), ...(t.lcrop === true ? { lcrop: true } : {}) });
 const snapTier = t => { const { hasBg, ...r } = t; if (hasBg && tierBgCache[t.id]) r.bg = tierBgCache[t.id]; r.items = t.items.slice(); return r; };
-onChg("#lblCrop", t => { lblCrop = t.checked; lset("lblcrop", lblCrop); });
 $("#posRank").addEventListener("change", e => { rankPos = e.target.value; lset("rankpos", rankPos); render(); });
 $("#posCnt").addEventListener("change", e => { cntPos = e.target.value; lset("cntpos", cntPos); render(); });
 $("#rank-img-file").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; const t = rankImgTarget; if (!f || !t) return;
-  try { t.bg = await shrink(f); tierBgCache[t.id] = t.bg; touch(); paintTier(t); say(`ランク「${t.name}」に画像を入れました`); }
+  try { t.bg = await shrink(f); tierBgCache[t.id] = t.bg; touch(); paintTier(t); if (popCtx && popCtx.border === t) fillPop(); say(`ランク「${t.name}」に画像を入れました`); }
   catch (err) { say("画像を読み込めませんでした"); }
 });
-pop.addEventListener("change", e => {   // ランク名・枚数の表示(そのランクだけ)
+pop.addEventListener("change", e => {   // ランク名・枚数の表示・画像のトリミング(そのランクだけ)
   const cp = e.target.dataset && e.target.dataset.cp;
-  if ((cp !== "lname" && cp !== "lcount") || !popCtx || !popCtx.border) return;
-  const t = popCtx.border; if (e.target.checked) delete t[cp]; else t[cp] = false;
-  touch(); paintTier(t); say(`ランク「${t.name}」の${cp === "lname" ? "ランク名" : "枚数"}を${e.target.checked ? "表示" : "非表示"}にしました`);
+  if ((cp !== "lname" && cp !== "lcount" && cp !== "lcrop") || !popCtx || !popCtx.border) return;
+  const t = popCtx.border;
+  if (cp === "lcrop") { if (e.target.checked) t.lcrop = true; else delete t.lcrop; }
+  else if (e.target.checked) delete t[cp]; else t[cp] = false;
+  touch(); paintTier(t);
+  say(cp === "lcrop" ? `ランク「${t.name}」の挿入画像を${e.target.checked ? "トリミングして" : "余白をつけて全体を"}表示します` : `ランク「${t.name}」の${cp === "lname" ? "ランク名" : "枚数"}を${e.target.checked ? "表示" : "非表示"}にしました`);
 });
+/* ---------- 全タブで検索・絞り込み ---------- */
+var searchAllTabs = lget("searchalltabs", true);
+onChg("#searchAll", t => { searchAllTabs = t.checked; lset("searchalltabs", searchAllTabs); hitIdx = -1; applySearch(); });
+const searchAll = () => state.tabsOn && searchAllTabs && state.tabs.length > 1;
+function hitIds() {   // 一致した画像のID(全タブ・タブの順→未配置)。折りたたんだランクの画像は、対象外
+  const terms = norm(query).split(/\s+/).filter(Boolean), fa = filterActive();
+  if (!(terms.length > 0 || fa)) return [];
+  const ids = [...state.tabs.flatMap(tb => tb.tiers.filter(t => !t.collapsed).flatMap(t => t.items)), ...state.pool];
+  return ids.filter(id => { const c = state.cards[id]; return c && (terms.length === 0 || terms.every(t => norm(c.name + " " + (c.tags || []).join(" ")).includes(t))) && (!fa || filterOk(c)); });
+}
+const hasHit = () => searchAll() ? hitIds().length > 0 : !!document.querySelector(".card.hit");
+/* ---------- 総当り:全タブ ---------- */
+var cmpAllTabs = false;
+const cmpTabsOn = () => state.tabsOn && state.tabs.length > 1;
+function fitTabRows(v) {   // タブごとのランクの数の合計を、画像の数と上限に収める
+  const lim = Math.min(MAX_ROWS, v.ids.length); let sum = v.tabRows.reduce((a, b) => a + b, 0);
+  for (let k = v.tabRows.length - 1; k >= 0 && sum > lim; k--) { const d = Math.min(v.tabRows[k], sum - lim); v.tabRows[k] -= d; sum -= d; }
+  if (sum < 1) { v.tabRows[v.tabRows.length - 1] = 1; sum = 1; }
+  v.rows = sum;
+}
+function setupView() {
+  const v = setupViewBase();
+  if (!(cmpAllTabs && cmpTabsOn())) return v;
+  const ids = [...state.tabs.flatMap(tb => tb.tiers.flatMap(t => t.items)), ...state.pool].filter(id => state.cards[id]), n = ids.length;
+  const w = { ...v, ids, prior: [], useWin: false, win: 1, canIns: false, mode: v.mode === "ins" ? "full" : v.mode, allTabs: true, tabRows: state.tabs.map(tb => tb.tiers.length), rows: 1 };
+  w.R = Math.max(1, Math.min(n - 1, Math.ceil(Math.log2(Math.max(2, n))) + 3)); fitTabRows(w); return w;
+}
+function planRows() {
+  if (!view.allTabs) return planRowsBase();
+  const n = view.ids.length, fixed = view.fixed || [], list = [], rows = state.tabs.reduce((a, tb, k) => a + (view.tabRows[k] || 0), 0);
+  const { cnt, note } = planCounts(n, rows, fixed); let g = 0;
+  state.tabs.forEach((tb, k) => {
+    const mine = [];
+    for (let j = 0; j < (view.tabRows[k] || 0); j++, g++) {
+      const ex = tb.tiers[j], e = { ex, tab: k, tabName: tb.name, name: ex ? ex.name : nextTierName(mine), color: ex ? ex.color : nextTierColor(mine), count: cnt[g], fixed: fixed[g] != null };
+      mine.push(e); list.push(e);
+    }
+  });
+  list.note = note; return list;
+}
+function removedHtml() {
+  if (!view.allTabs) return removedHtmlBase();
+  const rem = state.tabs.flatMap((tb, k) => tb.tiers.slice(view.tabRows[k] || 0).map(t => tb.name + " / " + t.name));
+  return rem.length ? `<p class="cmp-hint" style="text-align:left">反映すると次のランクは削除されます:${rem.map(esc).join("・")}</p>` : "";
+}
+function rowsHtml() {
+  if (!view.allTabs) return rowsHtmlBase();
+  const max = Math.min(MAX_ROWS, view.ids.length);
+  return `<div style="text-align:center"><div style="margin-bottom:4px">タブごとのランクの数(合計 ${view.rows} 個・最大 ${max} 個)</div>${state.tabs.map((tb, k) => `<label class="size" style="justify-content:center">${esc(tb.name)} <input class="tabrows" data-k="${k}" type="number" min="0" max="${max}" value="${view.tabRows[k] || 0}"> 個</label>`).join("")}</div>`;
+}
+function renderSetup() {
+  renderSetupBase();
+  if (view && dlg.dataset.screen === "setup" && cmpTabsOn()) {
+    const h = dlg.querySelector("h3");
+    if (h) h.insertAdjacentHTML("afterend", `<div class="dc-h">対象のタブ</div><div class="cmp-opt"><label><input type="radio" name="cmptabs" value="cur" ${cmpAllTabs ? "" : "checked"}> 現在のタブのみ</label><label><input type="radio" name="cmptabs" value="all" ${cmpAllTabs ? "checked" : ""}> 全タブ(タブごとのランクの数も決められます)</label></div>`);
+  }
+}
+dlg.addEventListener("input", e => {   // タブごとのランクの数
+  if (!view || !view.allTabs || !e.target.classList.contains("tabrows") || e.target.value === "") return;
+  const v = Math.round(+e.target.value); if (!isFinite(v) || v < 0) return;
+  view.tabRows[+e.target.dataset.k] = v; fitTabRows(view);
+  dlg.querySelectorAll(".tabrows").forEach(x => { if (x !== e.target) x.value = view.tabRows[+x.dataset.k] || 0; });
+  refreshPlan();
+});
+dlg.addEventListener("change", e => { if (view && view.allTabs && e.target.classList.contains("tabrows")) e.target.value = view.tabRows[+e.target.dataset.k] || 0; });
 window.addEventListener("beforeunload", e => {
   if (dirty && Object.keys(state.cards).length) { e.preventDefault(); e.returnValue = ""; }
 });
